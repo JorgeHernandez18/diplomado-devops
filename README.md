@@ -1,0 +1,47 @@
+# Diplomado en Infraestructura Cloud, Virtualización y DevOps · FESC
+
+Sitio del curso: diapositivas interactivas, laboratorios y scripts. Es HTML estático, sin compilación.
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `index.html` | Portal con la lista de clases |
+| `clase-01/index.html` | Diapositivas de la clase 1 (Bienvenida y Linux esencial) |
+| `clase-01/laboratorio.html` | Laboratorio 1: búsqueda del tesoro, verificación de banderas |
+| `lab/reto.sh` | Crea el reto en `~/reto` (`curl -fsSL <sitio>/lab/reto.sh \| bash`) |
+| `lab/preparar_servidor.sh` | Solo docente: crea usuarios `estXX` con el reto en un servidor Ubuntu |
+| `assets/` | Estilos y motor de diapositivas compartidos |
+
+## Publicar en GitHub Pages
+
+1. Crea un repositorio público en GitHub, por ejemplo `diplomado-devops`.
+2. Desde esta carpeta:
+
+```bash
+git init
+git add .
+git commit -m "Clase 1: bienvenida y Linux esencial"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/diplomado-devops.git
+git push -u origin main
+```
+
+3. En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save**.
+4. En uno o dos minutos el sitio queda en `https://TU_USUARIO.github.io/diplomado-devops/`.
+
+Las diapositivas y el laboratorio calculan sus enlaces a partir de la dirección donde estén publicados: no hay que editar URLs.
+
+## Teclas de las diapositivas
+
+`→` o espacio avanza · `←` retrocede · `I` índice · `N` notas del presentador (ventana aparte) · `F` pantalla completa · `B` pantalla en negro · `Inicio`/`Fin`.
+
+## Servidor del aula (opcional)
+
+En un Ubuntu temporal (VM del aula o de la nube), copia la carpeta `lab/` y ejecuta:
+
+```bash
+sudo bash preparar_servidor.sh crear 30 'ClaveInicial2026'
+```
+
+Al terminar el módulo: `sudo bash preparar_servidor.sh borrar 30`.

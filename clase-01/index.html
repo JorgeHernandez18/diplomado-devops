@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 1 · Linux esencial · Diplomado Cloud y DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/presentacion.css">
+<link rel="stylesheet" href="../assets/css/interacciones.css">
+</head>
+<body>
+<main class="deck" aria-live="polite">
+
+<!-- ============ BIENVENIDA ============ -->
+<section class="oscura" data-seccion="Bienvenida" data-titulo="Portada" data-hora="6:00">
+  <p class="ceja">Diplomado · Clase 1 · Miércoles 9 de diciembre de 2026</p>
+  <div class="espacio"></div>
+  <h1>Infraestructura Cloud,<br>Virtualización y <span class="acento">DevOps</span></h1>
+  <p class="grande">Hoy: bienvenida y <b style="color:var(--paper)">Linux esencial</b>, la base de todo lo que viene.</p>
+  <div class="espacio"></div>
+  <div class="entre">
+    <p class="prompt">$ whoami → futuro ingeniero DevOps</p>
+    <p class="mono peque">FESC · Ingeniería de Software · Aula A104 · 6:00–10:00 p.m.</p>
+  </div>
+  <aside class="notas">
+    <p>Recibir al grupo. Mencionar sin drama que el lunes casi no hubo clase: hoy es el arranque real.</p>
+    <p>Atajos: <b>→</b> avanza, <b>I</b> índice, <b>F</b> pantalla completa, <b>B</b> pantalla en negro.</p>
+  </aside>
+</section>
+
+<section data-titulo="Agenda de hoy" data-hora="6:00" style="gap:20px">
+  <p class="ceja">Agenda · 4 horas</p>
+  <h2>Lo que haremos hoy</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Hora</th><th>Bloque</th><th>Qué pasa</th><th style="text-align:right">Min</th></tr></thead>
+    <tbody>
+      <tr><td class="t">6:00</td><td><b>Bienvenida</b></td><td>Quién les acompaña</td><td class="d">15</td></tr>
+      <tr><td class="t">6:15</td><td><b>Actividad en equipos</b></td><td>Del commit al usuario</td><td class="d">30</td></tr>
+      <tr><td class="t">6:45</td><td><b>El diplomado</b></td><td>Módulos, fechas, proyecto, evaluación</td><td class="d">20</td></tr>
+      <tr><td class="t">7:05</td><td><b>Classroom y terminal</b></td><td>Todos con Linux abierto</td><td class="d">15</td></tr>
+      <tr><td class="t">7:20</td><td><b>Linux esencial</b></td><td>Prompt, árbol, moverse, leer, buscar</td><td class="d">35</td></tr>
+      <tr><td class="t">7:55</td><td><b>Pausa</b></td><td></td><td class="d">10</td></tr>
+      <tr><td class="t">8:05</td><td><b>Usuarios y permisos</b></td><td>Quién puede hacer qué</td><td class="d">25</td></tr>
+      <tr class="ahora"><td class="t">8:30</td><td><b>Laboratorio</b></td><td>La búsqueda del tesoro: 6 banderas</td><td class="d">70</td></tr>
+      <tr><td class="t">9:40</td><td><b>Cierre</b></td><td>Quiz y ticket de salida</td><td class="d">20</td></tr>
+    </tbody>
+  </table>
+  <aside class="notas">
+    <p>Resaltar que el bloque más largo es el laboratorio: así serán todas las clases.</p>
+  </aside>
+</section>
+
+<section data-titulo="Quién les acompaña" data-hora="6:05">
+  <p class="ceja">Quién les acompaña</p>
+  <div>
+    <h2>MSc. Jorge Kevin Hernández Lasso</h2>
+    <p style="margin-top:8px">Profesor de Análisis de Datos · <b class="acento">doc_jk_hernandez@fesc.edu.co</b></p>
+  </div>
+  <div class="tarjetas" style="grid-template-columns: 1fr 1.25fr 1fr;">
+    <div class="tarjeta">
+      <span class="etiqueta">FORMACIÓN</span>
+      <ul class="lista" style="list-style:none;padding:0;gap:14px">
+        <li><b style="color:var(--ink)">Ingeniero de Sistemas</b><br><span class="mono peque">UFPS</span></li>
+        <li><b style="color:var(--ink)">IA Generativa en Negocios</b><br><span class="mono peque">PSU · UNIR</span></li>
+        <li><b style="color:var(--ink)">Maestría en Visual Analytics y Big Data</b><br><span class="mono peque">UNIR</span></li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">EXPERIENCIA</span>
+      <ul class="lista" style="list-style:none;padding:0;gap:10px">
+        <li><b style="color:var(--ink)">Plataforma BECL</b> <span class="mono peque">· UFPS</span></li>
+        <li><b style="color:var(--ink)">Docente</b> <span class="mono peque">· Análisis de datos</span></li>
+        <li><b style="color:var(--ink)">Servidores</b> <span class="mono peque">· Dpto. de Sistemas</span></li>
+        <li><b style="color:var(--ink)">Consultor TIC</b> <span class="mono peque">· Nube y software</span></li>
+        <li><b style="color:var(--ink)">Visual Analytics</b> <span class="mono peque">· IMRD</span></li>
+      </ul>
+    </div>
+    <div class="tarjeta resaltada">
+      <span class="etiqueta">HOY</span>
+      <h3 style="font-size:38px">IA en la<br>Industria 5.0</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto">
+        <span class="chip">Análisis de datos</span><span class="chip">Cloud · DevOps</span>
+        <span class="chip">Big Data</span><span class="chip">Educación TIC</span><span class="chip">IA</span>
+      </div>
+    </div>
+  </div>
+  <p class="paso">Una historia real: <b class="acento">tumbé todo el sistema de gestión bibliotecario con una sola consulta SQL.</b></p>
+  <aside class="notas">
+    <p>Máximo 4 minutos. Recorrer formación, experiencia y lo que hace hoy.</p>
+    <p>Clic para revelar la anécdota. Contarla en 1 minuto: qué pasó, cómo se detectó, qué se aprendió. Remate: <i>"En este diplomado van a romper cosas, pero en un laboratorio, no en producción."</i></p>
+  </aside>
+</section>
+
+<!-- ============ ACTIVIDAD ============ -->
+<section class="calida" data-seccion="Actividad" data-titulo="Del commit al usuario: instrucciones" data-hora="6:15" style="gap:20px">
+  <p class="ceja">Actividad · equipos de 3 o 4 · 8 minutos</p>
+  <h2>Del commit al usuario</h2>
+  <p style="max-width:1250px;font-size:30px;line-height:1.3">Un cambio en el código tarda minutos en llegar al celular de alguien. ¿Qué pasa en el camino? <b>Ordenen las 12 tarjetas.</b></p>
+  <div class="fichas">
+    <div class="ficha"><b>A</b> Terraform crea los servidores y la red</div>
+    <div class="ficha"><b>B</b> El pipeline ejecuta las pruebas</div>
+    <div class="ficha"><b>C</b> El usuario escribe el dominio y el DNS responde una IP</div>
+    <div class="ficha"><b>D</b> Escribes código y haces commit</div>
+    <div class="ficha"><b>E</b> Prometheus mide la respuesta y Grafana la grafica</div>
+    <div class="ficha"><b>F</b> Se construye la imagen Docker</div>
+    <div class="ficha"><b>G</b> El balanceador envía la petición a un contenedor sano</div>
+    <div class="ficha"><b>H</b> git push a GitHub</div>
+    <div class="ficha"><b>I</b> El contenedor arranca</div>
+    <div class="ficha"><b>J</b> La imagen se sube a un registro</div>
+    <div class="ficha"><b>K</b> El grupo de seguridad deja pasar el puerto 443</div>
+    <div class="ficha"><b>L</b> El servidor Linux descarga la imagen</div>
+  </div>
+  <div class="entre centro">
+    <p>Escriban la secuencia de letras. Marquen con una X las que <b>nunca</b> han hecho.</p>
+    <div class="temporizador" data-minutos="8"></div>
+  </div>
+  <aside class="notas">
+    <p>Entregar a cada equipo el sobre con las 12 tarjetas recortadas (plantilla en la guía docente). Si no hay impresas, basta esta diapositiva y una hoja.</p>
+    <p>Iniciar el temporizador. Caminar entre los equipos y escuchar discusiones: ¿Terraform va antes o después del pipeline? ¿El DNS es parte del despliegue o de la petición?</p>
+  </aside>
+</section>
+
+<section data-titulo="Revisemos las secuencias" data-hora="6:25">
+  <p class="ceja">Actividad · verificación</p>
+  <h2>¿Qué tan cerca quedaron?</h2>
+  <p>Cada equipo dicta su secuencia. Verde: tarjeta en su lugar. Naranja: falta moverla.</p>
+  <div class="verificador" data-solucion="DHBFJALICKGE"></div>
+  <aside class="notas">
+    <p>Escribir el nombre del equipo y la secuencia (se aceptan espacios o comas). Enter también revisa.</p>
+    <p>Antes de mostrar la solución, pedir a dos equipos que defiendan una decisión dudosa.</p>
+    <p>Respuesta: <b>D H B F J A L I C K G E</b>.</p>
+  </aside>
+</section>
+
+<section data-titulo="Cada tarjeta es una parte del diplomado" data-hora="6:35">
+  <p class="ceja">Solución · D H B F J A L I C K G E</p>
+  <h2>Cada tarjeta es una parte del diplomado</h2>
+  <p>El paso 1, escribir código y hacer commit, ya lo dominan. <b class="acento">Los otros 11 son lo que viene.</b></p>
+  <div class="carriles">
+    <div class="carril paso-tenue">
+      <span class="etiqueta">MÓDULO 1 · LINUX Y REDES</span>
+      <div class="ficha"><b>7</b> El servidor Linux descarga la imagen</div>
+      <div class="ficha"><b>9</b> El DNS traduce el dominio a una IP</div>
+    </div>
+    <div class="carril paso-tenue">
+      <span class="etiqueta">MÓDULO 2 · CONTENEDORES</span>
+      <div class="ficha"><b>4</b> Se construye la imagen Docker</div>
+      <div class="ficha"><b>5</b> La imagen se sube a un registro</div>
+      <div class="ficha"><b>8</b> El contenedor arranca</div>
+    </div>
+    <div class="carril paso-tenue">
+      <span class="etiqueta">MÓDULO 3 · NUBE</span>
+      <div class="ficha"><b>10</b> El grupo de seguridad deja pasar el 443</div>
+      <div class="ficha"><b>11</b> El balanceador elige un contenedor sano</div>
+    </div>
+    <div class="carril paso-tenue">
+      <span class="etiqueta">MÓDULO 4 · DEVOPS</span>
+      <div class="ficha"><b>2</b> git push a GitHub</div>
+      <div class="ficha"><b>3</b> El pipeline ejecuta las pruebas</div>
+      <div class="ficha"><b>6</b> Terraform crea la infraestructura</div>
+      <div class="ficha"><b>12</b> Prometheus y Grafana miden</div>
+    </div>
+  </div>
+  <p class="paso grande" style="color:var(--ink)">En febrero cada uno hará este recorrido completo <b class="acento">con su propio proyecto</b>, en vivo.</p>
+  <aside class="notas">
+    <p>Revelar un módulo por clic. Al final: "En la sustentación del 3 de febrero cada uno va a hacer este recorrido con su propio proyecto".</p>
+    <p>Recoger las hojas: las X sirven como diagnóstico del grupo.</p>
+  </aside>
+</section>
+
+<!-- ============ EL DIPLOMADO ============ -->
+<section data-seccion="El diplomado" data-titulo="Qué vamos a aprender" data-hora="6:45">
+  <p class="ceja">4 módulos · 20 h presenciales + 10 h independientes cada uno</p>
+  <h2>Qué vamos a aprender</h2>
+  <div class="tarjetas c4">
+    <div class="tarjeta resaltada"><span class="etiqueta">MÓDULO 1 · AHORA</span><h3>Fundamentos de infraestructura</h3><p>Linux, Bash, redes TCP/IP, SSH, modelos de nube y seguridad básica.</p></div>
+    <div class="tarjeta"><span class="etiqueta">MÓDULO 2</span><h3>Virtualización y contenedores</h3><p>Máquinas virtuales, Docker, Dockerfile, Docker Compose e introducción a Kubernetes.</p></div>
+    <div class="tarjeta"><span class="etiqueta">MÓDULO 3</span><h3>Cloud y arquitecturas</h3><p>Cómputo, almacenamiento, redes virtuales, IAM, microservicios, serverless y costos.</p></div>
+    <div class="tarjeta"><span class="etiqueta">MÓDULO 4</span><h3>DevOps y operación</h3><p>CI/CD con GitHub Actions, Terraform, secretos, Prometheus, Grafana y SRE.</p></div>
+  </div>
+  <p>Total: <b class="acento">80 horas en aula</b> y <b class="acento">40 horas de trabajo independiente</b>.</p>
+  <aside class="notas"><p>No leer las tarjetas: señalar qué paso del flujo de la actividad corresponde a cada módulo.</p></aside>
+</section>
+
+<section data-titulo="Cronograma" data-hora="6:50">
+  <p class="ceja">Cronograma</p>
+  <h2>Las fechas que importan</h2>
+  <table class="tabla">
+    <thead><tr><th>Bloque</th><th>Fechas</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr class="ahora"><td><b>Módulo 1</b> · Fundamentos</td><td class="t">Mié 9 – Vie 11 dic</td><td>Hoy Linux y administración · Jue Bash · Vie redes y SSH</td></tr>
+      <tr><td><b>Receso</b></td><td class="t">12 dic – 11 ene</td><td>Lectura y quiz de modelos de nube · <b>Entregable M1: vie 18 dic</b></td></tr>
+      <tr><td><b>Módulo 2</b> · Contenedores</td><td class="t">Mar 12 – Lun 18 ene</td><td>Retomamos el martes 12 (el lunes 11 es festivo)</td></tr>
+      <tr><td><b>Módulo 3</b> · Nube</td><td class="t">Mar 19 – Lun 25 ene</td><td></td></tr>
+      <tr><td><b>Módulo 4</b> · DevOps</td><td class="t">Mar 26 ene – Lun 1 feb</td><td>Martes 2 de febrero: ensayo general</td></tr>
+      <tr><td><b>Sustentación</b></td><td class="t">Mié 3 feb 2027</td><td>Demo en vivo del proyecto integrador</td></tr>
+    </tbody>
+  </table>
+  <aside class="notas">
+    <p>El módulo 1 perdió horas (lunes y el festivo del martes). Compensación: hoy unimos Linux y administración, los modelos de nube pasan a lectura con quiz en el receso y el laboratorio de nube se hace el primer día del módulo 3.</p>
+  </aside>
+</section>
+
+<section data-titulo="Proyecto integrador" data-hora="6:55">
+  <p class="ceja">Proyecto integrador</p>
+  <h2>Una sola aplicación que crece con ustedes</h2>
+  <p>API + base de datos + frontend sencillo. Cada módulo la lleva un paso más cerca de producción.</p>
+  <div class="tarjetas c4">
+    <div class="tarjeta"><span class="num">1</span><h3>En un servidor Linux</h3><p>Configurado a mano, con SSH por llaves, firewall y monitoreo en Bash.</p></div>
+    <div class="tarjeta"><span class="num">2</span><h3>En contenedores</h3><p>Dockerfile propio y Docker Compose con API, base de datos y proxy.</p></div>
+    <div class="tarjeta"><span class="num">3</span><h3>En la nube</h3><p>Red virtual, grupos de seguridad, base de datos administrada e IAM.</p></div>
+    <div class="tarjeta"><span class="num">4</span><h3>Automatizado</h3><p>Pipeline CI/CD, Terraform y tablero de monitoreo con alertas.</p></div>
+  </div>
+  <p class="prompt" style="color:var(--blue)">$ git push → producción, en vivo, el 3 de febrero</p>
+  <aside class="notas"><p>Pueden reutilizar una API de otra materia o usar la plantilla que se publicará en Classroom. Pedir que para el viernes piensen qué aplicación quieren llevar.</p></aside>
+</section>
+
+<section data-titulo="Cómo se evalúa" data-hora="7:00">
+  <p class="ceja">Evaluación</p>
+  <h2>Cómo se evalúa</h2>
+  <table class="tabla">
+    <thead><tr><th>Componente</th><th>Qué se entrega</th><th style="text-align:right">Peso</th></tr></thead>
+    <tbody>
+      <tr><td><b>Entregable módulo 1</b></td><td>Servidor Linux documentado</td><td class="d">20 %</td></tr>
+      <tr><td><b>Entregable módulo 2</b></td><td>Repositorio con Dockerfile y Compose</td><td class="d">20 %</td></tr>
+      <tr><td><b>Entregable módulo 3</b></td><td>Arquitectura en la nube documentada</td><td class="d">20 %</td></tr>
+      <tr><td><b>Proyecto final</b></td><td>Demo en vivo y sustentación, 3 de febrero</td><td class="d">30 %</td></tr>
+      <tr><td><b>Participación</b></td><td>Laboratorios y actividades en clase</td><td class="d">10 %</td></tr>
+    </tbody>
+  </table>
+  <p>En la sustentación cada persona explica <b class="acento">cualquier línea</b> de su repositorio.</p>
+  <aside class="notas"><p>El 10 % de participación sale de los laboratorios completados, no de la asistencia sola. El de hoy ya cuenta.</p></aside>
+</section>
+
+<section data-titulo="Acuerdos del grupo" data-hora="7:03">
+  <p class="ceja">Reglas de juego</p>
+  <h2>Acuerdos del grupo</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><h3>Laptop cargado</h3><p>Cada sesión es práctica. Si tienes problemas con tu equipo, avisa con tiempo.</p></div>
+    <div class="tarjeta"><h3>Preguntar en voz alta</h3><p>Si a ti te falló, a otros tres también. Los errores se resuelven en el tablero.</p></div>
+    <div class="tarjeta"><h3>Apagar lo que se enciende</h3><p>En la nube todo cuesta. Al terminar cada laboratorio se destruyen los recursos.</p></div>
+    <div class="tarjeta"><h3>IA como tutor</h3><p>Se vale usarla para aprender. No se vale entregar lo que no puedes explicar.</p></div>
+    <div class="tarjeta"><h3>Nunca secretos en Git</h3><p>Contraseñas y llaves jamás van al repositorio. Primera regla del oficio.</p></div>
+    <div class="tarjeta"><h3>Puntualidad</h3><p>Arrancamos a las 6:00 en punto con un quiz corto que suma a participación.</p></div>
+  </div>
+  <aside class="notas"><p>Preguntar si quieren agregar un acuerdo. Si proponen uno razonable, sumarlo en Classroom.</p></aside>
+</section>
+
+<section data-titulo="Classroom y terminal" data-hora="7:05">
+  <p class="ceja">Ahora mismo · 15 minutos</p>
+  <h2>Classroom y una terminal Linux abierta</h2>
+  <div class="tarjetas c2" style="flex:1">
+    <div class="tarjeta">
+      <span class="etiqueta">1 · CLASSROOM</span>
+      <ol class="lista">
+        <li>Entra a <b>classroom.google.com</b></li>
+        <li>Si no te uniste el lunes, usa el código que está en el tablero</li>
+        <li>Responde el <b>diagnóstico</b> publicado (5 min)</li>
+      </ol>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">2 · TERMINAL LINUX · elige una</span>
+      <ol class="lista">
+        <li><b>Servidor del aula:</b> <code>ssh usuario@IP</code> (datos en el tablero)</li>
+        <li><b>En el navegador:</b> Killercoda, escenario Ubuntu</li>
+        <li><b>Tu equipo:</b> WSL en Windows, Terminal en Mac o Linux</li>
+      </ol>
+      <p class="peque">Paso a paso en la página del laboratorio:<br><b class="mono acento" data-url-lab></b></p>
+    </div>
+  </div>
+  <div class="temporizador" data-minutos="15"></div>
+  <aside class="notas">
+    <p>Escribir en el tablero el código de Classroom y, si se usa el servidor del aula, la IP y el usuario de cada estudiante (salen del script <code>preparar_servidor.sh</code>).</p>
+    <p>Quien no logre entrar a ninguna opción trabaja en pareja con alguien que sí. Nadie se queda mirando.</p>
+  </aside>
+</section>
+
+<!-- ============ LINUX ESENCIAL ============ -->
+<section class="oscura" data-seccion="Linux esencial" data-titulo="Parte 2 · Linux esencial" data-hora="7:20">
+  <p class="ceja">Parte 2</p>
+  <div class="espacio"></div>
+  <h1>Linux esencial</h1>
+  <p class="grande">Si sabes moverte en una terminal, puedes administrar cualquier servidor del mundo.</p>
+  <div class="espacio"></div>
+  <p class="prompt">estudiante@lab-fesc:~$ <span style="color:var(--paper)">_</span></p>
+  <aside class="notas"><p>A partir de aquí, cada comando que aparezca se escribe en su terminal al mismo tiempo. Diapositivas máximo 20 minutos seguidos.</p></aside>
+</section>
+
+<section data-titulo="¿Por qué Linux?">
+  <p class="ceja">Contexto</p>
+  <h2>¿Por qué empezar por Linux?</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="num">01</span><h3>La nube corre en Linux</h3><p>La gran mayoría de servidores web y de máquinas virtuales en la nube usan Linux.</p></div>
+    <div class="tarjeta"><span class="num">02</span><h3>Los contenedores son Linux</h3><p>Docker usa funciones del kernel Linux (namespaces y cgroups) para aislar procesos.</p></div>
+    <div class="tarjeta"><span class="num">03</span><h3>Todo se automatiza</h3><p>Lo que escribes en la terminal lo puedes guardar en un script y repetirlo mil veces.</p></div>
+  </div>
+  <p class="paso grande" style="color:var(--ink)">En un servidor no hay ventanas ni mouse. <b class="acento">Solo tú y la terminal.</b></p>
+  <aside class="notas"><p>Preguntar: ¿quién usa Linux a diario sin saberlo? (Android, el router de la casa, los servidores de las apps que usan).</p></aside>
+</section>
+
+<section data-titulo="Anatomía del prompt">
+  <p class="ceja">Leer la terminal · clic en cada parte</p>
+  <h2>Anatomía del prompt</h2>
+  <div class="diseccion">
+    <div class="linea">
+      <button type="button" data-nombre="Usuario" data-info="Quién eres en esta sesión. Compruébalo con <code>whoami</code>.">estudiante</button><span class="sep">@</span><button type="button" data-nombre="Equipo (hostname)" data-info="El nombre de la máquina donde estás conectado. Importa cuando manejas varios servidores: así sabes dónde vas a ejecutar el comando. Compruébalo con <code>hostname</code>.">lab-fesc</button><span class="sep">:</span><button type="button" data-nombre="Directorio actual" data-info="Dónde estás parado. <code>~</code> es tu carpeta personal (<code>/home/estudiante</code>). Compruébalo con <code>pwd</code>.">~/reto</button><button type="button" data-nombre="Tipo de usuario" data-info="<code>$</code> significa usuario normal. Si ves <code>#</code> eres <b>root</b>, el administrador: cualquier comando puede romper el sistema.">$</button><span class="sep">&nbsp;</span><button type="button" data-nombre="El comando" data-info="Lo que escribes: <b>comando</b>, <b>opciones</b> (empiezan con <code>-</code>) y <b>argumentos</b>. Aquí: comando <code>ls</code>, opción <code>-la</code>, argumento <code>/etc</code>.">ls -la /etc</button>
+    </div>
+    <div class="explorador-info"><h3>Haz clic en una parte</h3><p>Cada pedazo del prompt te dice algo. Leerlo evita el error clásico: ejecutar algo en el servidor equivocado.</p></div>
+  </div>
+  <pre class="codigo paso"><span class="pr">$</span> whoami     <span class="com"># quién soy</span>
+<span class="pr">$</span> hostname   <span class="com"># en qué máquina estoy</span>
+<span class="pr">$</span> pwd        <span class="com"># en qué carpeta estoy</span></pre>
+  <aside class="notas"><p>Que todos escriban los tres comandos. Si alguien ve un nombre de equipo distinto, preguntar por qué (cada opción de terminal tiene su hostname).</p></aside>
+</section>
+
+<section data-titulo="El árbol de directorios">
+  <p class="ceja">Sistema de archivos · clic en cada carpeta</p>
+  <h2>Todo empieza en <code style="font-size:inherit">/</code></h2>
+  <div class="explorador" style="flex:1">
+    <div class="piezas">
+      <button type="button" data-info="La raíz. No hay <code>C:</code> ni <code>D:</code>: todos los discos y carpetas cuelgan de aquí.">/</button>
+      <button type="button" data-info="Carpetas personales de cada usuario: <code>/home/ana</code>, <code>/home/luis</code>. Tu <code>~</code> vive aquí.">/home</button>
+      <button type="button" data-info="La carpeta personal de <b>root</b>. Está fuera de <code>/home</code> a propósito.">/root</button>
+      <button type="button" data-info="Configuración del sistema, en archivos de texto: <code>/etc/passwd</code> (usuarios), <code>/etc/hosts</code>, <code>/etc/ssh/sshd_config</code>. El viernes la vamos a tocar.">/etc</button>
+      <button type="button" data-info="Datos que cambian. <code>/var/log</code> guarda los registros: lo primero que revisas cuando algo falla.">/var/log</button>
+      <button type="button" data-info="Programas instalados. <code>ls</code>, <code>grep</code> y <code>python3</code> viven en <code>/usr/bin</code>. Compruébalo con <code>which ls</code>.">/usr/bin</button>
+      <button type="button" data-info="Archivos temporales. Se borran al reiniciar. Cualquiera puede escribir aquí.">/tmp</button>
+      <button type="button" data-info="Dispositivos como archivos: discos (<code>/dev/sda</code>) y el famoso <code>/dev/null</code>, el agujero negro donde se tira lo que no quieres ver.">/dev</button>
+      <button type="button" data-info="Archivos que no existen en disco: el kernel los genera al vuelo. Prueba <code>cat /proc/cpuinfo</code>.">/proc</button>
+    </div>
+    <div class="explorador-info"><h3>En Linux todo es un archivo</h3><p>Configuración, registros, dispositivos y hasta la información del procesador se leen como archivos de texto.</p><p style="margin-top:14px">Escribe <code>ls /</code> y compara con esta lista.</p></div>
+  </div>
+  <aside class="notas"><p>Pedir que ejecuten <code>ls /</code> y <code>cat /etc/os-release</code>: ¿qué distribución tiene cada uno? Comparar respuestas en voz alta.</p></aside>
+</section>
+
+<section data-titulo="Rutas absolutas y relativas">
+  <p class="ceja">Moverse sin perderse</p>
+  <h2>Rutas absolutas y relativas</h2>
+  <div class="fila" style="align-items:stretch">
+    <div class="tarjetas c2" style="flex:1.1">
+      <div class="tarjeta"><span class="etiqueta">ABSOLUTA</span><p>Empieza en <code>/</code>. Funciona desde cualquier lugar.</p><p class="mono" style="color:var(--ink)">/home/ana/reto</p></div>
+      <div class="tarjeta"><span class="etiqueta">RELATIVA</span><p>Parte de donde estás. Más corta, pero depende de <code>pwd</code>.</p><p class="mono" style="color:var(--ink)">reto/nivel1</p></div>
+      <div class="tarjeta"><span class="etiqueta">ATAJOS</span><p><code>~</code> tu home<br><code>.</code> aquí mismo<br><code>..</code> la carpeta de arriba<br><code>-</code> donde estabas antes</p></div>
+      <div class="tarjeta punteada"><span class="etiqueta">TRUCO</span><p>La tecla <b>Tab</b> completa nombres. Dos veces Tab muestra las opciones. Úsala siempre.</p></div>
+    </div>
+    <pre class="codigo" style="flex:1"><span class="pr">$</span> cd /var/log     <span class="com"># absoluta</span>
+<span class="pr">$</span> pwd
+/var/log
+<span class="pr">$</span> cd ..           <span class="com"># subir uno</span>
+<span class="pr">$</span> pwd
+/var
+<span class="pr">$</span> cd -            <span class="com"># volver</span>
+/var/log
+<span class="pr">$</span> cd              <span class="com"># sin nada: a ~</span>
+<span class="pr">$</span> pwd
+/home/estudiante</pre>
+  </div>
+  <aside class="notas"><p>Escribirlo en vivo. Error a provocar: <code>cd Var</code> (Linux distingue mayúsculas y minúsculas).</p></aside>
+</section>
+
+<section data-titulo="Moverse y organizar">
+  <p class="ceja">Comandos · moverse y organizar</p>
+  <h2>Los que vas a usar todos los días</h2>
+  <table class="tabla">
+    <thead><tr><th>Comando</th><th>Qué hace</th><th>Pruébalo</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><b>ls</b></td><td>Lista lo que hay. <code>-l</code> detalle, <code>-a</code> ocultos, <code>-h</code> tamaños legibles</td><td class="mono">ls -lah ~</td></tr>
+      <tr><td class="mono"><b>cd</b></td><td>Cambia de carpeta</td><td class="mono">cd /etc</td></tr>
+      <tr><td class="mono"><b>mkdir</b></td><td>Crea carpetas. <code>-p</code> crea toda la ruta</td><td class="mono">mkdir -p pruebas/a/b</td></tr>
+      <tr><td class="mono"><b>touch</b></td><td>Crea un archivo vacío</td><td class="mono">touch pruebas/notas.txt</td></tr>
+      <tr><td class="mono"><b>cp · mv</b></td><td>Copiar · mover o renombrar</td><td class="mono">mv notas.txt datos.txt</td></tr>
+      <tr><td class="mono"><b>rm</b></td><td>Borra. <b>No hay papelera.</b> <code>-r</code> para carpetas</td><td class="mono">rm -r pruebas</td></tr>
+      <tr><td class="mono"><b>man</b></td><td>El manual de cualquier comando (<b>q</b> para salir)</td><td class="mono">man ls</td></tr>
+    </tbody>
+  </table>
+  <aside class="notas"><p>Contar la historia de <code>rm -rf /</code> sin ejecutarla. En parejas: uno crea una estructura de carpetas, el otro la recorre con <code>ls -R</code>.</p></aside>
+</section>
+
+<section data-titulo="Leer archivos">
+  <p class="ceja">Comandos · leer</p>
+  <h2>Leer sin abrir un editor</h2>
+  <div class="fila">
+    <div class="tarjetas" style="flex:1;grid-template-columns:1fr">
+      <div class="tarjeta"><p><code>cat</code> muestra todo el archivo de una vez</p></div>
+      <div class="tarjeta"><p><code>less</code> paginado: flechas para moverse, <code>/</code> para buscar, <code>q</code> para salir</p></div>
+      <div class="tarjeta"><p><code>head</code> y <code>tail</code> las primeras o últimas líneas. <code>tail -f</code> lo sigue en vivo</p></div>
+      <div class="tarjeta"><p><code>wc -l</code> cuenta líneas</p></div>
+    </div>
+    <pre class="codigo" style="flex:1.1"><span class="pr">$</span> cat /etc/os-release
+<span class="pr">$</span> less /etc/services
+<span class="pr">$</span> head -n 5 /etc/passwd
+<span class="pr">$</span> tail -n 3 /etc/passwd
+<span class="pr">$</span> wc -l /etc/passwd
+<span class="com"># ¿cuántos usuarios hay?</span></pre>
+  </div>
+  <aside class="notas"><p>Preguntar: ¿cuántas líneas tiene su <code>/etc/passwd</code>? Las respuestas cambian según la opción de terminal. Eso abre la pregunta de qué es un usuario de sistema (siguiente bloque).</p></aside>
+</section>
+
+<section data-titulo="Buscar: grep, find y tuberías">
+  <p class="ceja">Comandos · buscar</p>
+  <h2>Encontrar la aguja en el pajar</h2>
+  <div class="tarjetas c2">
+    <div class="tarjeta">
+      <span class="etiqueta">grep · busca DENTRO de los archivos</span>
+      <pre class="codigo"><span class="pr">$</span> grep bash /etc/passwd
+<span class="pr">$</span> grep -i error app.log  <span class="com"># sin mayús.</span>
+<span class="pr">$</span> grep -rn "TODO" ~/proyecto</pre>
+    </div>
+    <div class="tarjeta">
+      <span class="etiqueta">find · busca archivos POR SUS DATOS</span>
+      <pre class="codigo"><span class="pr">$</span> find ~ -name "*.txt"
+<span class="pr">$</span> find /etc -name "*.conf"
+<span class="pr">$</span> find . -size +1M  <span class="com"># &gt; 1 MB</span></pre>
+    </div>
+  </div>
+  <div class="tarjeta resaltada paso">
+    <span class="etiqueta">LA TUBERÍA | · la salida de uno es la entrada del otro</span>
+    <p class="mono" style="font-size:28px;color:var(--paper)">grep bash /etc/passwd | wc -l   <span style="color:var(--soft-dark)"># ¿cuántos usuarios usan bash?</span></p>
+  </div>
+  <aside class="notas"><p>La tubería es la idea más poderosa de la clase. Hacer en vivo: <code>ls /usr/bin | wc -l</code> (¿cuántos programas hay?) y <code>history | grep cd</code>.</p></aside>
+</section>
+
+<section class="calida" data-titulo="Calentamiento en parejas" data-hora="7:45">
+  <p class="ceja">Práctica guiada · parejas · 8 minutos</p>
+  <h2>Calentamiento: respondan con comandos</h2>
+  <ol class="lista" style="color:var(--navy)">
+    <li>¿Qué distribución de Linux tienen? <span class="mono peque">(pista: /etc/os-release)</span></li>
+    <li>¿Cuántos archivos y carpetas hay en <code>/etc</code>? <span class="mono peque">(ls y wc)</span></li>
+    <li>¿Cuántos archivos terminan en <code>.conf</code> dentro de <code>/etc</code>? <span class="mono peque">(find, puede pedir 2&gt;/dev/null)</span></li>
+    <li>¿Cuál es la shell del usuario <b>root</b>? <span class="mono peque">(grep en /etc/passwd)</span></li>
+    <li>Creen <code>~/practica/dia1/notas.txt</code> con un solo <code>mkdir</code> y un <code>touch</code>.</li>
+  </ol>
+  <div class="temporizador" data-minutos="8"></div>
+  <aside class="notas">
+    <p>Respuestas tipo: 1) <code>cat /etc/os-release</code>; 2) <code>ls /etc | wc -l</code>; 3) <code>find /etc -name "*.conf" 2&gt;/dev/null | wc -l</code>; 4) <code>grep ^root /etc/passwd</code> (última columna); 5) <code>mkdir -p ~/practica/dia1 &amp;&amp; touch ~/practica/dia1/notas.txt</code>.</p>
+    <p>Explicar <code>2&gt;/dev/null</code> cuando aparezcan los "Permission denied": es el puente al bloque de permisos.</p>
+  </aside>
+</section>
+
+<section class="oscura" data-titulo="Pausa" data-hora="7:55">
+  <p class="ceja">Pausa</p>
+  <div class="espacio"></div>
+  <h1>10 minutos</h1>
+  <p class="grande">Al volver: ¿por qué apareció <span class="acento">Permission denied</span>?</p>
+  <div class="espacio"></div>
+  <div class="temporizador" data-minutos="10"></div>
+  <aside class="notas"><p>Dejar la terminal abierta. Durante la pausa, revisar quién no pudo conectarse.</p></aside>
+</section>
+
+<!-- ============ USUARIOS Y PERMISOS ============ -->
+<section data-seccion="Usuarios y permisos" data-titulo="Todo tiene dueño" data-hora="8:05">
+  <p class="ceja">Usuarios · clic en cada campo</p>
+  <h2>Cada usuario es una línea de <code style="font-size:inherit">/etc/passwd</code></h2>
+  <div class="diseccion">
+    <div class="linea" style="font-size:36px">
+      <button type="button" data-nombre="Nombre de usuario" data-info="El que ves en el prompt y en <code>whoami</code>.">estudiante</button><span class="sep">:</span><button type="button" data-nombre="Contraseña" data-info="Una <code>x</code> significa que la contraseña (cifrada) está en <code>/etc/shadow</code>, que solo root puede leer.">x</button><span class="sep">:</span><button type="button" data-nombre="UID" data-info="El número que Linux usa de verdad. root es 0. Los usuarios de sistema suelen estar por debajo de 1000 y las personas desde 1000.">1001</button><span class="sep">:</span><button type="button" data-nombre="GID" data-info="El grupo principal. Los grupos permiten dar permisos a un equipo completo, por ejemplo <code>devops</code>.">1001</button><span class="sep">:</span><button type="button" data-nombre="Descripción" data-info="Nombre completo u otra información. Puede ir vacío.">Estudiante FESC</button><span class="sep">:</span><button type="button" data-nombre="Carpeta personal" data-info="Su <code>~</code>. Ahí llega al iniciar sesión.">/home/estudiante</button><span class="sep">:</span><button type="button" data-nombre="Shell" data-info="El programa que interpreta sus comandos. <code>/usr/sbin/nologin</code> significa que ese usuario no puede entrar: así se protegen los usuarios de servicios como <code>www-data</code>.">/bin/bash</button>
+    </div>
+    <div class="explorador-info"><h3>Siete campos separados por dos puntos</h3><p>Haz clic en cada uno. Luego compara con tu línea: <code>grep $USER /etc/passwd</code></p></div>
+  </div>
+  <pre class="codigo"><span class="pr">$</span> id            <span class="com"># mi UID, GID y grupos</span>
+<span class="pr">$</span> sudo whoami   <span class="com"># actuar como root un momento (si tienes permiso)</span></pre>
+  <aside class="notas"><p>Preguntar por qué hay tantos usuarios que no son personas (<code>daemon</code>, <code>www-data</code>, <code>sshd</code>): cada servicio corre con su propio usuario para limitar el daño si lo atacan. Eso es seguridad básica del módulo 1.</p></aside>
+</section>
+
+<section data-titulo="Leer ls -l">
+  <p class="ceja">Permisos · clic en cada parte</p>
+  <h2>Qué dice <code style="font-size:inherit">ls -l</code></h2>
+  <div class="diseccion">
+    <div class="linea" style="font-size:36px">
+      <button type="button" data-nombre="Tipo" data-info="<code>-</code> archivo, <code>d</code> carpeta, <code>l</code> enlace.">-</button><button type="button" data-nombre="Propietario (u)" data-info="<code>rwx</code>: el dueño puede leer, escribir y ejecutar.">rwx</button><button type="button" data-nombre="Grupo (g)" data-info="<code>r-x</code>: los del grupo pueden leer y ejecutar, pero no modificar.">r-x</button><button type="button" data-nombre="Otros (o)" data-info="<code>---</code>: el resto del mundo no puede hacer nada.">---</button><span class="sep">&nbsp;1&nbsp;</span><button type="button" data-nombre="Propietario" data-info="El usuario dueño. Se cambia con <code>chown</code> (requiere sudo).">kevin</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Grupo" data-info="El grupo dueño. Se cambia con <code>chgrp</code> o <code>chown kevin:devops</code>.">devops</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Tamaño" data-info="En bytes. Con <code>ls -lh</code> lo ves en K, M o G.">2048</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Fecha" data-info="Última modificación.">dic 9 18:30</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Nombre" data-info="Si empieza con punto (<code>.bashrc</code>) es oculto: solo aparece con <code>ls -a</code>.">deploy.sh</button>
+    </div>
+    <div class="explorador-info"><h3>r = leer · w = escribir · x = ejecutar</h3><p>Tres grupos de tres: <b>propietario</b>, <b>grupo</b> y <b>otros</b>. En una carpeta, <code>x</code> significa poder entrar.</p></div>
+  </div>
+  <aside class="notas"><p>Pedir que ejecuten <code>ls -l /etc/shadow /etc/passwd</code> y expliquen por qué uno se puede leer y el otro no.</p></aside>
+</section>
+
+<section data-titulo="Calculadora de chmod">
+  <p class="ceja">Permisos · interactivo</p>
+  <h2>chmod: los permisos en números</h2>
+  <p>Cada permiso vale un número: <b>r = 4</b>, <b>w = 2</b>, <b>x = 1</b>. Se suman por columna.</p>
+  <div class="calc-permisos" data-inicial="750"></div>
+  <aside class="notas">
+    <p>Retos al grupo antes de marcar: ¿qué número para un script que solo yo ejecuto? (700). ¿Una página web que todos leen? (644). ¿Una llave SSH privada? (600).</p>
+    <p>Mostrar también la forma simbólica: <code>chmod +x script.sh</code>, <code>chmod g-w archivo</code>, <code>chmod o= archivo</code>.</p>
+  </aside>
+</section>
+
+<section data-titulo="El día a día del administrador">
+  <p class="ceja">Administración · demo rápida</p>
+  <h2>El día a día de quien administra un servidor</h2>
+  <table class="tabla">
+    <thead><tr><th>Necesito…</th><th>Comando</th></tr></thead>
+    <tbody>
+      <tr><td>Instalar software</td><td class="mono">sudo apt update &amp;&amp; sudo apt install tree</td></tr>
+      <tr><td>Ver qué procesos corren</td><td class="mono">ps aux | grep ssh</td></tr>
+      <tr><td>Ver el consumo en vivo (q para salir)</td><td class="mono">top</td></tr>
+      <tr><td>Saber si un servicio está activo</td><td class="mono">systemctl status ssh</td></tr>
+      <tr><td>Revisar disco y memoria</td><td class="mono">df -h · free -h</td></tr>
+      <tr><td>Ver qué pasó (registros)</td><td class="mono">sudo tail -n 20 /var/log/syslog</td></tr>
+    </tbody>
+  </table>
+  <p>Mañana vamos a juntar estos comandos en un <b class="acento">script de monitoreo en Bash</b>.</p>
+  <aside class="notas"><p>Demo de 5 minutos en el servidor del docente. En el servidor del aula los estudiantes no tienen sudo: es intencional. En Killercoda sí tienen root, que lo prueben ahí.</p></aside>
+</section>
+
+<!-- ============ LABORATORIO ============ -->
+<section class="calida" data-seccion="Laboratorio" data-titulo="Laboratorio: la búsqueda del tesoro" data-hora="8:30">
+  <p class="ceja">Laboratorio 1 · parejas · 70 minutos</p>
+  <h2>La búsqueda del tesoro en Linux</h2>
+  <p class="grande">Hay <b>6 banderas</b> escondidas en <code>~/reto</code>. Cada una tiene la forma <code>FLAG{...}</code>. Encuéntralas solo con la terminal y verifícalas en la página del laboratorio.</p>
+  <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
+    <span class="etiqueta" style="color:var(--amber)">1 · CREA TU RETO (Killercoda, WSL o tu equipo)</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-comando-reto></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · ABRE LA PÁGINA DEL LABORATORIO</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-url-lab></p>
+  </div>
+  <p>En el servidor del aula el reto ya está creado. Uno escribe, el otro busca en <code>man</code>. <b>Cambian de rol en cada bandera.</b></p>
+  <aside class="notas"><p>Las banderas y soluciones están en la guía docente. No dar pistas en los primeros 10 minutos: la página del laboratorio tiene pistas escalonadas.</p></aside>
+</section>
+
+<section data-titulo="Las 6 misiones" data-hora="8:35">
+  <p class="ceja">Laboratorio 1 · misiones</p>
+  <h2>Seis misiones, seis comandos clave</h2>
+  <table class="tabla">
+    <thead><tr><th>#</th><th>Misión</th><th>Lo que vas a practicar</th></tr></thead>
+    <tbody>
+      <tr><td class="t">1</td><td><b>Lo invisible</b> · nivel1</td><td>Archivos ocultos</td></tr>
+      <tr><td class="t">2</td><td><b>La bodega profunda</b> · nivel2</td><td>Rutas, <code>cd</code> y <code>find -name</code></td></tr>
+      <tr><td class="t">3</td><td><b>Aguja en el pajar</b> · nivel3</td><td>5000 líneas de registro y <code>grep</code></td></tr>
+      <tr><td class="t">4</td><td><b>El nombre tramposo</b> · nivel4</td><td>Nombres que empiezan con guion</td></tr>
+      <tr><td class="t">5</td><td><b>Permiso denegado</b> · nivel5</td><td><code>chmod</code> y ejecutar scripts</td></tr>
+      <tr><td class="t">6</td><td><b>El peso exacto</b> · nivel6</td><td><code>find -size</code> y <code>base64 -d</code></td></tr>
+    </tbody>
+  </table>
+  <div class="entre centro">
+    <p>Entrega en Classroom: <b>captura de la página con tus banderas</b> + archivo <code>historial.txt</code></p>
+    <div class="temporizador" data-minutos="70"></div>
+  </div>
+  <aside class="notas">
+    <p>Iniciar el temporizador de 70 minutos y dejar esta diapositiva en pantalla.</p>
+    <p>A los 30 minutos, revisar el avance en voz alta: ¿quién va en la 3? Si la mayoría está atascada en la 4, explicar en el tablero el truco del <code>./</code>.</p>
+    <p>Historial: <code>history &gt; historial.txt</code> y descargarlo, o copiar y pegar en Classroom.</p>
+  </aside>
+</section>
+
+<section data-titulo="Chuleta de comandos">
+  <p class="ceja">Referencia rápida</p>
+  <h2>Chuleta para el laboratorio</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">MOVERSE</span><p class="mono" style="color:var(--ink)">pwd<br>ls -la<br>cd ruta · cd .. · cd ~<br>tree · ls -R</p></div>
+    <div class="tarjeta"><span class="etiqueta">LEER</span><p class="mono" style="color:var(--ink)">cat archivo<br>less archivo<br>head · tail<br>wc -l archivo</p></div>
+    <div class="tarjeta"><span class="etiqueta">BUSCAR</span><p class="mono" style="color:var(--ink)">grep texto archivo<br>grep -r texto carpeta<br>find . -name "patrón"<br>find . -size 100c</p></div>
+    <div class="tarjeta"><span class="etiqueta">PERMISOS</span><p class="mono" style="color:var(--ink)">ls -l<br>chmod +x script.sh<br>./script.sh</p></div>
+    <div class="tarjeta"><span class="etiqueta">TRUCOS</span><p class="mono" style="color:var(--ink)">Tab · autocompletar<br>↑ · comando anterior<br>Ctrl+C · cancelar<br>Ctrl+L · limpiar</p></div>
+    <div class="tarjeta"><span class="etiqueta">DECODIFICAR</span><p class="mono" style="color:var(--ink)">echo "texto" | base64 -d<br>man comando<br>comando --help</p></div>
+  </div>
+  <aside class="notas"><p>Dejar esta diapositiva disponible si la piden. La misma chuleta está en la página del laboratorio.</p></aside>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section data-seccion="Cierre" data-titulo="Quiz relámpago" data-hora="9:40">
+  <p class="ceja">Cierre · quiz relámpago</p>
+  <h2>¿Qué tanto quedó?</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado">1 · ¿Qué comando muestra los archivos ocultos?</p><div class="opciones"><button type="button" class="opcion">ls -h</button><button type="button" class="opcion" data-correcta="si">ls -a</button><button type="button" class="opcion">cat -a</button></div></div>
+    <div class="pregunta"><p class="enunciado">2 · Estás en <code>/home/ana/app</code>. ¿A dónde te lleva <code>cd ..</code>?</p><div class="opciones"><button type="button" class="opcion">/</button><button type="button" class="opcion">/home</button><button type="button" class="opcion" data-correcta="si">/home/ana</button></div></div>
+    <div class="pregunta"><p class="enunciado">3 · ¿Qué permisos deja <code>chmod 640</code>?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">rw-r-----</button><button type="button" class="opcion">rwxr-x---</button><button type="button" class="opcion">rw-rw-r--</button></div></div>
+    <div class="pregunta"><p class="enunciado">4 · ¿Cómo buscas "error" dentro de <code>app.log</code>?</p><div class="opciones"><button type="button" class="opcion">find error app.log</button><button type="button" class="opcion" data-correcta="si">grep error app.log</button><button type="button" class="opcion">ls error</button></div></div>
+    <div class="pregunta"><p class="enunciado">5 · El prompt termina en <code>#</code>. ¿Qué significa?</p><div class="opciones"><button type="button" class="opcion">Hay un error</button><button type="button" class="opcion">Es un comentario</button><button type="button" class="opcion" data-correcta="si">Eres root</button></div></div>
+    <div class="pregunta"><p class="enunciado">6 · ¿Qué hace la tubería <code>|</code>?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">Pasa la salida a otro comando</button><button type="button" class="opcion">Separa archivos</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>El grupo vota a mano alzada antes de cada clic. Si una pregunta falla mucho, repasarla 1 minuto en el tablero.</p></aside>
+</section>
+
+<section class="oscura" data-titulo="Ticket de salida y próxima clase" data-hora="9:50">
+  <p class="ceja">Cierre</p>
+  <h2>Antes de irte</h2>
+  <div class="tarjetas c3" style="flex:1">
+    <div class="tarjeta"><span class="etiqueta">TICKET DE SALIDA · Classroom</span><h3>Responde en 2 líneas</h3><p>¿Qué comando te sorprendió hoy? ¿Qué todavía no te queda claro?</p></div>
+    <div class="tarjeta"><span class="etiqueta">TAREA · hasta mañana 6:00 p.m.</span><h3>Termina las 6 banderas</h3><p>Sube la captura y tu <code>historial.txt</code>. Si usas Windows, instala WSL con <code>wsl --install</code>.</p></div>
+    <div class="tarjeta"><span class="etiqueta">MAÑANA · jueves 10 de dic</span><h3>Bash scripting</h3><p>Variables, condicionales y ciclos. Tu primer script que vigila el servidor.</p></div>
+  </div>
+  <p class="prompt">$ exit <span style="color:var(--soft-dark)"># nos vemos mañana a las 6:00</span></p>
+  <aside class="notas"><p>Recordar crear cuenta de GitHub si aún no la tienen: la vamos a necesitar el viernes para las llaves SSH.</p></aside>
+</section>
+
+</main>
+<script>
+  // Direcciones calculadas desde donde esté publicado el sitio (GitHub Pages o local)
+  const urlLab = new URL('laboratorio.html', location.href).href;
+  const urlReto = new URL('../lab/reto.sh', location.href).href;
+  document.querySelectorAll('[data-url-lab]').forEach((e) => { e.textContent = urlLab; });
+  document.querySelectorAll('[data-comando-reto]').forEach((e) => { e.textContent = `curl -fsSL ${urlReto} | bash`; });
+</script>
+<script src="../assets/js/presentacion.js"></script>
+<script src="../assets/js/interacciones.js"></script>
+</body>
+</html>

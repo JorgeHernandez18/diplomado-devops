@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio 1 · La búsqueda del tesoro en Linux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Clase 1 · Laboratorio 1</p>
+    <h1>La búsqueda del tesoro en Linux</h1>
+    <p>Hay 6 banderas escondidas en la carpeta <code>~/reto</code>. Cada una tiene la forma <code>FLAG{...}</code>. Encuéntralas usando solo la terminal y pégalas aquí para verificarlas.</p>
+    <div class="datos"><span>Parejas</span><span>70 minutos</span><span>Uno escribe, el otro lee el manual</span><span>Cambien de rol en cada bandera</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="progreso" aria-live="polite">
+    <input id="nombre" type="text" placeholder="Nombres de la pareja" aria-label="Nombres de la pareja" style="font:15px var(--body);padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:260px">
+    <div class="barra"><span id="barra"></span></div>
+    <b id="contador">0 / 6</b>
+  </div>
+
+  <section class="bloque" id="paso0">
+    <p class="ceja">Paso 0</p>
+    <h2>Entra a una terminal Linux</h2>
+    <p class="nota">Elige la opción que te funcione. Todas sirven para el reto.</p>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-panel="p-servidor">Servidor del aula</button>
+      <button type="button" role="tab" aria-selected="false" data-panel="p-navegador">En el navegador</button>
+      <button type="button" role="tab" aria-selected="false" data-panel="p-propio">Mi propio equipo</button>
+    </div>
+    <div class="panel" id="p-servidor" role="tabpanel">
+      <p>El docente escribe en el tablero la dirección IP, tu usuario y la contraseña inicial.</p>
+      <ol>
+        <li>Abre una terminal: en Windows busca <b>PowerShell</b>; en Mac, <b>Terminal</b>.</li>
+        <li>Conéctate (cambia los datos por los tuyos):</li>
+      </ol>
+      <pre class="terminal"><span class="pr">$</span> ssh est01@192.168.0.10</pre>
+      <ol start="3">
+        <li>La primera vez responde <code>yes</code> y escribe la contraseña (no se ve mientras escribes, es normal).</li>
+        <li>Te pedirá cambiarla: escribe la actual y luego dos veces la nueva.</li>
+      </ol>
+      <p class="nota">En este servidor tu reto ya está creado: salta al paso 1.</p>
+    </div>
+    <div class="panel" id="p-navegador" role="tabpanel" hidden>
+      <ol>
+        <li>Abre <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">killercoda.com/playgrounds/scenario/ubuntu</a> e inicia sesión (con GitHub o Google).</li>
+        <li>Espera a que aparezca la terminal y pega este comando para crear tu reto:</li>
+      </ol>
+      <pre class="terminal" data-comando-reto></pre>
+      <p class="nota">La sesión gratuita dura un tiempo limitado. Si se cierra, vuelve a crear el reto: tus banderas ya verificadas quedan guardadas en esta página.</p>
+    </div>
+    <div class="panel" id="p-propio" role="tabpanel" hidden>
+      <ol>
+        <li><b>Windows:</b> abre PowerShell como administrador, ejecuta <code>wsl --install</code>, reinicia y abre <b>Ubuntu</b> desde el menú inicio. (Toma unos minutos: hazlo en casa si no alcanzas.)</li>
+        <li><b>Mac:</b> abre la app <b>Terminal</b>. <b>Linux:</b> abre tu terminal.</li>
+        <li>Pega este comando para crear tu reto:</li>
+      </ol>
+      <pre class="terminal" data-comando-reto></pre>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 1</p>
+    <h2>Lee las instrucciones del reto</h2>
+    <pre class="terminal"><span class="pr">$</span> cd ~/reto
+<span class="pr">$</span> ls
+<span class="pr">$</span> cat LEEME.txt</pre>
+  </section>
+
+  <section class="bloque" id="misiones">
+    <p class="ceja">Paso 2</p>
+    <h2>Las 6 misiones</h2>
+    <p class="nota">Intenta primero sin pistas. Si llevas más de 10 minutos atascado, abre la pista 1; luego la 2.</p>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 3</p>
+    <h2>Entrega en Classroom</h2>
+    <div class="entrega">
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+        <li>Escribe sus nombres arriba y toma una <b>captura de esta página</b> donde se vean las banderas verificadas.</li>
+        <li>En la terminal ejecuta el comando de abajo, copia lo que muestre y pégalo como comentario privado en la tarea.</li>
+        <li>Sube la captura a la tarea <b>Laboratorio 1</b>. Plazo: jueves 10 de diciembre, 6:00 p.m.</li>
+      </ol>
+      <pre class="terminal"><span class="pr">$</span> history | tail -n 60</pre>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Referencia</p>
+    <h2>Chuleta de comandos</h2>
+    <div class="chuleta">
+      <div><b>MOVERSE</b>pwd<br>ls -la<br>cd ruta · cd .. · cd ~<br>ls -R · tree</div>
+      <div><b>LEER</b>cat archivo<br>less archivo (q para salir)<br>head -n 5 · tail -n 5<br>wc -l archivo</div>
+      <div><b>BUSCAR</b>grep texto archivo<br>grep -r texto carpeta<br>find . -name "patrón*"<br>find . -size 100c</div>
+      <div><b>PERMISOS</b>ls -l<br>chmod +x script.sh<br>./script.sh</div>
+      <div><b>TRUCOS</b>Tab · autocompletar<br>↑ · comando anterior<br>Ctrl+C · cancelar<br>Ctrl+L · limpiar</div>
+      <div><b>AYUDA</b>man comando<br>comando --help<br>echo "texto" | base64 -d</div>
+    </div>
+  </section>
+</main>
+<footer class="pie-sitio">FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps · <a href="../index.html">Volver al inicio</a></footer>
+
+<script>
+(() => {
+  const misiones = [
+    { t: 'Lo invisible', c: 'nivel1', d: 'La bandera está en <code>~/reto/nivel1</code>, pero <code>ls</code> no la muestra. ¿Viste todo lo que hay?',
+      p: ['En Linux los archivos cuyo nombre empieza con punto son ocultos.', 'Usa <code>ls -a</code> y luego <code>cat</code> sobre el archivo que aparezca.'],
+      h: '825437ae78b3b187266dcd2833e3982c600f5f0a77b3890cf2c04522370b94fd' },
+    { t: 'La bodega profunda', c: 'nivel2', d: 'En <code>nivel2</code> hay una bodega con estantes, cajas y sobres. Solo uno guarda la bandera.',
+      p: ['Recorre con <code>cd</code> y <code>ls</code>, o pide el mapa completo con <code>ls -R</code>.', 'Desde <code>nivel2</code>: <code>find . -name "bandera*"</code> te da la ruta exacta.'],
+      h: '66484cde0e6aa2e88f4c7c072757fbf982e682b9cb40f3aae612173c983f09ee' },
+    { t: 'Aguja en el pajar', c: 'nivel3', d: '<code>nivel3/servidor.log</code> tiene 5000 líneas. Leerlas una por una no es opción.',
+      p: ['Hay un comando que busca texto dentro de un archivo y solo muestra las líneas que coinciden.', '<code>grep FLAG servidor.log</code>'],
+      h: '01d70ab47c5950294d07d7d4259f9594ef17f43d5e3e5c6bbc6150e4a160fc04' },
+    { t: 'El nombre tramposo', c: 'nivel4', d: 'En <code>nivel4</code> hay un archivo cuyo nombre empieza con guion. Intenta leerlo con <code>cat</code>: ¿qué pasa?',
+      p: ['<code>cat</code> cree que <code>-bandera</code> es una opción, no un archivo.', 'Dale una ruta: <code>cat ./-bandera</code> (también sirve <code>cat -- -bandera</code>).'],
+      h: '16dd37e7c2a8a8478fd6a9b911fa9ac9ad2ad659c78110c66f7c506dc094c053' },
+    { t: 'Permiso denegado', c: 'nivel5', d: '<code>nivel5/revelar.sh</code> muestra la bandera… si logras ejecutarlo.',
+      p: ['Revisa con <code>ls -l</code>: ¿tiene la <code>x</code> de ejecución?', '<code>chmod +x revelar.sh</code> y después <code>./revelar.sh</code>'],
+      h: 'e535cf973c34434288c715ce520f0fa23c1782a55784418bb348f307371cd08c' },
+    { t: 'El peso exacto', c: 'nivel6', d: '<code>nivel6</code> tiene 40 archivos. La bandera está en el único que pesa exactamente <b>1337 bytes</b>, y viene codificada en base64.',
+      p: ['<code>find . -size 1337c</code> (la <code>c</code> significa bytes). También sirve mirar <code>ls -l</code>.', 'Lee el archivo, copia el texto codificado y decodifícalo: <code>echo "TEXTO" | base64 -d</code>'],
+      h: '50452161005866a4edf11ca6f04e20d0ba48b5f04574ad527abb70243fba0371' },
+  ];
+  const CLAVE = 'diplomado-lab1-banderas';
+  const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+  const contenedor = document.getElementById('misiones');
+
+  async function sha256(texto) {
+    const datos = new TextEncoder().encode(texto);
+    const hash = await crypto.subtle.digest('SHA-256', datos);
+    return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function progreso() {
+    const n = misiones.filter((_, i) => guardado[i]).length;
+    document.getElementById('contador').textContent = `${n} / ${misiones.length}`;
+    document.getElementById('barra').style.width = `${(n / misiones.length) * 100}%`;
+  }
+
+  misiones.forEach((m, i) => {
+    const art = document.createElement('article');
+    art.className = 'mision';
+    art.innerHTML = `<header><h3>${i + 1} · ${m.t}</h3><span class="estado">Pendiente · ${m.c}</span></header>
+      <p>${m.d}</p>
+      <div class="verificar">
+        <input type="text" placeholder="FLAG{...}" aria-label="Bandera de la misión ${i + 1}" spellcheck="false" autocomplete="off">
+        <button type="button" class="btn">Verificar</button>
+        <p class="mensaje" aria-live="polite"></p>
+      </div>
+      <details><summary>Pista 1</summary><p>${m.p[0]}</p></details>
+      <details><summary>Pista 2</summary><p>${m.p[1]}</p></details>`;
+    contenedor.append(art);
+    const entrada = art.querySelector('input');
+    const mensaje = art.querySelector('.mensaje');
+    const marcar = (bandera) => {
+      art.classList.add('lograda');
+      art.querySelector('.estado').textContent = 'Lograda';
+      entrada.value = bandera;
+      entrada.readOnly = true;
+      art.querySelector('button').disabled = true;
+      mensaje.className = 'mensaje bien';
+      mensaje.textContent = '¡Bandera correcta!';
+    };
+    if (guardado[i]) marcar(guardado[i]);
+    const verificar = async () => {
+      const valor = entrada.value.trim();
+      if (!valor) return;
+      if (!window.crypto?.subtle) { mensaje.className = 'mensaje mal'; mensaje.textContent = 'Este navegador no puede verificar. Abre la página desde GitHub Pages (https).'; return; }
+      if ((await sha256(valor)) === m.h) {
+        guardado[i] = valor;
+        localStorage.setItem(CLAVE, JSON.stringify(guardado));
+        marcar(valor);
+        progreso();
+      } else {
+        mensaje.className = 'mensaje mal';
+        mensaje.textContent = /^FLAG\{.+\}$/.test(valor) ? 'No es esta. Revisa que la copiaste completa y sin espacios.' : 'Las banderas tienen la forma FLAG{...}';
+      }
+    };
+    art.querySelector('button').addEventListener('click', verificar);
+    entrada.addEventListener('keydown', (e) => { if (e.key === 'Enter') verificar(); });
+  });
+  progreso();
+
+  const nombre = document.getElementById('nombre');
+  nombre.value = localStorage.getItem('diplomado-lab1-nombre') || '';
+  nombre.addEventListener('input', () => localStorage.setItem('diplomado-lab1-nombre', nombre.value));
+
+  document.querySelectorAll('.pestanas button').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.pestanas button').forEach((x) => {
+        x.setAttribute('aria-selected', String(x === b));
+        document.getElementById(x.dataset.panel).hidden = x !== b;
+      });
+    });
+  });
+
+  const comando = `curl -fsSL ${new URL('../lab/reto.sh', location.href).href} | bash`;
+  document.querySelectorAll('[data-comando-reto]').forEach((pre) => {
+    pre.innerHTML = '<span class="pr">$</span> ';
+    pre.append(comando);
+  });
+  document.querySelectorAll('pre.terminal').forEach((pre) => {
+    const texto = pre.textContent.split('\n').map((l) => l.replace(/^\$\s?/, '')).join('\n').trim();
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copiar';
+    b.textContent = 'Copiar';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; }
+      catch (_) { b.textContent = 'Selecciona y copia'; }
+      setTimeout(() => { b.textContent = 'Copiar'; }, 1500);
+    });
+    pre.append(b);
+  });
+})();
+</script>
+</body>
+</html>

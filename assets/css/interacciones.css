@@ -1,0 +1,120 @@
+/* Componentes interactivos de las diapositivas */
+.deck button { font-family: var(--body); cursor: pointer; }
+.deck button:focus-visible, .deck input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* Temporizador */
+.temporizador {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--navy); color: var(--paper);
+  border-radius: 14px; padding: 12px 18px;
+  align-self: flex-start;
+}
+.temporizador .tiempo { font-family: var(--mono); font-size: 48px; font-weight: 600; min-width: 150px; text-align: center; font-variant-numeric: tabular-nums; }
+.temporizador button {
+  font-size: 20px; font-weight: 600; color: var(--navy); background: var(--amber);
+  border: none; border-radius: 8px; padding: 8px 14px;
+}
+.temporizador button.sec { background: #2A3E5C; color: var(--paper); }
+.temporizador.ultimo-minuto .tiempo { color: var(--amber); }
+.temporizador.terminado { background: var(--bad); }
+.temporizador.terminado .tiempo { color: #fff; animation: latido 1s ease-in-out 3; }
+@keyframes latido { 50% { opacity: .4; } }
+.oscura .temporizador { background: #050B14; }
+
+/* Verificador de secuencia */
+.verificador { display: flex; flex-direction: column; gap: 18px; }
+.verificador .entrada { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.verificador input {
+  font-family: var(--mono); font-size: 30px; padding: 10px 16px;
+  border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+}
+.verificador input.equipo { width: 260px; font-family: var(--body); font-size: 24px; }
+.verificador input.secuencia { width: 520px; letter-spacing: 6px; text-transform: uppercase; }
+.verificador button, .boton {
+  font-size: 22px; font-weight: 600; background: var(--blue); color: #fff;
+  border: none; border-radius: 10px; padding: 12px 22px;
+}
+.boton.sec { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+.verificador .casillas { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+.verificador .casilla {
+  height: 74px; border-radius: 10px; border: 2px solid var(--line); background: var(--card);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 30px; font-weight: 600; color: var(--ink);
+}
+.verificador .casilla small { font-size: 14px; color: var(--soft); font-weight: 400; }
+.verificador .casilla.bien { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.verificador .casilla.mal { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.verificador .resultado { font-size: 28px; color: var(--ink); min-height: 40px; }
+.verificador .ranking { display: flex; flex-wrap: wrap; gap: 10px; }
+.verificador .ranking span { font-size: 21px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 6px 16px; color: var(--ink); }
+.verificador .ranking span b { color: var(--blue); }
+
+/* Explorador (clic para ver explicación) */
+.explorador { display: flex; gap: 28px; align-items: stretch; }
+.explorador .piezas { display: flex; flex-direction: column; gap: 8px; }
+.explorador [data-info] {
+  font-family: var(--mono); font-size: 24px; text-align: left;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 8px 16px;
+}
+.explorador [data-info].activa { background: var(--blue); border-color: var(--blue); color: #fff; }
+.explorador .explorador-info {
+  flex: 1; min-width: 0; background: var(--navy); color: var(--soft-dark);
+  border-radius: 14px; padding: 28px 32px; font-size: 25px; line-height: 1.5;
+}
+.explorador .explorador-info h3 { color: var(--paper); font-family: var(--mono); margin-bottom: 10px; }
+.explorador .explorador-info code { background: #050B14; color: var(--amber); }
+
+/* Disección en línea (prompt, /etc/passwd, ls -l) */
+.diseccion { display: flex; flex-direction: column; gap: 22px; }
+.diseccion .linea {
+  font-family: var(--mono); font-size: 40px; background: var(--navy); color: #E6EDF7;
+  padding: 24px 30px; border-radius: 14px; display: flex; flex-wrap: wrap; gap: 0; align-items: baseline;
+}
+.diseccion .linea [data-info] {
+  font: inherit; color: inherit; background: transparent; border: none; padding: 2px 3px; border-radius: 6px;
+  border-bottom: 3px dashed #2A3E5C;
+}
+.diseccion .linea [data-info]:hover { background: #2A3E5C; }
+.diseccion .linea [data-info].activa { background: var(--amber); color: var(--navy); border-bottom-color: var(--amber); }
+.diseccion .linea .sep { color: #7F93AE; padding: 2px 0; }
+.diseccion .explorador-info {
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 22px 28px;
+  font-size: 26px; color: var(--ink); min-height: 120px;
+}
+.diseccion .explorador-info h3 { font-family: var(--mono); color: var(--blue); margin-bottom: 6px; font-size: 26px; }
+
+/* Calculadora de permisos */
+.calc-permisos { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; }
+.calc-permisos table { border-collapse: collapse; }
+.calc-permisos th { font-family: var(--mono); font-size: 20px; color: var(--blue); padding: 6px 14px; text-align: center; }
+.calc-permisos th.fila-t { text-align: left; color: var(--ink); font-family: var(--body); font-size: 24px; }
+.calc-permisos td { padding: 6px 14px; text-align: center; }
+.calc-permisos input[type="checkbox"] { width: 40px; height: 40px; accent-color: var(--blue); cursor: pointer; }
+.calc-permisos .salida { display: flex; flex-direction: column; gap: 16px; }
+.calc-permisos .valor { font-family: var(--mono); font-size: 60px; font-weight: 600; color: var(--ink); line-height: 1; }
+.calc-permisos .valor.sim { font-size: 52px; color: var(--blue); }
+.calc-permisos .cmd { font-family: var(--mono); font-size: 28px; background: var(--navy); color: var(--amber); padding: 12px 18px; border-radius: 10px; }
+.calc-permisos .lectura { font-size: 23px; color: var(--soft); }
+.calc-permisos .presets { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; align-items: center; }
+.calc-permisos .presets button { font-family: var(--mono); font-size: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 6px 14px; color: var(--ink); }
+.calc-permisos .presets button.peligro { border-color: var(--bad); color: var(--bad); }
+.calc-permisos .presets input { font-family: var(--mono); font-size: 22px; width: 120px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 8px; }
+
+/* Quiz */
+.quiz { display: flex; flex-direction: column; gap: 18px; }
+.quiz .pregunta { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.quiz .enunciado { font-size: 25px; color: var(--ink); font-weight: 600; }
+.quiz .opciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz .opcion { font-size: 22px; background: var(--paper); border: 2px solid var(--line); border-radius: 10px; padding: 8px 16px; color: var(--ink); }
+.quiz .opcion.correcta { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.quiz .opcion.incorrecta { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.quiz .explicacion { font-size: 21px; color: var(--soft); }
+.quiz .explicacion[hidden] { display: none; }
+.quiz-puntaje { font-family: var(--mono); font-size: 24px; color: var(--blue); }
+
+/* Botón copiar */
+pre.codigo .copiar {
+  position: absolute; top: 10px; right: 10px;
+  font: 600 15px var(--body); color: var(--navy); background: var(--amber);
+  border: none; border-radius: 6px; padding: 4px 10px;
+}
