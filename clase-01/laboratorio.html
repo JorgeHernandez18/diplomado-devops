@@ -31,24 +31,10 @@
     <h2>Entra a una terminal Linux</h2>
     <p class="nota">Elige la opción que te funcione. Todas sirven para el reto.</p>
     <div class="pestanas" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-panel="p-servidor">Servidor del aula</button>
-      <button type="button" role="tab" aria-selected="false" data-panel="p-navegador">En el navegador</button>
+      <button type="button" role="tab" aria-selected="true" data-panel="p-navegador">En el navegador (recomendado)</button>
       <button type="button" role="tab" aria-selected="false" data-panel="p-propio">Mi propio equipo</button>
     </div>
-    <div class="panel" id="p-servidor" role="tabpanel">
-      <p>El docente escribe en el tablero la dirección IP, tu usuario y la contraseña inicial.</p>
-      <ol>
-        <li>Abre una terminal: en Windows busca <b>PowerShell</b>; en Mac, <b>Terminal</b>.</li>
-        <li>Conéctate (cambia los datos por los tuyos):</li>
-      </ol>
-      <pre class="terminal"><span class="pr">$</span> ssh est01@192.168.0.10</pre>
-      <ol start="3">
-        <li>La primera vez responde <code>yes</code> y escribe la contraseña (no se ve mientras escribes, es normal).</li>
-        <li>Te pedirá cambiarla: escribe la actual y luego dos veces la nueva.</li>
-      </ol>
-      <p class="nota">En este servidor tu reto ya está creado: salta al paso 1.</p>
-    </div>
-    <div class="panel" id="p-navegador" role="tabpanel" hidden>
+    <div class="panel" id="p-navegador" role="tabpanel">
       <ol>
         <li>Abre <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">killercoda.com/playgrounds/scenario/ubuntu</a> e inicia sesión (con GitHub o Google).</li>
         <li>Espera a que aparezca la terminal y pega este comando para crear tu reto:</li>
@@ -88,6 +74,7 @@
         <li>Escribe sus nombres arriba y toma una <b>captura de esta página</b> donde se vean las banderas verificadas.</li>
         <li>En la terminal ejecuta el comando de abajo, copia lo que muestre y pégalo como comentario privado en la tarea.</li>
         <li>Sube la captura a la tarea <b>Laboratorio 1</b>. Plazo: jueves 10 de diciembre, 6:00 p.m.</li>
+        <li>¿Aún no estás en la clase de Classroom? Únete con el código <b class="mono">jmx3lrjt</b>.</li>
       </ol>
       <pre class="terminal"><span class="pr">$</span> history | tail -n 60</pre>
     </div>
