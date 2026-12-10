@@ -13,7 +13,7 @@ Sitio del curso: diapositivas interactivas, laboratorios y scripts. Es HTML est�
 | `clase-02/evaluacion.html` | Evaluación práctica individual de usuarios y permisos |
 | `clase-02/laboratorio.html` | Laboratorio 2: seis scripts en Bash con revisión automática |
 | `lab/reto.sh` | Crea el reto en `~/reto` (`curl -fsSL <sitio>/lab/reto.sh \| bash`) |
-| `lab/evaluacion.sh` | Crea el escenario de la evaluación en `/srv/nubefesc` e instala `revisar` (`\| sudo bash`) |
+| `lab/evaluacion.sh` | Crea el escenario de la evaluación en `/srv/tiendafesc` (variante al azar, tareas en `TAREAS.txt`) e instala `revisar` (`\| sudo bash`) |
 | `lab/lab2.sh` | Crea `~/lab2` con datos y el comando `./revisar` (`\| bash`) |
 | `lab/preparar_servidor.sh` | Solo docente: crea usuarios `estXX` con el reto en un servidor Ubuntu |
 | `assets/` | Estilos y motor de diapositivas compartidos |

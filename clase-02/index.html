@@ -38,7 +38,7 @@
     <tbody>
       <tr><td class="t">6:00</td><td><b>Repaso relámpago</b></td><td>Quiz y las 6 banderas de ayer</td><td class="d">15</td></tr>
       <tr><td class="t">6:15</td><td><b>Usuarios y permisos</b></td><td>Crear usuarios, grupos, chmod y chown</td><td class="d">35</td></tr>
-      <tr class="ahora"><td class="t">6:50</td><td><b>Evaluación práctica</b></td><td>Individual · rescate de permisos</td><td class="d">30</td></tr>
+      <tr class="ahora"><td class="t">6:50</td><td><b>Evaluación práctica</b></td><td>Individual · auditoría de permisos</td><td class="d">30</td></tr>
       <tr><td class="t">7:20</td><td><b>Pausa</b></td><td></td><td class="d">10</td></tr>
       <tr><td class="t">7:30</td><td><b>Bash scripting</b></td><td>Variables, condicionales, ciclos</td><td class="d">50</td></tr>
       <tr><td class="t">8:20</td><td><b>Laboratorio 2</b></td><td>En parejas · 6 scripts con revisión automática</td><td class="d">70</td></tr>
@@ -114,6 +114,7 @@
       <tr><td>Agregarla a un grupo (sin sacarla de otros)</td><td class="mono">sudo usermod -aG devops ana</td></tr>
       <tr><td>Ver quién es y en qué grupos está</td><td class="mono">id ana · groups ana</td></tr>
       <tr><td>Ponerle contraseña</td><td class="mono">sudo passwd ana</td></tr>
+      <tr><td>Cambiarle la shell (bloquear su entrada)</td><td class="mono">sudo usermod -s /usr/sbin/nologin ana</td></tr>
       <tr><td>Convertirme en ella</td><td class="mono">sudo su - ana · exit</td></tr>
       <tr><td>Borrarla con su carpeta</td><td class="mono">sudo userdel -r ana</td></tr>
     </tbody>
@@ -184,15 +185,15 @@
 </section>
 
 <!-- ============ EVALUACIÓN ============ -->
-<section class="calida" data-seccion="Evaluación" data-titulo="Evaluación: rescate en NubeFESC" data-hora="6:50">
+<section class="calida" data-seccion="Evaluación" data-titulo="Evaluación: auditoría en TiendaFESC" data-hora="6:50">
   <p class="ceja">Evaluación práctica · individual · 30 minutos</p>
-  <h2>Rescate de permisos en NubeFESC</h2>
-  <p class="grande">Una startup lanza mañana y su servidor quedó en desorden: cualquiera puede leer las contraseñas y borrar la página web. <b>Ponlo en orden.</b></p>
+  <h2>Auditoría de permisos en TiendaFESC</h2>
+  <p class="grande">La tienda abre el viernes: un exempleado aún puede entrar y cualquiera lee las credenciales. <b>Ponlo en orden.</b></p>
   <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
     <span class="etiqueta" style="color:var(--amber)">1 · CREA EL ESCENARIO (Killercoda o WSL)</span>
     <p class="mono" style="color:var(--paper);font-size:24px" data-comando-eval></p>
-    <span class="etiqueta" style="color:var(--amber)">2 · LAS 10 TAREAS ESTÁN EN</span>
-    <p class="mono" style="color:var(--paper);font-size:24px" data-url-eval></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · TUS 10 TAREAS (cada quien tiene su variante)</span>
+    <p class="mono" style="color:var(--paper);font-size:24px">cat /srv/tiendafesc/TAREAS.txt</p>
   </div>
   <div class="tarjetas c3">
     <div class="tarjeta"><h3>Se vale</h3><p><code>man</code>, <code>--help</code>, tus notas y estas diapositivas.</p></div>
@@ -200,36 +201,21 @@
     <div class="tarjeta"><h3>Nota automática</h3><p><code>sudo revisar "Tu nombre"</code> da tu nota de 0.0 a 5.0.</p></div>
   </div>
   <aside class="notas">
-    <p>Las soluciones están en la guía docente. En Killercoda son root: si <code>sudo</code> no existe, quitarlo del comando.</p>
+    <p>Cada estudiante recibe al azar la variante A, B, C o D; la variante sale en la captura. Las soluciones por variante están en la guía docente. En Killercoda son root: si <code>sudo</code> no existe, quitarlo del comando.</p>
     <p>Pasar por los puestos. Cualquier estudiante puede volver a ejecutar <code>sudo revisar</code> delante del docente para comprobar su nota.</p>
   </aside>
 </section>
 
-<section data-titulo="Las 10 tareas" data-hora="6:52" style="gap:20px">
-  <p class="ceja">Evaluación · /srv/nubefesc</p>
-  <h2>Las 10 tareas</h2>
-  <div class="fila">
-    <table class="tabla compacta" style="font-size:22px">
-      <tbody>
-        <tr><td class="t">1</td><td>Crea el grupo <code>devops</code></td></tr>
-        <tr><td class="t">2</td><td>Crea a <code>ana</code> con carpeta personal y shell <code>/bin/bash</code></td></tr>
-        <tr><td class="t">3</td><td>Agrega a <code>ana</code> al grupo <code>devops</code></td></tr>
-        <tr><td class="t">4</td><td>Crea el usuario de servicio <code>webapp</code>, que no pueda iniciar sesión</td></tr>
-        <tr><td class="t">5</td><td>Todo <code>app/</code> debe pertenecer a <code>ana</code> y al grupo <code>devops</code></td></tr>
-      </tbody>
-    </table>
-    <table class="tabla compacta" style="font-size:22px">
-      <tbody>
-        <tr><td class="t">6</td><td><code>deploy.sh</code>: dueño todo, grupo lee y ejecuta, otros nada</td></tr>
-        <tr><td class="t">7</td><td><code>.env</code>: solo el dueño lee y escribe</td></tr>
-        <tr><td class="t">8</td><td><code>borrar_todo.sh</code>: que nadie lo pueda ejecutar</td></tr>
-        <tr><td class="t">9</td><td><code>compartido/</code>: del grupo <code>devops</code>, que el grupo haga todo y otros nada</td></tr>
-        <tr><td class="t">10</td><td><code>index.html</code> en 644 y ningún archivo modificable por otros</td></tr>
-      </tbody>
-    </table>
+<section data-titulo="La evaluación en marcha" data-hora="6:52" style="gap:20px">
+  <p class="ceja">Evaluación · /srv/tiendafesc</p>
+  <h2>Tus tareas están en tu terminal</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">TAREAS 1 – 4</span><h3>Usuarios</h3><p>Un grupo, una persona nueva en ese grupo y un exempleado al que hay que quitarle el acceso <b>sin borrarlo</b>.</p></div>
+    <div class="tarjeta"><span class="etiqueta">TAREAS 5 – 8</span><h3>Dueños y permisos</h3><p>Te los piden como <code>rwxr-x---</code>: tú calculas el número.</p></div>
+    <div class="tarjeta"><span class="etiqueta">TAREAS 9 – 10</span><h3>Descuidos</h3><p>Un script peligroso y archivos que cualquiera puede modificar. Algunos están ocultos.</p></div>
   </div>
   <div class="entre centro">
-    <p>Cada tarea vale 0.5 · Revisa cuantas veces quieras · <b>Entrega: captura de <code>sudo revisar</code> en Classroom</b></p>
+    <p>Cada tarea vale 0.5 · Tu vecino tiene otra variante · <b>Entrega: captura de <code>sudo revisar</code> en Classroom</b></p>
     <div class="temporizador" data-minutos="30"></div>
   </div>
   <aside class="notas"><p>Iniciar el temporizador y dejar esta diapositiva en pantalla. A los 20 minutos avisar que quedan 10. Al terminar, todos suben la captura antes de la pausa.</p></aside>
@@ -478,7 +464,6 @@ done &lt; notas.txt</pre></div>
   // Direcciones calculadas desde donde esté publicado el sitio (GitHub Pages o local)
   const url = (ruta) => new URL(ruta, location.href).href;
   const poner = (sel, texto) => document.querySelectorAll(sel).forEach((e) => { e.textContent = texto; });
-  poner('[data-url-eval]', url('evaluacion.html'));
   poner('[data-url-lab2]', url('laboratorio.html'));
   poner('[data-comando-eval]', `curl -fsSL ${url('../lab/evaluacion.sh')} | sudo bash`);
   poner('[data-comando-lab2]', `curl -fsSL ${url('../lab/lab2.sh')} | bash`);

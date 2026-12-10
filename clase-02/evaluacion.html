@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluación · Rescate de permisos en NubeFESC</title>
+<title>Evaluación · Auditoría de permisos en TiendaFESC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
 <header class="cabecera">
   <div class="contenido">
     <p class="ceja">Diplomado Cloud y DevOps · Clase 2 · Evaluación práctica</p>
-    <h1>Rescate de permisos en NubeFESC</h1>
-    <p>La startup NubeFESC lanza su producto mañana. Quien administraba el servidor se fue y dejó todo en desorden: cualquiera puede leer las contraseñas y hasta modificar la página web. Tu trabajo es dejar el servidor en orden.</p>
-    <div class="datos"><span>Individual</span><span>30 minutos</span><span>10 tareas · 0.5 cada una</span><span>Nota automática de 0.0 a 5.0</span></div>
+    <h1>Auditoría de permisos en TiendaFESC</h1>
+    <p>TiendaFESC abre su tienda en línea el viernes. La auditoría encontró problemas: un exempleado todavía puede entrar, las credenciales las puede leer cualquiera y hay archivos que cualquier usuario podría modificar. Tu trabajo es dejar el servidor en orden.</p>
+    <div class="datos"><span>Individual</span><span>30 minutos</span><span>10 tareas · 0.5 cada una</span><span>Cada quien recibe su propia variante</span><span>Nota automática de 0.0 a 5.0</span></div>
   </div>
 </header>
 
@@ -35,27 +35,22 @@
     <h2>Crea el escenario</h2>
     <p class="nota">En una terminal Linux: <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">Killercoda (Ubuntu)</a> o WSL. Necesitas ser administrador, por eso va con <code>sudo</code>.</p>
     <pre class="terminal" data-comando="evaluacion.sh" data-sudo></pre>
-    <pre class="terminal"><span class="pr">$</span> cd /srv/nubefesc
-<span class="pr">$</span> cat LEEME.txt
+    <pre class="terminal"><span class="pr">$</span> cd /srv/tiendafesc
+<span class="pr">$</span> cat TAREAS.txt
 <span class="pr">$</span> ls -laR</pre>
     <p class="nota">En Killercoda ya eres root (el prompt termina en <code>#</code>): si dice que <code>sudo</code> no existe, quítalo del comando. Si te equivocas y quieres empezar de cero, agrega <code>-s -- reiniciar</code> al final: <code>… | sudo bash -s -- reiniciar</code>.</p>
   </section>
 
   <section class="bloque">
     <p class="ceja">Paso 2</p>
-    <h2>Las 10 tareas</h2>
-    <p class="nota">Todas las rutas están dentro de <code>/srv/nubefesc</code>. No borres archivos: arregla sus dueños y permisos.</p>
+    <h2>Tus 10 tareas están en tu terminal</h2>
+    <p class="nota">Al crear el escenario te toca una variante al azar (A, B, C o D), con sus propios usuarios, grupos y permisos. Tus tareas aparecen en pantalla y quedan guardadas en <code>/srv/tiendafesc/TAREAS.txt</code>. Tu vecino tiene otras: copiar no sirve.</p>
     <ol class="tareas">
-      <li><b>Grupo del equipo.</b> Crea el grupo <code>devops</code>.</li>
-      <li><b>Nueva integrante.</b> Crea el usuario <code>ana</code> con carpeta personal en <code>/home/ana</code> y shell <code>/bin/bash</code>.</li>
-      <li><b>Al equipo.</b> Agrega a <code>ana</code> al grupo <code>devops</code>.</li>
-      <li><b>Usuario de servicio.</b> Crea el usuario <code>webapp</code>, que corre la aplicación y <b>no debe poder iniciar sesión</b>.</li>
-      <li><b>Dueña de la app.</b> La carpeta <code>app/</code> y todo lo que contiene deben pertenecer al usuario <code>ana</code> y al grupo <code>devops</code>.</li>
-      <li><b>El despliegue.</b> <code>app/deploy.sh</code>: el dueño puede leer, escribir y ejecutar; el grupo puede leer y ejecutar; los demás, nada.</li>
-      <li><b>Los secretos.</b> <code>app/.env</code> tiene contraseñas: solo el dueño puede leerlo y escribirlo.</li>
-      <li><b>El script peligroso.</b> Nadie (ni dueño, ni grupo, ni otros) debe poder ejecutar <code>app/borrar_todo.sh</code>.</li>
-      <li><b>Carpeta del equipo.</b> <code>compartido/</code> debe pertenecer al grupo <code>devops</code>; el dueño y el grupo pueden todo, los demás nada.</li>
-      <li><b>La web y los descuidos.</b> <code>publico/index.html</code> debe quedar en <code>644</code>, y en todo <code>/srv/nubefesc</code> no puede quedar <b>ningún archivo</b> que los demás (otros) puedan modificar. Hay algunos escondidos.</li>
+      <li><b>Usuarios y grupos.</b> Crear un grupo y una persona con carpeta personal y shell, y meterla al grupo.</li>
+      <li><b>Un exempleado.</b> Quitarle el acceso a alguien sin borrar su usuario.</li>
+      <li><b>Dueños.</b> Cambiar el usuario y el grupo dueños de una carpeta completa.</li>
+      <li><b>Permisos.</b> Dejar archivos y carpetas exactamente con los permisos que te piden, escritos como <code>rwxr-x---</code>: tú calculas el número.</li>
+      <li><b>Descuidos.</b> Encontrar los archivos que cualquiera puede modificar, incluidos los ocultos, y arreglarlos sin borrar nada.</li>
     </ol>
   </section>
 
@@ -77,10 +72,10 @@
     <p class="ceja">Referencia permitida</p>
     <h2>Comandos que te pueden servir</h2>
     <div class="chuleta">
-      <div><b>USUARIOS</b>groupadd · useradd<br>usermod · userdel<br>id · groups<br>grep usuario /etc/passwd</div>
+      <div><b>USUARIOS</b>groupadd · useradd<br>usermod -aG · usermod -s<br>id · groups<br>grep usuario /etc/passwd</div>
       <div><b>DUEÑOS</b>chown usuario archivo<br>chown usuario:grupo archivo<br>chgrp grupo archivo<br>-R: todo lo de adentro</div>
       <div><b>PERMISOS</b>chmod 750 · 644 · 600<br>chmod u+x · g-w · o= · a-x<br>r = 4 · w = 2 · x = 1</div>
-      <div><b>REVISAR</b>ls -la · ls -ld carpeta<br>stat archivo<br>find . -type f -perm -o+w</div>
+      <div><b>REVISAR</b>ls -la · ls -ld carpeta<br>stat archivo<br>getent passwd usuario<br>find . -type f -perm -o+w</div>
     </div>
   </section>
 </main>
