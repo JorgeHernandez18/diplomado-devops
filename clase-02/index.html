@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 2 · Permisos y Bash · Diplomado Cloud y DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/presentacion.css">
+<link rel="stylesheet" href="../assets/css/interacciones.css">
+</head>
+<body>
+<main class="deck" aria-live="polite">
+
+<!-- ============ BIENVENIDA ============ -->
+<section class="oscura" data-seccion="Bienvenida" data-titulo="Portada" data-hora="6:00">
+  <p class="ceja">Diplomado · Clase 2 · Jueves 10 de diciembre de 2026</p>
+  <div class="espacio"></div>
+  <h1>Permisos, evaluación<br>y tus primeros <span class="acento">scripts</span></h1>
+  <p class="grande">Hoy cerramos usuarios y permisos, lo demuestras en una <b style="color:var(--paper)">evaluación práctica</b> y empiezas a automatizar con <b style="color:var(--paper)">Bash</b>.</p>
+  <div class="espacio"></div>
+  <div class="entre">
+    <p class="prompt">$ chmod +x futuro.sh &amp;&amp; ./futuro.sh</p>
+    <p class="mono peque">FESC · Aula A104 · 6:00–10:00 p.m. · Classroom: jmx3lrjt</p>
+  </div>
+  <aside class="notas">
+    <p>Abrir Killercoda desde ya: hoy todo pasa en la terminal.</p>
+    <p>Recordar lo acordado ayer: lo que quedó desde la diapositiva 22 se ve y se evalúa hoy.</p>
+  </aside>
+</section>
+
+<section data-titulo="Agenda de hoy" data-hora="6:02" style="gap:20px">
+  <p class="ceja">Jueves 10 de diciembre</p>
+  <h2>La agenda de hoy</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Hora</th><th>Bloque</th><th>Qué haces tú</th><th style="text-align:right">Min</th></tr></thead>
+    <tbody>
+      <tr><td class="t">6:00</td><td><b>Repaso relámpago</b></td><td>Quiz y las 6 banderas de ayer</td><td class="d">15</td></tr>
+      <tr><td class="t">6:15</td><td><b>Usuarios y permisos</b></td><td>Crear usuarios, grupos, chmod y chown</td><td class="d">35</td></tr>
+      <tr class="ahora"><td class="t">6:50</td><td><b>Evaluación práctica</b></td><td>Individual · rescate de permisos</td><td class="d">30</td></tr>
+      <tr><td class="t">7:20</td><td><b>Pausa</b></td><td></td><td class="d">10</td></tr>
+      <tr><td class="t">7:30</td><td><b>Bash scripting</b></td><td>Variables, condicionales, ciclos</td><td class="d">50</td></tr>
+      <tr><td class="t">8:20</td><td><b>Laboratorio 2</b></td><td>En parejas · 6 scripts con revisión automática</td><td class="d">70</td></tr>
+      <tr><td class="t">9:30</td><td><b>Cierre</b></td><td>Muestra en vivo, ticket y tarea</td><td class="d">30</td></tr>
+    </tbody>
+  </table>
+  <aside class="notas"><p>Dejar claro desde el inicio que la evaluación es a las 6:50 y que es individual. El bloque de permisos es la preparación.</p></aside>
+</section>
+
+<section data-titulo="Repaso relámpago" data-hora="6:05">
+  <p class="ceja">Repaso · ¿qué quedó de ayer?</p>
+  <h2>Quiz relámpago</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado">1 · ¿Qué comando muestra los archivos ocultos?</p><div class="opciones"><button type="button" class="opcion">ls -h</button><button type="button" class="opcion" data-correcta="si">ls -a</button><button type="button" class="opcion">cat -a</button></div></div>
+    <div class="pregunta"><p class="enunciado">2 · Estás en <code>/home/ana/app</code>. ¿A dónde te lleva <code>cd ..</code>?</p><div class="opciones"><button type="button" class="opcion">/</button><button type="button" class="opcion">/home</button><button type="button" class="opcion" data-correcta="si">/home/ana</button></div></div>
+    <div class="pregunta"><p class="enunciado">3 · ¿Qué hace <code>2&gt;/dev/null</code>?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">Oculta los errores</button><button type="button" class="opcion">Borra el archivo</button><button type="button" class="opcion">Divide entre 2</button></div></div>
+    <div class="pregunta"><p class="enunciado">4 · ¿Cómo buscas "error" dentro de <code>app.log</code>?</p><div class="opciones"><button type="button" class="opcion">find error app.log</button><button type="button" class="opcion" data-correcta="si">grep error app.log</button><button type="button" class="opcion">ls error</button></div></div>
+    <div class="pregunta"><p class="enunciado">5 · El prompt termina en <code>#</code>. ¿Qué significa?</p><div class="opciones"><button type="button" class="opcion">Hay un error</button><button type="button" class="opcion">Es un comentario</button><button type="button" class="opcion" data-correcta="si">Eres root</button></div></div>
+    <div class="pregunta"><p class="enunciado">6 · ¿Qué hace la tubería <code>|</code>?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">Pasa la salida a otro comando</button><button type="button" class="opcion">Separa archivos</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>A mano alzada antes de cada clic. La 3 conecta con el bloque de hoy: los "Permission denied" que ocultábamos ayer.</p></aside>
+</section>
+
+<section data-titulo="Las 6 banderas en 6 comandos" data-hora="6:10">
+  <p class="ceja">Laboratorio 1 · solucionario</p>
+  <h2>Las 6 banderas en 6 comandos</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta paso"><span class="etiqueta">1 · LO INVISIBLE</span><p class="mono" style="color:var(--ink)">ls -a<br>cat .bandera</p></div>
+    <div class="tarjeta paso"><span class="etiqueta">2 · LA BODEGA</span><p class="mono" style="color:var(--ink)">find . -name "bandera*"</p></div>
+    <div class="tarjeta paso"><span class="etiqueta">3 · EL PAJAR</span><p class="mono" style="color:var(--ink)">grep FLAG servidor.log</p></div>
+    <div class="tarjeta paso"><span class="etiqueta">4 · EL GUION</span><p class="mono" style="color:var(--ink)">cat ./-bandera</p></div>
+    <div class="tarjeta paso resaltada"><span class="etiqueta">5 · PERMISO DENEGADO</span><p class="mono" style="color:var(--paper)">chmod +x revelar.sh<br>./revelar.sh</p></div>
+    <div class="tarjeta paso"><span class="etiqueta">6 · EL PESO EXACTO</span><p class="mono" style="color:var(--ink)">find . -size 1337c<br>echo "…" | base64 -d</p></div>
+  </div>
+  <p class="paso">La 5 es el puente a hoy: <b class="acento">¿quién decide qué se puede ejecutar?</b></p>
+  <aside class="notas"><p>Preguntar cuál costó más. Revelar una a una (→). Si alguien no entregó, el plazo era hoy a las 6:00 p.m.: decidir si se recibe hasta el final de la clase.</p></aside>
+</section>
+
+<!-- ============ USUARIOS Y PERMISOS ============ -->
+<section class="oscura" data-seccion="Usuarios y permisos" data-titulo="Linux es multiusuario" data-hora="6:15">
+  <p class="ceja">Usuarios y permisos</p>
+  <div class="espacio"></div>
+  <h1>¿Por qué apareció<br><span class="acento">Permission denied</span>?</h1>
+  <p class="grande">Porque en Linux cada archivo tiene <b style="color:var(--paper)">dueño</b>, <b style="color:var(--paper)">grupo</b> y <b style="color:var(--paper)">permisos</b>. Y cada programa corre como algún usuario.</p>
+  <div class="espacio"></div>
+  <p class="prompt">$ cat /etc/shadow → Permission denied</p>
+  <aside class="notas"><p>Pedir que ejecuten <code>cat /etc/shadow</code> sin ser root (en WSL). En Killercoda son root: preguntar por qué ahí sí funciona.</p></aside>
+</section>
+
+<section data-titulo="Todo tiene dueño" data-hora="6:18">
+  <p class="ceja">Usuarios · clic en cada campo</p>
+  <h2>Cada usuario es una línea de <code style="font-size:inherit">/etc/passwd</code></h2>
+  <div class="diseccion">
+    <div class="linea" style="font-size:36px">
+      <button type="button" data-nombre="Nombre de usuario" data-info="El que ves en el prompt y en <code>whoami</code>.">estudiante</button><span class="sep">:</span><button type="button" data-nombre="Contraseña" data-info="Una <code>x</code> significa que la contraseña (cifrada) está en <code>/etc/shadow</code>, que solo root puede leer.">x</button><span class="sep">:</span><button type="button" data-nombre="UID" data-info="El número que Linux usa de verdad. root es 0. Los usuarios de sistema suelen estar por debajo de 1000 y las personas desde 1000.">1001</button><span class="sep">:</span><button type="button" data-nombre="GID" data-info="El grupo principal. Los grupos permiten dar permisos a un equipo completo, por ejemplo <code>devops</code>.">1001</button><span class="sep">:</span><button type="button" data-nombre="Descripción" data-info="Nombre completo u otra información. Puede ir vacío.">Estudiante FESC</button><span class="sep">:</span><button type="button" data-nombre="Carpeta personal" data-info="Su <code>~</code>. Ahí llega al iniciar sesión.">/home/estudiante</button><span class="sep">:</span><button type="button" data-nombre="Shell" data-info="El programa que interpreta sus comandos. <code>/usr/sbin/nologin</code> significa que ese usuario no puede entrar: así se protegen los usuarios de servicios como <code>www-data</code>.">/bin/bash</button>
+    </div>
+    <div class="explorador-info"><h3>Siete campos separados por dos puntos</h3><p>Haz clic en cada uno. Luego compara con tu línea: <code>grep $USER /etc/passwd</code></p></div>
+  </div>
+  <pre class="codigo"><span class="pr">$</span> id            <span class="com"># mi UID, GID y grupos</span>
+<span class="pr">$</span> sudo whoami   <span class="com"># actuar como root un momento (si tienes permiso)</span></pre>
+  <aside class="notas"><p>Preguntar por qué hay tantos usuarios que no son personas (<code>daemon</code>, <code>www-data</code>, <code>sshd</code>): cada servicio corre con su propio usuario para limitar el daño si lo atacan. Eso es seguridad básica del módulo 1.</p></aside>
+</section>
+
+<section data-titulo="Crear usuarios y grupos" data-hora="6:25">
+  <p class="ceja">Usuarios · comandos de administración</p>
+  <h2>Crear usuarios y grupos</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Necesito…</th><th>Comando</th></tr></thead>
+    <tbody>
+      <tr><td>Crear un grupo</td><td class="mono">sudo groupadd devops</td></tr>
+      <tr><td>Crear una persona con carpeta y shell</td><td class="mono">sudo useradd -m -s /bin/bash ana</td></tr>
+      <tr><td>Agregarla a un grupo (sin sacarla de otros)</td><td class="mono">sudo usermod -aG devops ana</td></tr>
+      <tr><td>Ver quién es y en qué grupos está</td><td class="mono">id ana · groups ana</td></tr>
+      <tr><td>Ponerle contraseña</td><td class="mono">sudo passwd ana</td></tr>
+      <tr><td>Convertirme en ella</td><td class="mono">sudo su - ana · exit</td></tr>
+      <tr><td>Borrarla con su carpeta</td><td class="mono">sudo userdel -r ana</td></tr>
+    </tbody>
+  </table>
+  <p class="paso"><b>-m</b> crea la carpeta personal · <b>-s</b> elige la shell · <b>-aG</b>: sin la <b>a</b> la sacas de sus otros grupos.</p>
+  <aside class="notas">
+    <p>Hacerlo en vivo en Killercoda y revisar después con <code>grep ana /etc/passwd</code> y <code>ls -ld /home/ana</code>.</p>
+    <p>Preguntar: ¿qué shell le pondrían a un usuario de servicio que nunca debe iniciar sesión? (la de la diapositiva anterior: <code>/usr/sbin/nologin</code>).</p>
+  </aside>
+</section>
+
+<section data-titulo="Leer ls -l" data-hora="6:30">
+  <p class="ceja">Permisos · clic en cada parte</p>
+  <h2>Qué dice <code style="font-size:inherit">ls -l</code></h2>
+  <div class="diseccion">
+    <div class="linea" style="font-size:36px">
+      <button type="button" data-nombre="Tipo" data-info="<code>-</code> archivo, <code>d</code> carpeta, <code>l</code> enlace.">-</button><button type="button" data-nombre="Propietario (u)" data-info="<code>rwx</code>: el dueño puede leer, escribir y ejecutar.">rwx</button><button type="button" data-nombre="Grupo (g)" data-info="<code>r-x</code>: los del grupo pueden leer y ejecutar, pero no modificar.">r-x</button><button type="button" data-nombre="Otros (o)" data-info="<code>---</code>: el resto del mundo no puede hacer nada.">---</button><span class="sep">&nbsp;1&nbsp;</span><button type="button" data-nombre="Propietario" data-info="El usuario dueño. Se cambia con <code>chown</code> (requiere sudo).">kevin</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Grupo" data-info="El grupo dueño. Se cambia con <code>chgrp</code> o <code>chown kevin:devops</code>.">devops</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Tamaño" data-info="En bytes. Con <code>ls -lh</code> lo ves en K, M o G.">2048</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Fecha" data-info="Última modificación.">dic 9 18:30</button><span class="sep">&nbsp;</span><button type="button" data-nombre="Nombre" data-info="Si empieza con punto (<code>.bashrc</code>) es oculto: solo aparece con <code>ls -a</code>.">deploy.sh</button>
+    </div>
+    <div class="explorador-info"><h3>r = leer · w = escribir · x = ejecutar</h3><p>Tres grupos de tres: <b>propietario</b>, <b>grupo</b> y <b>otros</b>. En una carpeta, <code>x</code> significa poder entrar.</p></div>
+  </div>
+  <aside class="notas"><p>Pedir que ejecuten <code>ls -l /etc/shadow /etc/passwd</code> y expliquen por qué uno se puede leer y el otro no.</p></aside>
+</section>
+
+<section data-titulo="Calculadora de chmod" data-hora="6:35">
+  <p class="ceja">Permisos · interactivo</p>
+  <h2>chmod: los permisos en números</h2>
+  <p>Cada permiso vale un número: <b>r = 4</b>, <b>w = 2</b>, <b>x = 1</b>. Se suman por columna.</p>
+  <div class="calc-permisos" data-inicial="750"></div>
+  <aside class="notas">
+    <p>Retos al grupo antes de marcar: ¿qué número para un script que solo yo ejecuto? (700). ¿Una página web que todos leen? (644). ¿Una llave SSH privada? (600).</p>
+    <p>Mostrar también la forma simbólica: <code>chmod +x script.sh</code>, <code>chmod g-w archivo</code>, <code>chmod o= archivo</code>.</p>
+  </aside>
+</section>
+
+<section data-titulo="chmod simbólico y chown" data-hora="6:40">
+  <p class="ceja">Permisos · cambiar dueños y permisos</p>
+  <h2>chmod con letras, chown y find</h2>
+  <div class="fila">
+    <pre class="codigo" style="flex:1.35;font-size:22px"><span class="com"># chmod con letras: quién (u g o a) ± qué (r w x)</span>
+<span class="pr">$</span> chmod u+x deploy.sh   <span class="com"># dueño puede ejecutar</span>
+<span class="pr">$</span> chmod g-w notas.txt   <span class="com"># grupo ya no escribe</span>
+<span class="pr">$</span> chmod o= secreto.txt  <span class="com"># otros: nada</span>
+<span class="pr">$</span> chmod a-x viejo.sh    <span class="com"># nadie ejecuta</span>
+
+<span class="com"># chown: cambiar dueño y grupo (con sudo)</span>
+<span class="pr">$</span> sudo chown ana informe.txt
+<span class="pr">$</span> sudo chown ana:devops informe.txt
+<span class="pr">$</span> sudo chown -R ana:devops app/  <span class="com"># -R: todo lo de adentro</span></pre>
+    <div style="flex:.75;display:flex;flex-direction:column;gap:20px">
+      <div class="tarjeta"><span class="etiqueta">EN CARPETAS</span><p><b>r</b> listar · <b>w</b> crear y borrar adentro · <b>x</b> entrar</p></div>
+      <div class="tarjeta resaltada paso"><span class="etiqueta">BUSCAR PELIGROS</span><p class="mono" style="color:var(--paper);font-size:22px">find /srv -type f -perm -o+w</p><p style="color:var(--soft-dark)">Archivos que <b style="color:var(--paper)">cualquiera</b> puede modificar.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Demostrar <code>chmod 777</code> sobre un archivo y luego encontrarlo con <code>find -perm -o+w</code>. Este comando les va a servir en la evaluación.</p></aside>
+</section>
+
+<section class="calida" data-titulo="¿Qué número le pondrías?" data-hora="6:45">
+  <p class="ceja">Práctica relámpago · votación</p>
+  <h2>¿Qué número le pondrías?</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado">Un script que solo yo ejecuto</p><div class="opciones"><button type="button" class="opcion">777</button><button type="button" class="opcion" data-correcta="si">700</button><button type="button" class="opcion">644</button></div></div>
+    <div class="pregunta"><p class="enunciado">Una página web que todos leen</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">644</button><button type="button" class="opcion">600</button><button type="button" class="opcion">666</button></div></div>
+    <div class="pregunta"><p class="enunciado">Un <code>.env</code> con contraseñas</p><div class="opciones"><button type="button" class="opcion">640</button><button type="button" class="opcion">755</button><button type="button" class="opcion" data-correcta="si">600</button></div></div>
+    <div class="pregunta"><p class="enunciado">Una carpeta solo para el equipo</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">770</button><button type="button" class="opcion">777</button><button type="button" class="opcion">700</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>Si alguna falla mucho, volver a la calculadora. Después de esta diapositiva arranca la evaluación.</p></aside>
+</section>
+
+<!-- ============ EVALUACIÓN ============ -->
+<section class="calida" data-seccion="Evaluación" data-titulo="Evaluación: rescate en NubeFESC" data-hora="6:50">
+  <p class="ceja">Evaluación práctica · individual · 30 minutos</p>
+  <h2>Rescate de permisos en NubeFESC</h2>
+  <p class="grande">Una startup lanza mañana y su servidor quedó en desorden: cualquiera puede leer las contraseñas y borrar la página web. <b>Ponlo en orden.</b></p>
+  <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
+    <span class="etiqueta" style="color:var(--amber)">1 · CREA EL ESCENARIO (Killercoda o WSL)</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-comando-eval></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · LAS 10 TAREAS ESTÁN EN</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-url-eval></p>
+  </div>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><h3>Se vale</h3><p><code>man</code>, <code>--help</code>, tus notas y estas diapositivas.</p></div>
+    <div class="tarjeta"><h3>No se vale</h3><p>IA, chat ni compañeros. Es individual.</p></div>
+    <div class="tarjeta"><h3>Nota automática</h3><p><code>sudo revisar "Tu nombre"</code> da tu nota de 0.0 a 5.0.</p></div>
+  </div>
+  <aside class="notas">
+    <p>Las soluciones están en la guía docente. En Killercoda son root: si <code>sudo</code> no existe, quitarlo del comando.</p>
+    <p>Pasar por los puestos. Cualquier estudiante puede volver a ejecutar <code>sudo revisar</code> delante del docente para comprobar su nota.</p>
+  </aside>
+</section>
+
+<section data-titulo="Las 10 tareas" data-hora="6:52" style="gap:20px">
+  <p class="ceja">Evaluación · /srv/nubefesc</p>
+  <h2>Las 10 tareas</h2>
+  <div class="fila">
+    <table class="tabla compacta" style="font-size:22px">
+      <tbody>
+        <tr><td class="t">1</td><td>Crea el grupo <code>devops</code></td></tr>
+        <tr><td class="t">2</td><td>Crea a <code>ana</code> con carpeta personal y shell <code>/bin/bash</code></td></tr>
+        <tr><td class="t">3</td><td>Agrega a <code>ana</code> al grupo <code>devops</code></td></tr>
+        <tr><td class="t">4</td><td>Crea el usuario de servicio <code>webapp</code>, que no pueda iniciar sesión</td></tr>
+        <tr><td class="t">5</td><td>Todo <code>app/</code> debe pertenecer a <code>ana</code> y al grupo <code>devops</code></td></tr>
+      </tbody>
+    </table>
+    <table class="tabla compacta" style="font-size:22px">
+      <tbody>
+        <tr><td class="t">6</td><td><code>deploy.sh</code>: dueño todo, grupo lee y ejecuta, otros nada</td></tr>
+        <tr><td class="t">7</td><td><code>.env</code>: solo el dueño lee y escribe</td></tr>
+        <tr><td class="t">8</td><td><code>borrar_todo.sh</code>: que nadie lo pueda ejecutar</td></tr>
+        <tr><td class="t">9</td><td><code>compartido/</code>: del grupo <code>devops</code>, que el grupo haga todo y otros nada</td></tr>
+        <tr><td class="t">10</td><td><code>index.html</code> en 644 y ningún archivo modificable por otros</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="entre centro">
+    <p>Cada tarea vale 0.5 · Revisa cuantas veces quieras · <b>Entrega: captura de <code>sudo revisar</code> en Classroom</b></p>
+    <div class="temporizador" data-minutos="30"></div>
+  </div>
+  <aside class="notas"><p>Iniciar el temporizador y dejar esta diapositiva en pantalla. A los 20 minutos avisar que quedan 10. Al terminar, todos suben la captura antes de la pausa.</p></aside>
+</section>
+
+<section class="oscura" data-titulo="Pausa" data-hora="7:20">
+  <p class="ceja">Pausa</p>
+  <div class="espacio"></div>
+  <h1>10 minutos</h1>
+  <p class="grande">Al volver: ¿cuántas veces escribiste el mismo comando hoy? <span class="acento">Eso se automatiza.</span></p>
+  <div class="espacio"></div>
+  <div class="temporizador" data-minutos="10"></div>
+  <aside class="notas"><p>Revisar en Classroom quién subió la captura de la evaluación.</p></aside>
+</section>
+
+<!-- ============ BASH ============ -->
+<section class="oscura" data-seccion="Bash scripting" data-titulo="Bash scripting" data-hora="7:30">
+  <p class="ceja">Bash scripting</p>
+  <div class="espacio"></div>
+  <h1>Si lo escribes dos veces,<br><span class="acento">automatízalo</span></h1>
+  <p class="grande">Un script es una lista de comandos guardada en un archivo. Lo que hoy haces a mano, mañana lo hace el servidor solo.</p>
+  <div class="espacio"></div>
+  <p class="prompt">$ ./monitor.sh → Disco: 37 %  Memoria: 52 %  OK</p>
+  <aside class="notas"><p>Contar casos reales: respaldos nocturnos, revisar el disco cada 5 minutos, desplegar una app con un solo comando. En el módulo 3 los pipelines de CI/CD son, en el fondo, scripts.</p></aside>
+</section>
+
+<section data-titulo="Tu primer script" data-hora="7:33">
+  <p class="ceja">Bash · tres pasos</p>
+  <h2>Tu primer script en tres pasos</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="num">1</span><h3>Escríbelo</h3><p class="mono" style="color:var(--ink)">nano hola.sh</p><p class="peque">Guardar: Ctrl+O, Enter<br>Salir: Ctrl+X</p></div>
+    <div class="tarjeta"><span class="num">2</span><h3>Dale permiso</h3><p class="mono" style="color:var(--ink)">chmod +x hola.sh</p><p class="peque">Sin la x, Permission denied (como en la bandera 5).</p></div>
+    <div class="tarjeta"><span class="num">3</span><h3>Ejecútalo</h3><p class="mono" style="color:var(--ink)">./hola.sh</p><p class="peque">El <code>./</code> dice "el que está aquí".</p></div>
+  </div>
+  <pre class="codigo">#!/bin/bash
+<span class="com"># Mi primer script</span>
+echo "Hola, soy $USER y estoy en $(hostname)"</pre>
+  <aside class="notas"><p>Hacerlo en vivo, despacio. Que todos lo tengan funcionando antes de seguir: es la base del laboratorio.</p></aside>
+</section>
+
+<section data-titulo="Anatomía de un script" data-hora="7:38">
+  <p class="ceja">Bash · clic en cada parte</p>
+  <h2>Anatomía de un script</h2>
+  <div class="diseccion">
+    <div class="linea script"><button type="button" data-nombre="Shebang" data-info="La primera línea dice qué programa interpreta el archivo. Sin ella, el sistema no sabe que es Bash.">#!/bin/bash</button>
+<button type="button" data-nombre="Comentario" data-info="Todo lo que va después de <code>#</code> lo ignora Bash. Es para quien lea el script mañana (probablemente tú)."><span class="com"># Cuenta los archivos de una carpeta</span></button>
+<button type="button" data-nombre="Variable" data-info="<code>NOMBRE=valor</code> sin espacios alrededor del igual. Por convención, en mayúsculas.">CARPETA</button>=<button type="button" data-nombre="Argumento $1" data-info="Lo primero que escribes después del nombre del script: en <code>./contar.sh /etc</code>, <code>$1</code> vale <code>/etc</code>. El segundo es <code>$2</code> y la cantidad es <code>$#</code>.">$1</button>
+<button type="button" data-nombre="Condicional" data-info="<code>if [ condición ]; then ... fi</code>. Los espacios dentro de los corchetes son obligatorios. <code>! -d</code> significa: no es una carpeta.">if [ ! -d "$CARPETA" ]; then</button>
+  echo "Uso: ./contar.sh CARPETA"
+  <button type="button" data-nombre="Código de salida" data-info="<code>exit 0</code> es éxito; cualquier otro número es error. Otros programas (y los pipelines) lo leen para saber si algo falló.">exit 1</button>
+fi
+TOTAL=<button type="button" data-nombre="Sustitución de comandos" data-info="<code>$(comando)</code> ejecuta el comando y guarda su salida. Aquí, el número que imprime <code>wc -l</code>.">$(ls "$CARPETA" | wc -l)</button>
+echo "En <button type="button" data-nombre="Usar la variable" data-info="Con <code>$</code> delante se lee el valor. Entre comillas dobles para que los espacios no rompan nada.">$CARPETA</button> hay $TOTAL archivos"</div>
+    <div class="explorador-info"><h3>Haz clic en cada parte</h3><p>Este script es pequeño, pero tiene todo lo que necesitas para el laboratorio.</p></div>
+  </div>
+  <aside class="notas"><p>Escribirlo en vivo como <code>contar.sh</code> y probar: <code>./contar.sh /etc</code>, <code>./contar.sh</code> (sin argumento) y <code>echo $?</code> después de cada uno.</p></aside>
+</section>
+
+<section data-titulo="Variables y argumentos" data-hora="7:45">
+  <p class="ceja">Bash · variables</p>
+  <h2>Variables y argumentos</h2>
+  <div class="fila">
+    <table class="tabla compacta" style="flex:1.2">
+      <tbody>
+        <tr><td class="mono">NOMBRE="Ana"</td><td>Guardar un valor</td></tr>
+        <tr><td class="mono">echo "$NOMBRE"</td><td>Leerlo</td></tr>
+        <tr><td class="mono">$1 · $2 · $#</td><td>Argumentos y cuántos son</td></tr>
+        <tr><td class="mono">HOY=$(date +%F)</td><td>Guardar la salida de un comando</td></tr>
+        <tr><td class="mono">echo $((7 * 6))</td><td>Hacer cuentas con enteros</td></tr>
+        <tr><td class="mono">read -p "Edad: " EDAD</td><td>Preguntarle al usuario</td></tr>
+        <tr><td class="mono">$USER · $HOME</td><td>Variables que ya existen</td></tr>
+      </tbody>
+    </table>
+    <div style="flex:.8;display:flex;flex-direction:column;gap:20px">
+      <div class="tarjeta" style="border-color:var(--bad)"><span class="etiqueta" style="color:var(--bad)">ERROR CLÁSICO</span><p class="mono" style="color:var(--ink)">NOMBRE = "Ana"</p><p>bash: NOMBRE: command not found. <b>Sin espacios</b> alrededor del <code>=</code>.</p></div>
+      <div class="tarjeta"><span class="etiqueta">BUENA COSTUMBRE</span><p>Pon las variables entre comillas: <code>"$1"</code>. Así un nombre con espacios no rompe el script.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Probar en vivo el error del espacio: es el primero que van a cometer en el laboratorio.</p></aside>
+</section>
+
+<section data-titulo="Condicionales" data-hora="7:52">
+  <p class="ceja">Bash · decisiones</p>
+  <h2>Condicionales: if</h2>
+  <div class="fila">
+    <pre class="codigo" style="flex:1">#!/bin/bash
+NOTA=$1
+if [ "$NOTA" -ge 3 ]; then
+  echo "Aprobaste"
+elif [ "$NOTA" -ge 2 ]; then
+  echo "Casi: habilitación"
+else
+  echo "Reprobaste"
+fi</pre>
+    <table class="tabla compacta" style="flex:1;font-size:22px">
+      <thead><tr><th>Prueba</th><th>Es verdad si…</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">-eq -ne</td><td>números iguales · distintos</td></tr>
+        <tr><td class="mono">-gt -lt</td><td>mayor que · menor que</td></tr>
+        <tr><td class="mono">-ge -le</td><td>mayor o igual · menor o igual</td></tr>
+        <tr><td class="mono">= !=</td><td>textos iguales · distintos</td></tr>
+        <tr><td class="mono">-z "$X"</td><td>X está vacía</td></tr>
+        <tr><td class="mono">-f · -d</td><td>existe el archivo · la carpeta</td></tr>
+        <tr><td class="mono">!</td><td>niega la prueba</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="paso">Los espacios en <code>[ "$NOTA" -ge 3 ]</code> son obligatorios: <code>[</code> es un comando.</p>
+  <aside class="notas"><p>Preguntar cómo saber si un número es par: <code>$((N % 2))</code> es 0. Es la misión 2 del laboratorio; no dar el script completo.</p></aside>
+</section>
+
+<section data-titulo="Ciclos y códigos de salida" data-hora="8:00">
+  <p class="ceja">Bash · repetir</p>
+  <h2>Ciclos y códigos de salida</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">FOR CON NÚMEROS</span><pre class="codigo" style="font-size:21px;padding:14px 18px">for i in {1..5}; do
+  echo "Vuelta $i"
+done</pre></div>
+    <div class="tarjeta"><span class="etiqueta">FOR CON ARCHIVOS</span><pre class="codigo" style="font-size:21px;padding:14px 18px">for f in *.log; do
+  echo "$f: $(wc -l &lt; "$f")"
+done</pre></div>
+    <div class="tarjeta"><span class="etiqueta">WHILE CON LÍNEAS</span><pre class="codigo" style="font-size:21px;padding:14px 18px">while read linea; do
+  echo "&gt; $linea"
+done &lt; notas.txt</pre></div>
+  </div>
+  <div class="tarjeta resaltada paso">
+    <span class="etiqueta">CADA COMANDO RESPONDE 0 (BIEN) U OTRO NÚMERO (ERROR)</span>
+    <p class="mono" style="color:var(--paper);font-size:24px">ls /no/existe; echo $?   <span style="color:var(--soft-dark)"># 2</span><br>mkdir respaldos &amp;&amp; cd respaldos   <span style="color:var(--soft-dark)"># &amp;&amp; solo si el primero salió bien</span></p>
+  </div>
+  <aside class="notas"><p>El <code>for i in {1..10}</code> es la misión 4 (tabla de multiplicar). Los códigos de salida son la forma en que un pipeline de CI/CD sabe si una prueba falló.</p></aside>
+</section>
+
+<section data-titulo="Ingredientes del monitor" data-hora="8:07">
+  <p class="ceja">Bash · del comando al número</p>
+  <h2>Ingredientes de un script de monitoreo</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Quiero…</th><th>Comando</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Uso del disco raíz</td><td class="mono">df -h /</td><td class="mono">… 37% /</td></tr>
+      <tr class="paso"><td>Solo la fila 2, columna 5</td><td class="mono">df / | awk 'NR==2 {print $5}'</td><td class="mono">37%</td></tr>
+      <tr class="paso"><td>Sin el símbolo %</td><td class="mono">… | tr -d '%'</td><td class="mono">37</td></tr>
+      <tr class="paso"><td>Memoria</td><td class="mono">free -h</td><td class="mono">Mem: 3.8Gi …</td></tr>
+      <tr class="paso"><td>Cuántos procesos</td><td class="mono">ps aux | wc -l</td><td class="mono">142</td></tr>
+      <tr class="paso"><td>Desde cuándo está prendido</td><td class="mono">uptime -p</td><td class="mono">up 3 hours</td></tr>
+    </tbody>
+  </table>
+  <p class="paso">Con el número en una variable ya puedes decidir: <code>if [ "$DISCO" -gt 80 ]; then echo "ALERTA"; fi</code></p>
+  <aside class="notas"><p>Construir la tubería en vivo, paso a paso, mostrando la salida de cada pedazo. <code>awk</code> solo se usa aquí para tomar una columna: no hace falta explicarlo a fondo.</p></aside>
+</section>
+
+<section class="calida" data-titulo="¿Qué imprime?" data-hora="8:13">
+  <p class="ceja">Práctica · predice antes de ejecutar</p>
+  <h2>¿Qué imprime?</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado"><code>NOMBRE = "Ana"</code></p><div class="opciones"><button type="button" class="opcion">Nada, guarda Ana</button><button type="button" class="opcion" data-correcta="si">command not found</button></div></div>
+    <div class="pregunta"><p class="enunciado"><code>echo $((7 % 2))</code></p><div class="opciones"><button type="button" class="opcion">3.5</button><button type="button" class="opcion" data-correcta="si">1</button><button type="button" class="opcion">0</button></div></div>
+    <div class="pregunta"><p class="enunciado"><code>./saluda.sh Luis Ana</code> con <code>echo $2</code></p><div class="opciones"><button type="button" class="opcion">Luis</button><button type="button" class="opcion" data-correcta="si">Ana</button><button type="button" class="opcion">2</button></div></div>
+    <div class="pregunta"><p class="enunciado"><code>[ 10 -gt 9 ] &amp;&amp; echo sí || echo no</code></p><div class="opciones"><button type="button" class="opcion" data-correcta="si">sí</button><button type="button" class="opcion">no</button></div></div>
+    <div class="pregunta"><p class="enunciado"><code>for i in 1 2 3; do echo -n "$i "; done</code></p><div class="opciones"><button type="button" class="opcion" data-correcta="si">1 2 3</button><button type="button" class="opcion">i i i</button><button type="button" class="opcion">3</button></div></div>
+    <div class="pregunta"><p class="enunciado"><code>ls /no/existe; echo $?</code></p><div class="opciones"><button type="button" class="opcion">0</button><button type="button" class="opcion" data-correcta="si">Un número distinto de 0</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>Votar primero, después ejecutar en Killercoda para comprobar. Es más memorable verlo fallar que oírlo.</p></aside>
+</section>
+
+<!-- ============ LABORATORIO 2 ============ -->
+<section class="calida" data-seccion="Laboratorio 2" data-titulo="Laboratorio 2: tu caja de herramientas" data-hora="8:20">
+  <p class="ceja">Laboratorio 2 · parejas · 70 minutos</p>
+  <h2>Tu caja de herramientas en Bash</h2>
+  <p class="grande">Seis scripts, de lo simple a lo útil. El último, <code>monitor.sh</code>, es la primera pieza de tu <b>entregable del módulo 1</b>.</p>
+  <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
+    <span class="etiqueta" style="color:var(--amber)">1 · PREPARA TU CARPETA</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-comando-lab2></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · INSTRUCCIONES Y PISTAS</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-url-lab2></p>
+  </div>
+  <p><code>./revisar</code> prueba tus scripts y te dice qué falla. <b>Uno escribe, el otro revisa. Cambian en cada script.</b></p>
+  <aside class="notas"><p>Las soluciones de referencia están en la guía docente. Los primeros 10 minutos, pasar por los puestos revisando que todos sepan usar nano y <code>./revisar</code>.</p></aside>
+</section>
+
+<section data-titulo="Las 6 misiones" data-hora="8:25">
+  <p class="ceja">Laboratorio 2 · misiones</p>
+  <h2>Seis scripts</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>#</th><th>Script</th><th>Ejemplo</th><th>Practicas</th></tr></thead>
+    <tbody>
+      <tr><td class="t">1</td><td class="mono">saludo.sh</td><td class="mono">./saludo.sh Ana</td><td><code>$1</code>, <code>if -z</code>, <code>exit</code></td></tr>
+      <tr><td class="t">2</td><td class="mono">par_impar.sh</td><td class="mono">./par_impar.sh 7</td><td><code>$(( ))</code>, <code>%</code></td></tr>
+      <tr><td class="t">3</td><td class="mono">contar_errores.sh</td><td class="mono">./contar_errores.sh datos/acceso.log</td><td><code>-f</code>, <code>grep -c</code></td></tr>
+      <tr><td class="t">4</td><td class="mono">tabla.sh</td><td class="mono">./tabla.sh 7</td><td><code>for</code></td></tr>
+      <tr><td class="t">5</td><td class="mono">respaldo.sh</td><td class="mono">./respaldo.sh datos/proyecto</td><td><code>tar</code>, <code>date</code>, <code>basename</code></td></tr>
+      <tr><td class="t">6</td><td class="mono">monitor.sh</td><td class="mono">./monitor.sh 80</td><td><code>df</code>, <code>awk</code>, <code>if -gt</code></td></tr>
+    </tbody>
+  </table>
+  <div class="entre centro">
+    <p>Entrega: <code>./revisar "Nombre 1 y Nombre 2"</code> y pega <code>entrega_lab2.txt</code> en Classroom</p>
+    <div class="temporizador" data-minutos="70"></div>
+  </div>
+  <aside class="notas">
+    <p>Iniciar el temporizador. A los 30 minutos, preguntar en voz alta quién ya pasó la 3. Si muchos se atascan con la 5, explicar <code>basename</code> y <code>date +%Y%m%d-%H%M%S</code> en el tablero.</p>
+    <p>Meta realista en clase: 1 a 4. La 5 y la 6 pueden quedar de tarea.</p>
+  </aside>
+</section>
+
+<section data-titulo="Chuleta de Bash">
+  <p class="ceja">Referencia rápida</p>
+  <h2>Chuleta de Bash</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">EMPEZAR</span><p class="mono" style="color:var(--ink)">#!/bin/bash<br>nano script.sh<br>chmod +x script.sh<br>./script.sh</p></div>
+    <div class="tarjeta"><span class="etiqueta">VARIABLES</span><p class="mono" style="color:var(--ink)">X="valor"  "$X"<br>$1 $2 $#<br>Y=$(comando)<br>$(( 5 % 2 ))</p></div>
+    <div class="tarjeta"><span class="etiqueta">DECIDIR</span><p class="mono" style="color:var(--ink)">if [ "$X" -gt 5 ]; then<br>elif … else … fi<br>-z · -f · -d · !</p></div>
+    <div class="tarjeta"><span class="etiqueta">REPETIR</span><p class="mono" style="color:var(--ink)">for i in {1..10}; do<br>  …<br>done</p></div>
+    <div class="tarjeta"><span class="etiqueta">SALIR</span><p class="mono" style="color:var(--ink)">exit 0 · exit 1<br>echo $?<br>cmd1 &amp;&amp; cmd2</p></div>
+    <div class="tarjeta"><span class="etiqueta">ÚTILES</span><p class="mono" style="color:var(--ink)">grep -c · basename<br>date +%Y%m%d<br>tar -czf a.tar.gz dir</p></div>
+  </div>
+  <aside class="notas"><p>La misma chuleta está en la página del laboratorio.</p></aside>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section data-seccion="Cierre" data-titulo="Muestra en vivo" data-hora="9:30">
+  <p class="ceja">Cierre · muestra en vivo</p>
+  <h2>¿Quién proyecta su <code style="font-size:inherit">monitor.sh</code>?</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="num">1</span><h3>Lo ejecutan</h3><p><code>./monitor.sh 80</code> y <code>./monitor.sh 0</code></p></div>
+    <div class="tarjeta"><span class="num">2</span><h3>Lo explican</h3><p>Una línea que les costó y cómo la resolvieron.</p></div>
+    <div class="tarjeta"><span class="num">3</span><h3>El grupo mejora</h3><p>¿Qué le agregarían? ¿Memoria, procesos, un registro con la fecha?</p></div>
+  </div>
+  <p class="grande paso">Mañana este script viaja a otro servidor por <b class="acento">SSH</b>.</p>
+  <aside class="notas"><p>Dos parejas, 5 minutos cada una. Elegir una pareja que llegó a la 6 y otra que se quedó en la 4 para mostrar el error que la detuvo.</p></aside>
+</section>
+
+<section class="oscura" data-titulo="Ticket de salida y próxima clase" data-hora="9:50">
+  <p class="ceja">Cierre</p>
+  <h2>Antes de irte</h2>
+  <div class="tarjetas c3" style="flex:1">
+    <div class="tarjeta"><span class="etiqueta">TICKET DE SALIDA · Classroom</span><h3>Responde en 2 líneas</h3><p>¿Qué parte de Bash te costó más? ¿Qué tarea repetitiva de tu vida automatizarías?</p></div>
+    <div class="tarjeta"><span class="etiqueta">TAREA · hasta mañana 6:00 p.m.</span><h3>Termina el laboratorio 2</h3><p>Pega tu <code>entrega_lab2.txt</code> en Classroom. Si no subiste la captura de la evaluación, súbela hoy.</p></div>
+    <div class="tarjeta"><span class="etiqueta">MAÑANA · viernes 11 de dic</span><h3>Redes y SSH</h3><p>IP, puertos, DNS, llaves SSH y firewall. <b style="color:var(--paper)">Trae tu cuenta de GitHub creada.</b></p></div>
+  </div>
+  <p class="prompt">$ exit <span style="color:var(--soft-dark)"># nos vemos mañana a las 6:00</span></p>
+  <aside class="notas"><p>Recordar que Killercoda borra todo al cerrar la sesión: que copien sus scripts (o el <code>entrega_lab2.txt</code>) antes de cerrar.</p></aside>
+</section>
+
+</main>
+<script>
+  // Direcciones calculadas desde donde esté publicado el sitio (GitHub Pages o local)
+  const url = (ruta) => new URL(ruta, location.href).href;
+  const poner = (sel, texto) => document.querySelectorAll(sel).forEach((e) => { e.textContent = texto; });
+  poner('[data-url-eval]', url('evaluacion.html'));
+  poner('[data-url-lab2]', url('laboratorio.html'));
+  poner('[data-comando-eval]', `curl -fsSL ${url('../lab/evaluacion.sh')} | sudo bash`);
+  poner('[data-comando-lab2]', `curl -fsSL ${url('../lab/lab2.sh')} | bash`);
+</script>
+<script src="../assets/js/presentacion.js"></script>
+<script src="../assets/js/interacciones.js"></script>
+</body>
+</html>

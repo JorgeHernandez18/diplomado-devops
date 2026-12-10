@@ -118,3 +118,9 @@ pre.codigo .copiar {
   font: 600 15px var(--body); color: var(--navy); background: var(--amber);
   border: none; border-radius: 6px; padding: 4px 10px;
 }
+
+/* Disección de un script de varias líneas */
+.diseccion .linea.script { display: block; white-space: pre; font-size: 27px; line-height: 1.42; padding: 16px 30px; }
+.diseccion:has(.linea.script) { gap: 16px; }
+.diseccion:has(.linea.script) .explorador-info { min-height: 0; padding: 16px 24px; font-size: 24px; }
+.diseccion .linea.script .com { color: #7F93AE; }

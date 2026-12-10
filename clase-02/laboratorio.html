@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio 2 · Tu caja de herramientas en Bash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Clase 2 · Laboratorio 2</p>
+    <h1>Tu caja de herramientas en Bash</h1>
+    <p>Seis scripts, de lo simple a lo útil. El comando <code>./revisar</code> los prueba y te dice qué falla. El último, <code>monitor.sh</code>, es la primera pieza de tu entregable del módulo 1.</p>
+    <div class="datos"><span>Parejas</span><span>70 minutos</span><span>Uno escribe, el otro revisa</span><span>Cambien de rol en cada script</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="progreso" data-clave="diplomado-lab2" aria-live="polite">
+    <span class="nota">Marca cada script cuando <code>./revisar</code> le ponga ✔</span>
+    <div class="barra"><span></span></div>
+    <b class="contador">0 / 6</b>
+  </div>
+
+  <section class="bloque">
+    <p class="ceja">Paso 0</p>
+    <h2>Abre una terminal Linux</h2>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-panel="p-navegador">En el navegador (recomendado)</button>
+      <button type="button" role="tab" aria-selected="false" data-panel="p-propio">Mi propio equipo</button>
+    </div>
+    <div class="panel" id="p-navegador" role="tabpanel">
+      <p>Abre <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">killercoda.com/playgrounds/scenario/ubuntu</a> e inicia sesión con GitHub o Google.</p>
+      <p class="nota">La sesión dura un tiempo limitado y al cerrarse se borra todo. Antes de cerrar, genera tu entrega (paso 3) y cópiala.</p>
+    </div>
+    <div class="panel" id="p-propio" role="tabpanel" hidden>
+      <p><b>Windows:</b> Ubuntu en WSL. <b>Linux:</b> tu terminal. <b>Mac:</b> sirve para casi todo, pero <code>monitor.sh</code> usa <code>free</code>, que no existe en Mac: para esa misión usa Killercoda.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 1</p>
+    <h2>Prepara tu carpeta</h2>
+    <pre class="terminal" data-comando="lab2.sh"></pre>
+    <pre class="terminal"><span class="pr">$</span> cd ~/lab2
+<span class="pr">$</span> cat LEEME.txt
+<span class="pr">$</span> ./revisar</pre>
+    <p class="nota">Cada script va dentro de <code>~/lab2</code>. Así se escribe uno con <b>nano</b>:</p>
+    <pre class="terminal"><span class="pr">$</span> nano saludo.sh          <span class="com"># escribe el script</span>
+<span class="com">  Ctrl+O, Enter            guardar · Ctrl+X  salir</span>
+<span class="pr">$</span> chmod +x saludo.sh       <span class="com"># darle permiso de ejecución</span>
+<span class="pr">$</span> ./saludo.sh Ana          <span class="com"># probarlo</span>
+<span class="pr">$</span> ./revisar                <span class="com"># ¿ya pasa?</span></pre>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 2</p>
+    <h2>Los 6 scripts</h2>
+    <p class="nota">Todos empiezan con <code>#!/bin/bash</code>. Intenta primero sin pistas. La pista 2 trae un esqueleto con espacios <code>___</code> por llenar.</p>
+
+    <article class="mision" data-id="1">
+      <header><h3>1 · saludo.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe un nombre y saluda. Si no le das nombre, explica cómo se usa y termina con error (<code>exit 1</code>).</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./saludo.sh Ana
+Hola, Ana. Bienvenido a ubuntu
+<span class="pr">$</span> ./saludo.sh
+Uso: ./saludo.sh NOMBRE</pre>
+      <details><summary>Pista 1</summary><p><code>$1</code> es lo primero que escribes después del script. <code>[ -z "$1" ]</code> es verdad si está vacío.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+if [ ___ "$1" ]; then
+  echo "Uso: ./saludo.sh NOMBRE"
+  exit ___
+fi
+echo "Hola, ___. Bienvenido a $(hostname)"</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="2">
+      <header><h3>2 · par_impar.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe un número entero y dice si es par o impar.</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./par_impar.sh 7
+7 es impar
+<span class="pr">$</span> ./par_impar.sh 10
+10 es par</pre>
+      <details><summary>Pista 1</summary><p><code>$(( N % 2 ))</code> es el residuo de dividir entre 2. Si da 0, el número es par.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+N=$1
+if [ $(( N % 2 )) -eq ___ ]; then
+  echo "$N es par"
+else
+  echo "___"
+fi</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="3">
+      <header><h3>3 · contar_errores.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe un archivo de registro y muestra <b>solo el número</b> de líneas que contienen <code>ERROR</code>. Si el archivo no existe, avisa y termina con <code>exit 1</code>. <code>./revisar</code> también lo prueba con otro archivo, así que no sirve escribir el número a mano.</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./contar_errores.sh datos/acceso.log
+60
+<span class="pr">$</span> ./contar_errores.sh no_existe.log
+No existe el archivo no_existe.log</pre>
+      <details><summary>Pista 1</summary><p><code>grep -c PALABRA archivo</code> cuenta las líneas que contienen la palabra. <code>[ ! -f "$1" ]</code> es verdad si el archivo no existe.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+ARCHIVO=$1
+if [ ! -f "$ARCHIVO" ]; then
+  echo "No existe el archivo $ARCHIVO"
+  exit 1
+fi
+grep ___ ERROR "$ARCHIVO"</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="4">
+      <header><h3>4 · tabla.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe un número y muestra su tabla de multiplicar del 1 al 10, exactamente con este formato.</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./tabla.sh 7
+7 x 1 = 7
+7 x 2 = 14
+…
+7 x 10 = 70</pre>
+      <details><summary>Pista 1</summary><p><code>for i in {1..10}; do … done</code> repite con <code>i</code> de 1 a 10. Multiplica con <code>$(( $1 * i ))</code>.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+for i in {1..10}; do
+  echo "$1 x $i = ___"
+done</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="5">
+      <header><h3>5 · respaldo.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe una carpeta y la comprime en <code>~/respaldos/NOMBRE_FECHA.tar.gz</code>, donde NOMBRE es el nombre de la carpeta (sin la ruta). Si la carpeta no existe, avisa y termina con <code>exit 1</code>.</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./respaldo.sh datos/proyecto
+Respaldo creado: /root/respaldos/proyecto_20261210-203015.tar.gz
+<span class="pr">$</span> tar -tzf ~/respaldos/proyecto_*.tar.gz
+proyecto/
+proyecto/index.html …</pre>
+      <details><summary>Pista 1</summary><p><code>basename datos/proyecto</code> da <code>proyecto</code>. <code>date +%Y%m%d-%H%M%S</code> da la fecha y hora. <code>mkdir -p ~/respaldos</code> no falla si ya existe. <code>tar -czf destino.tar.gz carpeta</code> comprime.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+CARPETA=$1
+if [ ! -d "$CARPETA" ]; then
+  echo "No existe la carpeta $CARPETA"
+  exit 1
+fi
+NOMBRE=$(basename "$CARPETA")
+FECHA=$(date +%Y%m%d-%H%M%S)
+DESTINO=~/respaldos/${NOMBRE}_${FECHA}.tar.gz
+mkdir -p ~/respaldos
+tar -czf "$DESTINO" ___
+echo "Respaldo creado: $DESTINO"</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="6">
+      <header><h3>6 · monitor.sh</h3><span class="estado">Pendiente</span></header>
+      <p>Recibe un umbral en porcentaje. Muestra el uso del disco y de la memoria, y escribe <code>ALERTA</code> si el disco supera el umbral, o <code>OK</code> si no.</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ./monitor.sh 80
+Disco: 37 %  Memoria: 52 %
+OK
+<span class="pr">$</span> ./monitor.sh 20
+Disco: 37 %  Memoria: 52 %
+ALERTA: el disco supera el 20 %</pre>
+      <details><summary>Pista 1</summary><p>Uso del disco como número: <code>df / | awk 'NR==2 {print $5}' | tr -d '%'</code>. Memoria en porcentaje: <code>free | awk '/Mem:/ {printf "%d", $3/$2*100}'</code>. Compara números con <code>-gt</code>.</p></details>
+      <details><summary>Pista 2 · esqueleto</summary><pre class="terminal" data-sin-copiar>#!/bin/bash
+UMBRAL=$1
+DISCO=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+MEMORIA=$(free | awk '/Mem:/ {printf "%d", $3/$2*100}')
+echo "Disco: $DISCO %  Memoria: $MEMORIA %"
+if [ ___ ]; then
+  echo "ALERTA: el disco supera el $UMBRAL %"
+else
+  echo "OK"
+fi</pre></details>
+      <details><summary>Reto extra</summary><p>Si no le dan umbral, que use 80: <code>UMBRAL=${1:-80}</code>. Agrega cuántos procesos corren (<code>ps aux | wc -l</code>) y guarda cada ejecución con la fecha en <code>~/monitor.log</code> usando <code>&gt;&gt;</code>.</p></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> ./revisar ya le pone ✔</label>
+    </article>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 3</p>
+    <h2>Entrega en Classroom</h2>
+    <div class="entrega">
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+        <li>Genera la entrega con los nombres de la pareja. Esto crea <code>entrega_lab2.txt</code> con su resultado y el código de los 6 scripts.</li>
+        <li>Muéstrala con <code>cat</code>, copia todo el texto y pégalo en la tarea <b>Laboratorio 2</b>. Plazo: viernes 11 de diciembre, 6:00 p.m.</li>
+        <li>Cada integrante de la pareja entrega en su propia cuenta.</li>
+        <li>¿Aún no estás en Classroom? Código de la clase: <b class="mono">jmx3lrjt</b>.</li>
+      </ol>
+      <pre class="terminal"><span class="pr">$</span> ./revisar "Nombre 1 y Nombre 2"
+<span class="pr">$</span> cat entrega_lab2.txt</pre>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Referencia</p>
+    <h2>Chuleta de Bash</h2>
+    <div class="chuleta">
+      <div><b>EMPEZAR</b>#!/bin/bash<br>nano script.sh<br>chmod +x script.sh<br>./script.sh</div>
+      <div><b>VARIABLES</b>X="valor" (sin espacios)<br>echo "$X"<br>$1 $2 · $# cuántos<br>Y=$(comando)</div>
+      <div><b>CUENTAS</b>$(( 5 + 2 )) · $(( 7 % 2 ))<br>-eq -ne -gt -lt -ge -le</div>
+      <div><b>DECIDIR</b>if [ "$X" -gt 5 ]; then<br>elif [ … ]; then<br>else … fi<br>-z vacío · -f archivo · -d carpeta</div>
+      <div><b>REPETIR</b>for i in {1..10}; do<br>  echo "$i"<br>done</div>
+      <div><b>SALIR</b>exit 0 (bien) · exit 1 (error)<br>echo $?<br>cmd1 &amp;&amp; cmd2</div>
+    </div>
+  </section>
+</main>
+<footer class="pie-sitio">FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps · <a href="../index.html">Volver al inicio</a></footer>
+<script src="../assets/js/pagina.js"></script>
+</body>
+</html>

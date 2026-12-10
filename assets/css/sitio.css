@@ -78,3 +78,14 @@ pre.terminal .copiar { position: absolute; top: 8px; right: 8px; font: 600 13px 
 .chuleta div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font: 14px/1.7 var(--mono); }
 .chuleta div b { display: block; font: 600 12px var(--mono); letter-spacing: .1em; color: var(--blue); margin-bottom: 4px; }
 footer.pie-sitio { text-align: center; color: var(--soft); font-size: 14px; padding: 24px; }
+
+/* Lista de tareas de la evaluación */
+ol.tareas { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
+ol.tareas li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+ol.tareas li::marker { font: 600 16px var(--mono); color: var(--blue); }
+
+/* Casilla de logro del laboratorio 2 */
+.mision label.hecho { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ok); cursor: pointer; }
+.mision label.hecho input { width: 18px; height: 18px; accent-color: var(--ok); }
+.mision .ejemplo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .mision .ejemplo { grid-template-columns: 1fr; } }

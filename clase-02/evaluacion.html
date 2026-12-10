@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación · Rescate de permisos en NubeFESC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Clase 2 · Evaluación práctica</p>
+    <h1>Rescate de permisos en NubeFESC</h1>
+    <p>La startup NubeFESC lanza su producto mañana. Quien administraba el servidor se fue y dejó todo en desorden: cualquiera puede leer las contraseñas y hasta modificar la página web. Tu trabajo es dejar el servidor en orden.</p>
+    <div class="datos"><span>Individual</span><span>30 minutos</span><span>10 tareas · 0.5 cada una</span><span>Nota automática de 0.0 a 5.0</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <section class="bloque">
+    <p class="ceja">Reglas</p>
+    <h2>Antes de empezar</h2>
+    <div class="chuleta">
+      <div><b>SE VALE</b>man comando<br>comando --help<br>tus notas y las diapositivas</div>
+      <div><b>NO SE VALE</b>IA ni chats<br>ayuda de compañeros<br>borrar archivos del escenario</div>
+      <div><b>NOTA</b>sudo revisar "Tu nombre"<br>revisa cuantas veces quieras<br>vale la captura que subas</div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 1</p>
+    <h2>Crea el escenario</h2>
+    <p class="nota">En una terminal Linux: <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">Killercoda (Ubuntu)</a> o WSL. Necesitas ser administrador, por eso va con <code>sudo</code>.</p>
+    <pre class="terminal" data-comando="evaluacion.sh" data-sudo></pre>
+    <pre class="terminal"><span class="pr">$</span> cd /srv/nubefesc
+<span class="pr">$</span> cat LEEME.txt
+<span class="pr">$</span> ls -laR</pre>
+    <p class="nota">En Killercoda ya eres root (el prompt termina en <code>#</code>): si dice que <code>sudo</code> no existe, quítalo del comando. Si te equivocas y quieres empezar de cero, agrega <code>-s -- reiniciar</code> al final: <code>… | sudo bash -s -- reiniciar</code>.</p>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 2</p>
+    <h2>Las 10 tareas</h2>
+    <p class="nota">Todas las rutas están dentro de <code>/srv/nubefesc</code>. No borres archivos: arregla sus dueños y permisos.</p>
+    <ol class="tareas">
+      <li><b>Grupo del equipo.</b> Crea el grupo <code>devops</code>.</li>
+      <li><b>Nueva integrante.</b> Crea el usuario <code>ana</code> con carpeta personal en <code>/home/ana</code> y shell <code>/bin/bash</code>.</li>
+      <li><b>Al equipo.</b> Agrega a <code>ana</code> al grupo <code>devops</code>.</li>
+      <li><b>Usuario de servicio.</b> Crea el usuario <code>webapp</code>, que corre la aplicación y <b>no debe poder iniciar sesión</b>.</li>
+      <li><b>Dueña de la app.</b> La carpeta <code>app/</code> y todo lo que contiene deben pertenecer al usuario <code>ana</code> y al grupo <code>devops</code>.</li>
+      <li><b>El despliegue.</b> <code>app/deploy.sh</code>: el dueño puede leer, escribir y ejecutar; el grupo puede leer y ejecutar; los demás, nada.</li>
+      <li><b>Los secretos.</b> <code>app/.env</code> tiene contraseñas: solo el dueño puede leerlo y escribirlo.</li>
+      <li><b>El script peligroso.</b> Nadie (ni dueño, ni grupo, ni otros) debe poder ejecutar <code>app/borrar_todo.sh</code>.</li>
+      <li><b>Carpeta del equipo.</b> <code>compartido/</code> debe pertenecer al grupo <code>devops</code>; el dueño y el grupo pueden todo, los demás nada.</li>
+      <li><b>La web y los descuidos.</b> <code>publico/index.html</code> debe quedar en <code>644</code>, y en todo <code>/srv/nubefesc</code> no puede quedar <b>ningún archivo</b> que los demás (otros) puedan modificar. Hay algunos escondidos.</li>
+    </ol>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 3</p>
+    <h2>Revisa tu nota y entrega</h2>
+    <pre class="terminal"><span class="pr">$</span> sudo revisar "Tu nombre completo"</pre>
+    <div class="entrega">
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+        <li>Ejecuta <code>sudo revisar</code> con tu nombre completo. Muestra cada tarea con ✔ o ✘, tu nota y un código de verificación.</li>
+        <li>Toma una <b>captura de la pantalla completa</b> donde se vea el resultado.</li>
+        <li>Súbela a la tarea <b>Evaluación · Usuarios y permisos</b> en Classroom antes de la pausa.</li>
+        <li>¿Aún no estás en Classroom? Código de la clase: <b class="mono">jmx3lrjt</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Referencia permitida</p>
+    <h2>Comandos que te pueden servir</h2>
+    <div class="chuleta">
+      <div><b>USUARIOS</b>groupadd · useradd<br>usermod · userdel<br>id · groups<br>grep usuario /etc/passwd</div>
+      <div><b>DUEÑOS</b>chown usuario archivo<br>chown usuario:grupo archivo<br>chgrp grupo archivo<br>-R: todo lo de adentro</div>
+      <div><b>PERMISOS</b>chmod 750 · 644 · 600<br>chmod u+x · g-w · o= · a-x<br>r = 4 · w = 2 · x = 1</div>
+      <div><b>REVISAR</b>ls -la · ls -ld carpeta<br>stat archivo<br>find . -type f -perm -o+w</div>
+    </div>
+  </section>
+</main>
+<footer class="pie-sitio">FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps · <a href="../index.html">Volver al inicio</a></footer>
+<script src="../assets/js/pagina.js"></script>
+</body>
+</html>

@@ -9,7 +9,12 @@ Sitio del curso: diapositivas interactivas, laboratorios y scripts. Es HTML est�
 | `index.html` | Portal con la lista de clases |
 | `clase-01/index.html` | Diapositivas de la clase 1 (Bienvenida y Linux esencial) |
 | `clase-01/laboratorio.html` | Laboratorio 1: búsqueda del tesoro, verificación de banderas |
+| `clase-02/index.html` | Diapositivas de la clase 2 (Permisos y Bash scripting) |
+| `clase-02/evaluacion.html` | Evaluación práctica individual de usuarios y permisos |
+| `clase-02/laboratorio.html` | Laboratorio 2: seis scripts en Bash con revisión automática |
 | `lab/reto.sh` | Crea el reto en `~/reto` (`curl -fsSL <sitio>/lab/reto.sh \| bash`) |
+| `lab/evaluacion.sh` | Crea el escenario de la evaluación en `/srv/nubefesc` e instala `revisar` (`\| sudo bash`) |
+| `lab/lab2.sh` | Crea `~/lab2` con datos y el comando `./revisar` (`\| bash`) |
 | `lab/preparar_servidor.sh` | Solo docente: crea usuarios `estXX` con el reto en un servidor Ubuntu |
 | `assets/` | Estilos y motor de diapositivas compartidos |
 
