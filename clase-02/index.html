@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/presentacion.css">
 <link rel="stylesheet" href="../assets/css/interacciones.css">
+<link rel="stylesheet" href="../assets/css/permisos-visual.css">
 </head>
 <body>
 <main class="deck" aria-live="polite">
@@ -89,7 +90,7 @@
   <aside class="notas"><p>Pedir que ejecuten <code>cat /etc/shadow</code> sin ser root (en WSL). En Killercoda son root: preguntar por qué ahí sí funciona.</p></aside>
 </section>
 
-<section data-titulo="Todo tiene dueño" data-hora="6:18">
+<section data-titulo="Todo tiene dueño" data-hora="6:17">
   <p class="ceja">Usuarios · clic en cada campo</p>
   <h2>Cada usuario es una línea de <code style="font-size:inherit">/etc/passwd</code></h2>
   <div class="diseccion">
@@ -101,6 +102,18 @@
   <pre class="codigo"><span class="pr">$</span> id            <span class="com"># mi UID, GID y grupos</span>
 <span class="pr">$</span> sudo whoami   <span class="com"># actuar como root un momento (si tienes permiso)</span></pre>
   <aside class="notas"><p>Preguntar por qué hay tantos usuarios que no son personas (<code>daemon</code>, <code>www-data</code>, <code>sshd</code>): cada servicio corre con su propio usuario para limitar el daño si lo atacan. Eso es seguridad básica del módulo 1.</p></aside>
+</section>
+
+<section data-titulo="Usuarios y grupos en vivo" data-hora="6:20" style="gap:18px">
+  <p class="ceja">Usuarios y grupos · ejecuta y mira</p>
+  <h2>Cada comando cambia el servidor</h2>
+  <div class="sim-usuarios"></div>
+  <aside class="notas">
+    <p><b>Cómo usarla:</b> clic en “Ejecutar el siguiente” y, antes de cada clic, preguntar al grupo qué creen que va a pasar. También se puede hacer clic directo sobre un comando.</p>
+    <p><b>Qué decir:</b> un <b>usuario</b> es una cuenta (persona o programa). Un <b>grupo</b> es una caja de usuarios: sirve para dar permisos a todo un equipo de una vez, en vez de uno por uno.</p>
+    <p>Señalar abajo cómo cada comando escribe una línea en <code>/etc/passwd</code> (usuarios) o en <code>/etc/group</code> (grupos): Linux “anota” todo en archivos de texto.</p>
+    <p>En <b>webapp</b>: los programas (la web, la base de datos) corren con su propio usuario, sin poder iniciar sesión. Si alguien lo ataca, solo controla lo de ese usuario.</p>
+  </aside>
 </section>
 
 <section data-titulo="Crear usuarios y grupos" data-hora="6:25">
@@ -126,7 +139,7 @@
   </aside>
 </section>
 
-<section data-titulo="Leer ls -l" data-hora="6:30">
+<section data-titulo="Leer ls -l" data-hora="6:27">
   <p class="ceja">Permisos · clic en cada parte</p>
   <h2>Qué dice <code style="font-size:inherit">ls -l</code></h2>
   <div class="diseccion">
@@ -138,7 +151,7 @@
   <aside class="notas"><p>Pedir que ejecuten <code>ls -l /etc/shadow /etc/passwd</code> y expliquen por qué uno se puede leer y el otro no.</p></aside>
 </section>
 
-<section data-titulo="Calculadora de chmod" data-hora="6:35">
+<section data-titulo="Calculadora de chmod" data-hora="6:30">
   <p class="ceja">Permisos · interactivo</p>
   <h2>chmod: los permisos en números</h2>
   <p>Cada permiso vale un número: <b>r = 4</b>, <b>w = 2</b>, <b>x = 1</b>. Se suman por columna.</p>
@@ -149,7 +162,18 @@
   </aside>
 </section>
 
-<section data-titulo="chmod simbólico y chown" data-hora="6:40">
+<section data-titulo="¿Quién puede qué?" data-hora="6:34" style="gap:16px">
+  <p class="ceja">Permisos · interactivo</p>
+  <h2>¿Quién puede qué con este archivo?</h2>
+  <div class="quien-puede" data-inicial="750"></div>
+  <aside class="notas">
+    <p><b>La idea clave:</b> Linux mira a cada persona y se hace tres preguntas en orden: ¿es el dueño? ¿está en el grupo del archivo? Si no, es “otros”. Solo usa <b>una</b> de las tres columnas.</p>
+    <p><b>Guion sugerido:</b> (1) Con 750, clic en ana, luis y pedro: dueña todo, grupo lee y ejecuta, otros nada. (2) Clic en la <code>w</code> del grupo: ahora luis puede modificar. (3) Clic en el grupo <code>devops</code> para cambiarlo a <code>ventas</code>: ahora pedro pasa a ser “grupo” y luis a “otros”. (4) Clic en el dueño para cambiarlo: eso es <code>chown</code>. (5) Botón 777: todos pueden todo, por eso es peligroso.</p>
+    <p>Botón <b>Carpeta</b>: en carpetas, <code>r</code> es ver la lista, <code>w</code> crear o borrar adentro y <code>x</code> poder entrar.</p>
+  </aside>
+</section>
+
+<section data-titulo="chmod simbólico y chown" data-hora="6:39">
   <p class="ceja">Permisos · cambiar dueños y permisos</p>
   <h2>chmod con letras, chown y find</h2>
   <div class="fila">
@@ -171,7 +195,18 @@
   <aside class="notas"><p>Demostrar <code>chmod 777</code> sobre un archivo y luego encontrarlo con <code>find -perm -o+w</code>. Este comando les va a servir en la evaluación.</p></aside>
 </section>
 
-<section class="calida" data-titulo="¿Qué número le pondrías?" data-hora="6:45">
+<section data-titulo="Cazar descuidos" data-hora="6:42" style="gap:18px">
+  <p class="ceja">Permisos · buscar y arreglar</p>
+  <h2>Cazar archivos que cualquiera puede modificar</h2>
+  <div class="sim-descuidos"></div>
+  <aside class="notas">
+    <p>Ir en orden por los cuatro comandos. En el primero, preguntar: “¿ven algo peligroso?” (la <code>w</code> en la última columna, la de otros).</p>
+    <p>En el segundo, mostrar que <code>-a</code> descubre los ocultos: los descuidos se esconden. En el tercero, <code>find</code> los encuentra todos de una vez. En el cuarto, se arreglan todos con un solo comando.</p>
+    <p>Esto es justo lo que les va a servir en la evaluación (tarea 10).</p>
+  </aside>
+</section>
+
+<section class="calida" data-titulo="¿Qué número le pondrías?" data-hora="6:46">
   <p class="ceja">Práctica relámpago · votación</p>
   <h2>¿Qué número le pondrías?</h2>
   <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
@@ -470,5 +505,6 @@ done &lt; notas.txt</pre></div>
 </script>
 <script src="../assets/js/presentacion.js"></script>
 <script src="../assets/js/interacciones.js"></script>
+<script src="../assets/js/permisos-visual.js"></script>
 </body>
 </html>
