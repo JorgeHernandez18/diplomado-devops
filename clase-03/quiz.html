@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz del módulo 1 · Diplomado Cloud y DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+<style>
+  .caja { background: #fff; border: 2px solid #D3DAE5; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .caja h2 { margin: 0; }
+  .campo { display: flex; gap: 10px; flex-wrap: wrap; }
+  .campo input { flex: 1; min-width: 220px; font: 18px 'JetBrains Mono', Menlo, monospace; padding: 10px 14px; border: 2px solid #D3DAE5; border-radius: 10px; }
+  .campo input:focus { outline: none; border-color: #2463C9; }
+  button.btn { border: 0; cursor: pointer; font-size: 17px; }
+  button.btn:disabled { opacity: .5; cursor: default; }
+  .error { color: #C2410C; font-weight: 600; margin: 0; min-height: 1.4em; }
+  .candado { font-size: 52px; line-height: 1; }
+  .reloj { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #0E1A2B; color: #F3F5F9; padding: 10px 18px; border-radius: 0 0 12px 12px; font-family: 'JetBrains Mono', Menlo, monospace; }
+  .reloj b { font-size: 26px; color: #F0A43A; font-variant-numeric: tabular-nums; }
+  .reloj.poco b { color: #FF7A59; }
+  .pregunta { background: #fff; border: 2px solid #D3DAE5; border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .pregunta.respondida { border-color: #2463C9; }
+  .pregunta .enun { font-size: 18px; font-weight: 600; color: #0E1A2B; margin: 0; }
+  .pregunta .enun span { font-family: 'JetBrains Mono', Menlo, monospace; color: #2463C9; margin-right: 6px; }
+  .pregunta label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 2px solid #E6EAF0; border-radius: 10px; cursor: pointer; font-size: 17px; }
+  .pregunta label:hover { border-color: #B7C3D4; }
+  .pregunta input { margin-top: 4px; accent-color: #2463C9; }
+  .pregunta label:has(input:checked) { border-color: #2463C9; background: #E3EBF8; }
+  .lista-preg { display: flex; flex-direction: column; gap: 16px; }
+  .resultado { background: #0E1A2B; color: #E6EDF7; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .resultado h2 { color: #F3F5F9; margin: 0 0 6px; }
+  .resultado .nota-final { font: 700 64px 'Space Grotesk', Arial, sans-serif; color: #F0A43A; line-height: 1; }
+  .resultado dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 8px 0 0; font-size: 18px; }
+  .resultado dt { color: #8796AB; font-family: 'JetBrains Mono', Menlo, monospace; }
+  .resultado dd { margin: 0; }
+  .resultado .codigo { font: 700 26px 'JetBrains Mono', Menlo, monospace; color: #8FE3B7; letter-spacing: 2px; }
+  .aviso { background: #FBE7C6; border-left: 5px solid #F0A43A; padding: 12px 16px; border-radius: 8px; margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Clase 3 · Cierre del módulo 1</p>
+    <h1>Quiz del módulo 1</h1>
+    <p>Fundamentos de infraestructura: Linux, permisos, Bash, redes y SSH. Individual, 20 minutos y un solo intento.</p>
+    <div class="datos"><span>10 preguntas</span><span>0.5 cada una</span><span>Se vale la terminal</span><span>Sin internet, IA ni compañeros</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="reloj" id="reloj" hidden><span id="reloj-nombre"></span><span>Tiempo: <b id="reloj-tiempo">20:00</b></span></div>
+
+  <!-- 1 · Bloqueado -->
+  <section class="bloque" id="paso-clave">
+    <div class="caja">
+      <span class="candado" aria-hidden="true">🔒</span>
+      <h2>Quiz bloqueado</h2>
+      <p>Las preguntas están cifradas. Tu docente escribirá la clave en el tablero cuando empiece el quiz en el aula.</p>
+      <form class="campo" id="form-clave" autocomplete="off">
+        <input id="clave" type="text" placeholder="Clave del quiz" aria-label="Clave del quiz" spellcheck="false" autocapitalize="off">
+        <button class="btn" type="submit" id="btn-clave">Abrir</button>
+      </form>
+      <p class="error" id="error-clave" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Nombre -->
+  <section class="bloque" id="paso-nombre" hidden>
+    <div class="caja">
+      <h2>Antes de empezar</h2>
+      <p>Escribe tu <b>nombre completo</b> tal como aparece en Classroom. Al pulsar <b>Empezar</b> corren los 20 minutos y no se pueden pausar.</p>
+      <form class="campo" id="form-nombre" autocomplete="off">
+        <input id="nombre" type="text" placeholder="Nombre y apellidos" aria-label="Nombre completo" maxlength="80">
+        <button class="btn" type="submit">Empezar</button>
+      </form>
+      <p class="error" id="error-nombre" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 3 · Preguntas -->
+  <section class="bloque" id="paso-quiz" hidden>
+    <p class="aviso">Si recargas la página tus respuestas se conservan y el tiempo sigue corriendo. Al llegar a 0:00 el quiz se entrega solo.</p>
+    <form id="form-quiz">
+      <div class="lista-preg" id="preguntas"></div>
+      <p style="margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <button class="btn" type="submit">Entregar</button>
+        <span class="nota" id="faltan"></span>
+      </p>
+    </form>
+  </section>
+
+  <!-- 4 · Resultado -->
+  <section class="bloque" id="paso-resultado" hidden>
+    <div class="resultado">
+      <h2>Quiz entregado</h2>
+      <span class="nota-final" id="r-nota"></span>
+      <dl>
+        <dt>Nombre</dt><dd id="r-nombre"></dd>
+        <dt>Correctas</dt><dd id="r-puntaje"></dd>
+        <dt>Entregado</dt><dd id="r-fecha"></dd>
+        <dt>Código</dt><dd class="codigo" id="r-codigo"></dd>
+      </dl>
+    </div>
+    <p class="aviso"><b>Toma una captura de pantalla de este recuadro</b> y súbela a la tarea <b>M1 · Quiz</b> en Classroom. Tu docente comprueba el código.</p>
+  </section>
+</main>
+<footer class="pie-sitio">FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps · <a href="../index.html">Volver al inicio</a></footer>
+
+<!-- Preguntas cifradas con AES-GCM; la llave sale de la clave del docente (PBKDF2). Sin la clave no se pueden leer. -->
+<script id="cifrado" type="application/json">{"v":1,"iter":310000,"salt":"4cHsMBiXg2/6Vx7o5HVOzQ==","iv":"GgjEe9Wot1ZcHG0g","datos":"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"}</script>
+<script>
+(() => {
+  const GUARDADO = 'diplomado-quiz-m1';
+  const $ = (id) => document.getElementById(id);
+  const estado = JSON.parse(localStorage.getItem(GUARDADO) || '{}');
+  const guardar = () => localStorage.setItem(GUARDADO, JSON.stringify(estado));
+  let quiz = null, reloj = null;
+
+  const desde64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const sha = async (t) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+  const dos = (n) => String(n).padStart(2, '0');
+  const fechaLocal = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())} ${dos(d.getHours())}:${dos(d.getMinutes())}:${dos(d.getSeconds())}`;
+  const mostrar = (paso) => ['paso-clave', 'paso-nombre', 'paso-quiz', 'paso-resultado'].forEach((p) => { $(p).hidden = p !== paso; });
+
+  async function abrir(clave) {
+    const c = JSON.parse($('cifrado').textContent);
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']);
+    const llave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: desde64(c.salt), iterations: c.iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plano = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: desde64(c.iv) }, llave, desde64(c.datos));
+    return JSON.parse(new TextDecoder().decode(plano));
+  }
+
+  function barajar(a) {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+
+  function pintarResultado() {
+    const r = estado.resultado;
+    $('r-nota').textContent = `${r.nota} / 5.0`;
+    $('r-nombre').textContent = r.nombre;
+    $('r-puntaje').textContent = `${r.puntaje} de ${r.total}`;
+    $('r-fecha').textContent = r.fecha;
+    $('r-codigo').textContent = r.codigo;
+    $('reloj').hidden = true;
+    mostrar('paso-resultado');
+  }
+
+  function pintarPreguntas() {
+    const porId = Object.fromEntries(quiz.preguntas.map((p) => [p.id, p]));
+    $('preguntas').innerHTML = '';
+    estado.ids.forEach((id, n) => {
+      const p = porId[id];
+      const art = document.createElement('fieldset');
+      art.className = 'pregunta';
+      art.style.margin = '0';
+      art.innerHTML = `<p class="enun"><span>${n + 1}.</span>${p.q}</p>`;
+      estado.orden[id].forEach((k) => {
+        const lab = document.createElement('label');
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = id;
+        inp.value = p.ops[k];
+        inp.checked = estado.resp[id] === p.ops[k];
+        const txt = document.createElement('span');
+        txt.textContent = p.ops[k];
+        if (/^[~./]|^sudo |^ssh|^Password|^Permit|^Port|^Pubkey|^\d/.test(p.ops[k])) txt.style.fontFamily = "'JetBrains Mono', Menlo, monospace";
+        lab.append(inp, txt);
+        art.append(lab);
+      });
+      $('preguntas').append(art);
+    });
+    contar();
+  }
+
+  function contar() {
+    const faltan = estado.ids.filter((id) => !estado.resp[id]).length;
+    document.querySelectorAll('.pregunta').forEach((f, i) => f.classList.toggle('respondida', Boolean(estado.resp[estado.ids[i]])));
+    $('faltan').textContent = faltan ? `Te faltan ${faltan} por responder.` : 'Respondiste todas.';
+  }
+
+  async function entregar() {
+    if (estado.resultado) return;
+    clearInterval(reloj);
+    const porId = Object.fromEntries(quiz.preguntas.map((p) => [p.id, p]));
+    let puntaje = 0;
+    for (const id of estado.ids) {
+      const r = estado.resp[id];
+      if (r && (await sha(`${quiz.sal}|${id}|${r}`)).slice(0, 24) === porId[id].h) puntaje++;
+    }
+    const fecha = fechaLocal(new Date());
+    const codigo = (await sha(`${estado.nombre}|${puntaje}|${fecha}|${quiz.clave}`)).slice(0, 10);
+    estado.resultado = { nombre: estado.nombre, puntaje, total: estado.ids.length, nota: (puntaje * 5 / estado.ids.length).toFixed(1), fecha, codigo };
+    guardar();
+    pintarResultado();
+  }
+
+  function correrReloj() {
+    $('reloj').hidden = false;
+    $('reloj-nombre').textContent = estado.nombre;
+    const fin = estado.inicio + quiz.minutos * 60000;
+    const tic = () => {
+      const s = Math.max(0, Math.round((fin - Date.now()) / 1000));
+      $('reloj-tiempo').textContent = `${Math.floor(s / 60)}:${dos(s % 60)}`;
+      $('reloj').classList.toggle('poco', s <= 120);
+      if (s <= 0) entregar();
+    };
+    tic();
+    reloj = setInterval(tic, 1000);
+  }
+
+  function empezar() {
+    if (!estado.ids) {
+      const ids = [];
+      Object.keys(quiz.areas).forEach((a) => {
+        barajar(quiz.preguntas.filter((p) => p.area === a)).slice(0, quiz.porArea).forEach((p) => ids.push(p.id));
+      });
+      estado.ids = barajar(ids);
+      estado.orden = Object.fromEntries(quiz.preguntas.filter((p) => estado.ids.includes(p.id)).map((p) => [p.id, barajar(p.ops.map((_, k) => k))]));
+      estado.resp = {};
+      estado.inicio = Date.now();
+      guardar();
+    }
+    pintarPreguntas();
+    mostrar('paso-quiz');
+    correrReloj();
+  }
+
+  function continuar() {
+    if (estado.resultado) return pintarResultado();
+    if (estado.nombre) return empezar();
+    mostrar('paso-nombre');
+    $('nombre').focus();
+  }
+
+  $('form-clave').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const clave = $('clave').value.trim();
+    if (!clave) return;
+    $('btn-clave').disabled = true;
+    $('error-clave').textContent = 'Abriendo…';
+    try {
+      quiz = await abrir(clave);
+      sessionStorage.setItem(GUARDADO + '-clave', clave);
+      $('error-clave').textContent = '';
+      continuar();
+    } catch (_) {
+      $('error-clave').textContent = 'Esa no es la clave. Revisa mayúsculas, guiones y espacios.';
+    }
+    $('btn-clave').disabled = false;
+  });
+
+  $('form-nombre').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = $('nombre').value.trim().replace(/\s+/g, ' ');
+    if (nombre.split(' ').length < 2) { $('error-nombre').textContent = 'Escribe nombre y apellido.'; return; }
+    estado.nombre = nombre;
+    guardar();
+    empezar();
+  });
+
+  $('preguntas').addEventListener('change', (e) => {
+    if (e.target.type !== 'radio' || estado.resultado) return;
+    estado.resp[e.target.name] = e.target.value;
+    guardar();
+    contar();
+  });
+
+  $('form-quiz').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const faltan = estado.ids.filter((id) => !estado.resp[id]).length;
+    const msg = faltan ? `Te faltan ${faltan} preguntas. ¿Entregar de todos modos? No hay segundo intento.` : '¿Entregar el quiz? No hay segundo intento.';
+    if (confirm(msg)) entregar();
+  });
+
+  // Si ya había entregado o empezado en este navegador, al poner la clave se retoma donde iba
+  const recordada = sessionStorage.getItem(GUARDADO + '-clave');
+  if (estado.resultado) pintarResultado();
+  else if (recordada) { $('clave').value = recordada; $('form-clave').requestSubmit(); }
+  if (!window.crypto || !crypto.subtle) $('error-clave').textContent = 'Este navegador no puede abrir el quiz. Usa Chrome, Edge o Firefox actualizados.';
+})();
+</script>
+</body>
+</html>

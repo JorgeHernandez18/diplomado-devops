@@ -12,6 +12,10 @@ Sitio del curso: diapositivas interactivas, laboratorios y scripts. Es HTML est�
 | `clase-02/index.html` | Diapositivas de la clase 2 (Permisos y Bash scripting) |
 | `clase-02/evaluacion.html` | Evaluación práctica individual de usuarios y permisos |
 | `clase-02/laboratorio.html` | Laboratorio 2: seis scripts en Bash con revisión automática |
+| `clase-03/index.html` | Diapositivas de la clase 3 (Redes y SSH), con figuras interactivas (`assets/js/redes-visual.js`) |
+| `clase-03/laboratorio.html` | Laboratorio 3: redes, llaves SSH y ufw con revisión automática |
+| `clase-03/quiz.html` | Quiz del módulo 1, **cifrado**: las preguntas solo se ven con la clave del docente |
+| `lab/lab3.sh` | Crea `~/lab3`, servicios de práctica y `./revisar` (`\| sudo bash`; `-s reiniciar` para empezar de cero) |
 | `lab/reto.sh` | Crea el reto en `~/reto` (`curl -fsSL <sitio>/lab/reto.sh \| bash`) |
 | `lab/evaluacion.sh` | Crea el escenario de la evaluación en `/srv/tiendafesc` (variante al azar, tareas en `TAREAS.txt`) e instala `revisar` (`\| sudo bash`) |
 | `lab/lab2.sh` | Crea `~/lab2` con datos y el comando `./revisar` (`\| bash`) |

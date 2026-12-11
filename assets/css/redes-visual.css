@@ -1,0 +1,196 @@
+/* Figuras interactivas de redes y SSH (redes-visual.js). Usa también clases pv-* de permisos-visual.css */
+
+/* ---------- piezas comunes */
+.rv-nodo {
+  background: var(--card); border: 3px solid var(--line); border-radius: 14px; padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 2px; transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.rv-nodo b { font-family: var(--display); font-size: 25px; color: var(--ink); line-height: 1.1; }
+.rv-nodo span { font-family: var(--mono); font-size: 16px; color: var(--soft); line-height: 1.3; }
+.rv-nodo.rv-activo { border-color: var(--blue); background: #F2F6FD; box-shadow: 0 0 0 5px rgba(36,99,201,.15); }
+
+.rv-paquete {
+  position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 6px));
+  background: var(--navy); color: var(--amber); font-family: var(--mono); font-size: 18px; font-weight: 600;
+  padding: 6px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(14,26,43,.3);
+  display: inline-flex; align-items: center; gap: 8px; pointer-events: none;
+}
+.rv-paquete b { color: #fff; }
+.rv-paquete .rv-ico { width: 26px; height: 18px; color: var(--amber); }
+.rv-paquete.rv-paq-mal { background: var(--bad); color: #fff; }
+
+.rv-explica { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rv-contador { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--blue); margin: 0; }
+.rv-nota { font-size: 23px; line-height: 1.4; color: var(--ink); background: var(--amber-soft); border-radius: 12px; padding: 14px 18px; margin: 0; min-height: 100px; }
+.rv-term { display: flex; flex-direction: column; min-width: 0; }
+.deck .rv-term-salida {
+  margin: 0; padding: 12px 16px; flex: 1; background: var(--navy); color: #8FE3B7; font-family: var(--mono);
+  font-size: 18px; line-height: 1.45; white-space: pre-wrap; min-height: 120px;
+}
+.rv-cursor { animation: rv-parpadeo 1s steps(1) infinite; color: var(--soft-dark); }
+@keyframes rv-parpadeo { 50% { opacity: 0; } }
+.rv-ultimo { color: var(--amber); }
+.rv-abajo { display: grid; grid-template-columns: 1fr 640px; gap: 24px; align-items: stretch; }
+
+/* ---------- el viaje de una petición */
+.sim-viaje { display: flex; flex-direction: column; gap: 18px; }
+.rv-mapa { position: relative; height: 320px; }
+.rv-mapa .rv-nodo { position: absolute; width: 220px; }
+.rv-mapa .rv-n-srv { width: 252px; }
+.rv-cables { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rv-cables line { stroke: #AEB9C9; stroke-width: 4; stroke-dasharray: 10 8; }
+.rv-n-internet { border-style: dashed; border-radius: 40px; }
+.rv-n-fw { background: repeating-linear-gradient(0deg, #FBE4D8 0 14px, #F7D3C0 14px 16px); }
+.rv-n-fw.rv-revisa { border-color: var(--ok); box-shadow: 0 0 0 6px rgba(31,138,91,.2); }
+.rv-puertitos { display: flex; gap: 8px; margin-top: 6px; }
+.rv-puertitos i {
+  font-style: normal; font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--soft);
+  border: 2px solid var(--line); border-radius: 6px; padding: 1px 8px; transition: all .25s;
+}
+.rv-puertitos i.rv-abierto { background: var(--ok); border-color: var(--ok); color: #fff; transform: scale(1.15); }
+
+/* ---------- direcciones IP */
+.sim-ip { display: flex; flex-direction: column; gap: 14px; }
+.rv-ip-arriba { display: flex; align-items: center; gap: 36px; }
+.rv-ip-entrada { display: flex; align-items: baseline; gap: 4px; font-family: var(--mono); }
+.rv-oct {
+  width: 112px; font-family: var(--mono); font-size: 44px; font-weight: 600; text-align: center; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 10px; background: var(--card); padding: 2px 0; -moz-appearance: textfield;
+}
+.rv-oct::-webkit-inner-spin-button { opacity: 1; }
+.rv-punto, .rv-barra { font-size: 44px; font-weight: 700; color: var(--soft); }
+.rv-pref { font-size: 44px; color: var(--blue); min-width: 60px; }
+.rv-slider { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 18px; color: var(--soft); }
+.rv-slider input { width: 380px; accent-color: var(--blue); }
+.rv-ejemplos { display: flex; gap: 10px; flex-wrap: wrap; }
+.rv-ejemplos .pv-btn { font-size: 18px; padding: 7px 14px; }
+.rv-ejemplos .pv-btn.rv-elegido { border-color: var(--blue); color: var(--blue); }
+.rv-bits { display: flex; gap: 18px; }
+.rv-byte { display: flex; gap: 3px; }
+.rv-byte i {
+  font-style: normal; width: 39px; height: 50px; display: grid; place-items: center; border-radius: 6px;
+  font-family: var(--mono); font-size: 27px; font-weight: 600; transition: background .2s, color .2s;
+}
+.rv-bred { background: var(--blue); color: #fff; }
+.rv-bhost { background: var(--amber); color: var(--navy); }
+.rv-bits-rotulos { display: flex; width: 1398px; max-width: 100%; gap: 0; font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.rv-r-red { flex: var(--p) 1 0; color: var(--blue); border-top: 4px solid var(--blue); padding-top: 4px; min-width: 0; }
+.rv-r-host { flex: calc(32 - var(--p)) 1 0; color: #B26B0E; border-top: 4px solid var(--amber); padding-top: 4px; min-width: 0; white-space: nowrap; }
+.rv-ip-datos { display: grid; grid-template-columns: 1.1fr .9fr 1.25fr 1.1fr; gap: 16px; }
+.rv-ip-datos > div { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; }
+.rv-ip-datos b { font-family: var(--mono); font-size: 25px; color: var(--ink); line-height: 1.25; }
+.rv-ip-datos small { font-size: 17px; color: var(--soft); line-height: 1.3; }
+.rv-tipo-priv { color: var(--ok) !important; }
+.rv-tipo-pub { color: var(--bad) !important; }
+.rv-misma { display: flex; align-items: center; gap: 20px; background: var(--blue-soft); border-radius: 12px; padding: 10px 16px; }
+.rv-misma > span { font-size: 21px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.rv-ip-entrada.peque .rv-oct { width: 82px; font-size: 26px; }
+.rv-ip-entrada.peque .rv-punto { font-size: 26px; }
+.rv-misma-r { margin: 0; font-size: 21px; line-height: 1.3; }
+.rv-misma-r.rv-si { color: var(--ok); }
+.rv-misma-r.rv-no { color: var(--bad); }
+
+/* ---------- puertos y firewall */
+.sim-puertos { display: grid; grid-template-columns: 1fr 420px; gap: 26px; flex: 1; min-height: 0; }
+.rv-izq { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rv-lado { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rv-lado .rv-term-salida { font-size: 17px; min-height: 0; }
+.rv-resumen { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink); background: var(--amber-soft); border-radius: 12px; padding: 12px 16px; }
+.rv-alerta { color: var(--bad); }
+.rv-carriles-cab, .rv-carril { display: grid; grid-template-columns: 230px 1fr 236px; gap: 14px; align-items: center; }
+.rv-carriles-cab span { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--blue); text-transform: uppercase; }
+.rv-carriles-cab span:nth-child(2) { text-align: right; padding-right: 4px; }
+.rv-carriles { display: flex; flex-direction: column; gap: 8px; }
+.rv-carril { min-height: 60px; }
+.rv-visita { display: flex; flex-direction: column; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+.rv-visita small { font-family: var(--mono); font-size: 15px; font-weight: 400; color: var(--soft); }
+.rv-malo .rv-visita { color: var(--bad); }
+.rv-via { position: relative; height: 56px; }
+.rv-via::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed #C3CCD9; }
+.rv-bola {
+  position: absolute; top: 50%; left: 0; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: var(--blue); box-shadow: 0 0 0 4px rgba(36,99,201,.2); transition: left .85s ease-in-out;
+}
+.rv-bola.rv-hasta-puerta { left: calc(100% - 22px); }
+.rv-con-fw .rv-bola.rv-hasta-muro { left: calc(100% - 148px); }
+.rv-ok .rv-bola { background: var(--ok); }
+.rv-rech .rv-bola { background: var(--soft); }
+.rv-bloq .rv-bola { background: var(--bad); }
+.rv-resultado {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 600;
+  background: var(--paper); padding: 2px 8px 2px 0; white-space: nowrap;
+}
+.rv-resultado.rv-ok { color: var(--ok); }
+.rv-resultado.rv-rech { color: var(--soft); }
+.rv-resultado.rv-bloq { color: var(--bad); }
+.rv-muro {
+  position: absolute; right: 0; top: 2px; bottom: 2px; width: 124px; cursor: pointer; z-index: 2;
+  font-family: var(--mono); font-size: 18px; font-weight: 700; border-radius: 8px; border: 3px solid;
+  background: repeating-linear-gradient(0deg, #FFF 0 12px, #EEF1F5 12px 14px);
+}
+.rv-muro.rv-permite { color: var(--ok); border-color: var(--ok); }
+.rv-muro.rv-bloquea { color: #fff; border-color: var(--bad); background: repeating-linear-gradient(0deg, #C2410C 0 12px, #A93708 12px 14px); }
+.rv-puerta {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+  text-align: left; cursor: pointer; border-radius: 10px; padding: 5px 12px; font-family: var(--body);
+}
+.rv-puerta b { grid-row: span 2; font-family: var(--mono); font-size: 27px; color: var(--ink); min-width: 74px; }
+.rv-puerta span { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+.rv-puerta small { font-family: var(--mono); font-size: 14px; line-height: 1.2; }
+.rv-puerta.rv-on { background: var(--ok-soft); border: 3px solid var(--ok); }
+.rv-puerta.rv-on small { color: var(--ok); }
+.rv-puerta.rv-off { background: transparent; border: 3px dashed #AEB9C9; }
+.rv-puerta.rv-off b, .rv-puerta.rv-off span, .rv-puerta.rv-off small { color: #8A96A8; }
+
+/* ---------- DNS */
+.sim-dns { display: flex; flex-direction: column; gap: 18px; }
+.rv-dns-mapa { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 46px; padding-top: 50px; }
+.rv-dns-mapa::before { content: ''; position: absolute; left: 6%; right: 6%; top: 104px; border-top: 4px dashed #C3CCD9; z-index: -1; }
+.rv-dns-mapa .rv-nodo { position: relative; min-height: 104px; }
+.rv-dns-mapa .rv-nodo[data-n="raiz"], .rv-dns-mapa .rv-nodo[data-n="co"], .rv-dns-mapa .rv-nodo[data-n="aut"] { border-style: dashed; }
+.rv-cache {
+  font-style: normal; font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--ok);
+  background: var(--ok-soft); border-radius: 6px; padding: 2px 8px; margin-top: 4px; align-self: flex-start;
+}
+.rv-dns-abajo { grid-template-columns: 1fr 380px; }
+.rv-log { margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 6px; font-size: 21px; line-height: 1.35; color: var(--ink); min-height: 230px; }
+.rv-log li::marker { font-family: var(--mono); color: var(--blue); font-weight: 600; }
+.rv-registros { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.rv-registros table { border-collapse: collapse; font-size: 19px; }
+.rv-registros td { padding: 4px 6px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.rv-registros td:first-child { font-family: var(--mono); font-weight: 700; color: var(--blue); width: 90px; }
+.rv-ms { margin: 4px 0 0; font-size: 21px; color: var(--ink); }
+.rv-ms b { font-family: var(--mono); color: var(--ok); }
+
+/* ---------- llaves SSH */
+.sim-llaves { display: grid; grid-template-columns: 560px 1fr; gap: 28px; flex: 1; min-height: 0; }
+.sim-llaves .pv-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rv-llaves-escena {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: 110px; row-gap: 26px;
+  padding-top: 46px; align-content: start;
+}
+.rv-equipo { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rv-laptop { grid-column: 1; grid-row: 1; }
+.rv-server { grid-column: 2; grid-row: 1 / span 2; align-self: start; border-color: var(--navy); }
+.rv-intruso, .rv-bots { grid-column: 1; grid-row: 2; border-color: var(--bad); background: #FFF6F2; align-self: start; }
+.rv-intruso .pv-rotulo, .rv-bots .pv-rotulo { color: var(--bad); }
+.rv-bots p { margin: 0; font-size: 18px; color: var(--soft); line-height: 1.5; }
+.rv-archivo { display: flex; align-items: center; gap: 12px; border-radius: 10px; padding: 8px 12px; border: 2px solid; }
+.rv-archivo > div { display: flex; flex-direction: column; min-width: 0; }
+.rv-archivo b { font-family: var(--mono); font-size: 19px; color: var(--ink); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-archivo small { font-size: 16px; color: var(--soft); line-height: 1.25; }
+.rv-ico { width: 42px; height: 28px; flex: none; }
+.rv-privada { border-color: var(--bad); background: #FFF6F2; color: var(--bad); }
+.rv-publica { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.rv-archivos, .rv-autorizadas, .rv-archivos-intruso { display: flex; flex-direction: column; gap: 8px; min-height: 60px; justify-content: center; }
+.rv-puerta-ssh {
+  font-family: var(--mono); font-size: 21px; font-weight: 600; text-align: center; border-radius: 10px; padding: 12px;
+  background: #EEF1F5; color: var(--soft); border: 2px dashed #AEB9C9;
+}
+.rv-puerta-ssh.rv-abierta { background: var(--navy); color: #8FE3B7; border: 2px solid var(--navy); }
+.rv-sshd { margin: 0; background: var(--navy); color: var(--soft-dark); font-family: var(--mono); font-size: 17px; line-height: 1.45; border-radius: 10px; padding: 10px 14px; }
+.rv-sshd b { color: var(--amber); }
+.rv-denegado { margin: 0; font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--bad); }
+
+/* hidden debe ganarle a los display de arriba */
+.sim-viaje [hidden], .sim-ip [hidden], .sim-puertos [hidden], .sim-dns [hidden], .sim-llaves [hidden] { display: none !important; }

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 3 · Redes y SSH · Diplomado Cloud y DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/presentacion.css">
+<link rel="stylesheet" href="../assets/css/interacciones.css">
+<link rel="stylesheet" href="../assets/css/permisos-visual.css">
+<link rel="stylesheet" href="../assets/css/redes-visual.css">
+</head>
+<body>
+<main class="deck" aria-live="polite">
+
+<!-- ============ BIENVENIDA ============ -->
+<section class="oscura" data-seccion="Bienvenida" data-titulo="Portada" data-hora="6:00">
+  <p class="ceja">Diplomado · Clase 3 · Viernes 11 de diciembre de 2026</p>
+  <div class="espacio"></div>
+  <h1>Redes, SSH<br>y el <span class="acento">portero</span> del servidor</h1>
+  <p class="grande">Hoy entiendes cómo viaja una petición por internet, entras a un servidor <b style="color:var(--paper)">sin contraseña</b> y cierras el módulo 1 con el <b style="color:var(--paper)">quiz</b>.</p>
+  <div class="espacio"></div>
+  <div class="entre">
+    <p class="prompt">$ ssh deploy@servidor → Bienvenido</p>
+    <p class="mono peque">FESC · Aula A104 · 6:00–10:00 p.m. · Classroom: jmx3lrjt</p>
+  </div>
+  <aside class="notas">
+    <p>Pedir que abran Killercoda (Ubuntu) desde ya. Hoy no hace falta instalar nada en sus equipos.</p>
+    <p>Anunciar desde el inicio: a las 9:10 hay <b>quiz individual del módulo 1</b>, con clave. La clave solo la da el docente en el aula.</p>
+  </aside>
+</section>
+
+<section data-titulo="Agenda de hoy" data-hora="6:02" style="gap:20px">
+  <p class="ceja">Viernes 11 de diciembre</p>
+  <h2>La agenda de hoy</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Hora</th><th>Bloque</th><th>Qué haces tú</th><th style="text-align:right">Min</th></tr></thead>
+    <tbody>
+      <tr><td class="t">6:00</td><td><b>Repaso relámpago</b></td><td>Permisos y Bash en 6 preguntas</td><td class="d">10</td></tr>
+      <tr><td class="t">6:10</td><td><b>Redes</b></td><td>IP, puertos y DNS con figuras en vivo</td><td class="d">50</td></tr>
+      <tr><td class="t">7:00</td><td><b>Laboratorio 3 · parte A</b></td><td>En parejas · misiones de redes</td><td class="d">35</td></tr>
+      <tr><td class="t">7:35</td><td><b>Pausa</b></td><td></td><td class="d">10</td></tr>
+      <tr><td class="t">7:45</td><td><b>SSH y firewall</b></td><td>Llaves, permisos de ~/.ssh y ufw</td><td class="d">37</td></tr>
+      <tr><td class="t">8:22</td><td><b>Laboratorio 3 · parte B</b></td><td>En parejas · llaves y firewall</td><td class="d">48</td></tr>
+      <tr class="ahora"><td class="t">9:10</td><td><b>Quiz del módulo 1</b></td><td>Individual · 20 minutos · con clave</td><td class="d">25</td></tr>
+      <tr><td class="t">9:35</td><td><b>Cierre</b></td><td>Entregable del módulo 1 y ticket</td><td class="d">25</td></tr>
+    </tbody>
+  </table>
+  <aside class="notas"><p>Remarcar la fila del quiz. Es el cierre del módulo 1: entra todo lo visto en las tres clases (Linux, permisos, Bash, redes y SSH).</p></aside>
+</section>
+
+<section data-titulo="Repaso relámpago" data-hora="6:05">
+  <p class="ceja">Repaso · ¿qué quedó de ayer?</p>
+  <h2>Quiz relámpago</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado">1 · ¿Qué número deja un script ejecutable por todos, pero editable solo por su dueño?</p><div class="opciones"><button type="button" class="opcion">777</button><button type="button" class="opcion" data-correcta="si">755</button><button type="button" class="opcion">644</button></div></div>
+    <div class="pregunta"><p class="enunciado">2 · ¿Qué hace <code>chown ana:devops app.py</code>?</p><div class="opciones"><button type="button" class="opcion">Le da permisos 770</button><button type="button" class="opcion" data-correcta="si">Cambia dueño y grupo</button><button type="button" class="opcion">Crea el grupo</button></div></div>
+    <div class="pregunta"><p class="enunciado">3 · ¿Cuál es la primera línea de un script de Bash?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">#!/bin/bash</button><button type="button" class="opcion"># bash</button><button type="button" class="opcion">bash start</button></div></div>
+    <div class="pregunta"><p class="enunciado">4 · ¿Qué vale <code>$#</code> en <code>./tabla.sh 7 10</code>?</p><div class="opciones"><button type="button" class="opcion">7</button><button type="button" class="opcion" data-correcta="si">2</button><button type="button" class="opcion">10</button></div></div>
+    <div class="pregunta"><p class="enunciado">5 · Un usuario con shell <code>/usr/sbin/nologin</code>…</p><div class="opciones"><button type="button" class="opcion">es root</button><button type="button" class="opcion" data-correcta="si">no puede iniciar sesión</button><button type="button" class="opcion">no tiene UID</button></div></div>
+    <div class="pregunta"><p class="enunciado">6 · <code>echo $?</code> muestra 1. ¿Qué pasó?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">El último comando falló</button><button type="button" class="opcion">Todo salió bien</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>A mano alzada antes de cada clic. Si la 1 o la 5 fallan mucho, recordarlas en 1 minuto: hoy las usamos con las llaves SSH (permisos 600 y 700) y con usuarios de servicio.</p></aside>
+</section>
+
+<!-- ============ REDES ============ -->
+<section class="oscura" data-seccion="Redes" data-titulo="¿Qué pasa cuando abres una página?" data-hora="6:10">
+  <p class="ceja">Redes</p>
+  <div class="espacio"></div>
+  <h1>¿Qué pasa en el segundo<br>después de dar <span class="acento">Enter</span>?</h1>
+  <p class="grande">Una petición pregunta un <b style="color:var(--paper)">nombre</b>, consigue una <b style="color:var(--paper)">IP</b>, toca una <b style="color:var(--paper)">puerta</b> y un <b style="color:var(--paper)">programa</b> responde. Hoy vemos cada pieza.</p>
+  <div class="espacio"></div>
+  <p class="prompt">nombre → IP → puerto → servicio</p>
+  <aside class="notas">
+    <p><b>Pregunta para abrir:</b> “¿Qué creen que pasa entre que escriben una dirección y ven la página?”. Dejar que digan 2 o 3 ideas, sin corregir todavía.</p>
+    <p>Esa línea de abajo (nombre → IP → puerto → servicio) es el resumen de toda la parte de redes. Volver a ella al final.</p>
+  </aside>
+</section>
+
+<section data-titulo="El viaje de una petición" data-hora="6:12" style="gap:18px">
+  <p class="ceja">Redes · clic en Siguiente</p>
+  <h2>El viaje de una petición</h2>
+  <div class="sim-viaje"></div>
+  <aside class="notas">
+    <p><b>Cómo usarla:</b> clic en “Siguiente” y, antes de cada clic, preguntar “¿y ahora qué?”. Son 7 pasos.</p>
+    <p><b>Qué decir en cada paso:</b> (1) el computador no entiende nombres, solo números: le pregunta al <b>DNS</b>, que es como la guía telefónica. (2) El DNS devuelve la IP. (3) Esa IP no está en mi casa, así que el paquete sale por la <b>puerta de enlace</b> (el router). (4) Internet son routers pasándose el paquete. (5) El <b>firewall</b> es el portero: decide qué puertas se pueden tocar. (6) El <b>puerto</b> es la puerta; detrás hay un programa escuchando (nginx). (7) La respuesta vuelve igual.</p>
+    <p><b>Analogía que funciona:</b> la IP es la dirección del edificio; el puerto es el número del apartamento; el programa es quien abre la puerta.</p>
+  </aside>
+</section>
+
+<section data-titulo="La dirección IP" data-hora="6:22" style="gap:16px">
+  <p class="ceja">Redes · direccionamiento · cambia los números</p>
+  <h2>Una IP son 32 bits: barrio y casa</h2>
+  <div class="sim-ip"></div>
+  <aside class="notas">
+    <p><b>Qué decir:</b> una IP son 4 números de 0 a 255 (32 bits). La <b>máscara</b> (el /24) dice cuántos bits son el <b>barrio</b> (la red) y cuántos la <b>casa</b> (el equipo). Con /24, los tres primeros números son el barrio: 192.168.1.<i>algo</i>.</p>
+    <p><b>Cómo usarla:</b> (1) mover el control de máscara de 24 a 16 y ver cuántos equipos caben (254 → 65 534). (2) Botón “Subred en la nube” (/20): es la práctica del programa: <b>¿cuántos caben en 10.0.0.0/20?</b> → 4094. (3) Cambiar el segundo equipo a 192.168.<b>2</b>.35: ya no es la misma red y el paquete tiene que salir por el router.</p>
+    <p><b>Privada vs pública:</b> 10.x, 172.16–31.x y 192.168.x son privadas: existen dentro de una casa, empresa o nube. Internet solo ve la pública del router.</p>
+  </aside>
+</section>
+
+<section data-titulo="Tu red en tres comandos" data-hora="6:30">
+  <p class="ceja">Redes · hazlo ya en Killercoda · clic en cada parte</p>
+  <h2>Tu red en tres comandos</h2>
+  <div class="diseccion">
+    <div class="linea script" style="font-size:25px"><span class="pv-pr">$</span> ip a
+1: <button type="button" data-nombre="lo · loopback" data-info="La tarjeta de red “de mentiras” con la que la máquina se habla a sí misma. Su IP siempre es <code>127.0.0.1</code> (localhost).">lo</button>: inet 127.0.0.1/8
+2: <button type="button" data-nombre="Tarjeta de red" data-info="La conexión real: <code>eth0</code> o <code>ens3</code> si es cable o servidor, <code>wlan0</code> si es Wi-Fi.">eth0</button>: inet <button type="button" data-nombre="Tu IP" data-info="La dirección de tu máquina en esta red. En Killercoda suele ser privada (172.x o 10.x). Es lo que piden en la misión 1.">172.30.1.2</button><button type="button" data-nombre="Máscara /24" data-info="Los primeros 24 bits son la red: todo 172.30.1.x es tu barrio.">/24</button>
+<span class="pv-pr">$</span> ip route
+<button type="button" data-nombre="Puerta de enlace" data-info="<code>default via</code> = “todo lo que no sea de mi red, mándalo a esta IP”. Es el router. También lo piden en la misión 1.">default via 172.30.1.1</button> dev eth0
+<span class="pv-pr">$</span> ping -c 2 google.com
+64 bytes from <button type="button" data-nombre="El DNS trabajó" data-info="Escribiste un nombre y ping muestra una IP: alguien lo tradujo. Ese alguien es el DNS.">142.250.78.14</button>: <button type="button" data-nombre="Latencia" data-info="Lo que tarda ida y vuelta. Menos de 50 ms es bueno. Si no responde nada, o no hay ruta o un firewall bloquea el ping.">time=12.3 ms</button></div>
+    <div class="explorador-info"><h3>Haz clic en cada parte</h3><p>Ejecútalos en tu Killercoda y busca <b>tu</b> IP y <b>tu</b> puerta de enlace: los vas a necesitar en el laboratorio.</p></div>
+  </div>
+  <aside class="notas"><p>Que todos ejecuten <code>ip a</code> y <code>ip route</code> ahora mismo. Preguntar en voz alta: “¿quién tiene una IP que empiece por 172? ¿por 10?”. En Killercoda el ping a internet funciona; detenerlo con Ctrl+C si no usan <code>-c</code>.</p></aside>
+</section>
+
+<section data-titulo="Puertos: las puertas del servidor" data-hora="6:35" style="gap:16px">
+  <p class="ceja">Redes · puertos · clic en las puertas</p>
+  <h2>Una IP, muchas puertas</h2>
+  <div class="sim-puertos"></div>
+  <aside class="notas">
+    <p><b>Qué decir:</b> un servidor tiene una sola IP pero 65 535 <b>puertos</b>. Cada programa que ofrece algo “escucha” en una puerta: SSH en el 22, la web en el 80 y el 443, MySQL en el 3306.</p>
+    <p><b>Cómo usarla:</b> (1) clic en “Enviar visitas”: todos entran, excepto PostgreSQL, que está apagado → <b>Connection refused</b> (nadie abre esa puerta). (2) Señalar la alerta: un bot llegó a la base de datos. (3) Clic en la puerta 3306 para apagar MySQL y volver a enviar. Pregunta: “¿Y si la base de datos la necesita la app? No la podemos apagar…” → eso lo resuelve el <b>firewall</b>, después de la pausa.</p>
+    <p>A la derecha, <code>ss -tlnp</code> cambia en vivo: es el comando real para ver quién escucha.</p>
+  </aside>
+</section>
+
+<section data-titulo="TCP, UDP y los puertos famosos" data-hora="6:42">
+  <p class="ceja">Redes · protocolos</p>
+  <h2>TCP, UDP y los puertos que debes saberte</h2>
+  <div class="fila" style="flex:1">
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+      <div class="tarjeta"><span class="etiqueta">TCP · UNA LLAMADA</span><p>Primero se saludan, todo llega en orden y lo que se pierde se reenvía. Lo usan la <b>web</b>, <b>SSH</b> y las <b>bases de datos</b>.</p></div>
+      <div class="tarjeta"><span class="etiqueta">UDP · UN MENSAJE POR RADIO</span><p>Se envía y ya: rápido, sin confirmar. Lo usan el <b>DNS</b>, las videollamadas y los juegos en línea.</p></div>
+    </div>
+    <table class="tabla compacta" style="flex:1.1">
+      <thead><tr><th>Puerto</th><th>Protocolo</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td class="t">22</td><td><b>SSH</b></td><td>Administrar el servidor</td></tr>
+        <tr><td class="t">53</td><td><b>DNS</b></td><td>Traducir nombres (UDP)</td></tr>
+        <tr><td class="t">80</td><td><b>HTTP</b></td><td>Web sin cifrar</td></tr>
+        <tr><td class="t">443</td><td><b>HTTPS</b></td><td>Web cifrada</td></tr>
+        <tr><td class="t">3306</td><td><b>MySQL</b></td><td>Base de datos</td></tr>
+        <tr><td class="t">5432</td><td><b>PostgreSQL</b></td><td>Base de datos</td></tr>
+        <tr><td class="t">8080</td><td>—</td><td>Apps en desarrollo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notas"><p>No hace falta profundizar en TCP/UDP: basta con la analogía. Los puertos de la tabla sí entran en el quiz. Truco: pedirles que los repitan en voz alta “22 SSH, 80 HTTP, 443 HTTPS”.</p></aside>
+</section>
+
+<section data-titulo="DNS paso a paso" data-hora="6:46" style="gap:16px">
+  <p class="ceja">Redes · DNS · clic en Siguiente</p>
+  <h2>¿Quién sabe la IP de tienda.fesc.edu.co?</h2>
+  <div class="sim-dns"></div>
+  <aside class="notas">
+    <p><b>Qué decir:</b> nadie se sabe todas las direcciones del mundo. El <b>resolver</b> (por ejemplo 8.8.8.8 de Google) va preguntando de arriba hacia abajo: la <b>raíz</b> lo manda a los de <b>.co</b>, y ellos al servidor de <b>fesc.edu.co</b>, que sí sabe la respuesta.</p>
+    <p><b>Cómo usarla:</b> (1) “Siguiente” 6 veces: se ve la conversación completa (≈120 ms). (2) “Preguntar otra vez”: ahora sale de la <b>caché</b> en 0 ms. Por eso la segunda visita a una página carga más rápido. (3) Botón “/etc/hosts: sí” y “Siguiente”: el archivo <code>/etc/hosts</code> gana siempre y ni siquiera pregunta. Eso es justo la misión 3 del laboratorio.</p>
+    <p>Los tipos de registro de la derecha: el que más usarán es el <b>A</b> (nombre → IPv4). El MX es el del correo.</p>
+  </aside>
+</section>
+
+<section data-titulo="DNS en la terminal" data-hora="6:53">
+  <p class="ceja">Redes · DNS en la terminal</p>
+  <h2>Preguntarle al DNS tú mismo</h2>
+  <div class="fila" style="flex:1">
+    <pre class="codigo" style="flex:1.3;font-size:21px"><span class="pr">$</span> dig +short google.com      <span class="com"># solo la IP</span>
+142.250.78.14
+<span class="pr">$</span> dig fesc.edu.co            <span class="com"># la respuesta completa</span>
+<span class="pr">$</span> nslookup fesc.edu.co       <span class="com"># lo mismo, más corto</span>
+<span class="pr">$</span> dig MX gmail.com           <span class="com"># ¿quién recibe el correo?</span>
+<span class="pr">$</span> cat /etc/hosts             <span class="com"># la libreta local</span>
+127.0.0.1   localhost
+<span class="pr">$</span> getent hosts localhost     <span class="com"># ¿qué IP usaría mi máquina?</span></pre>
+    <div style="flex:.8;display:flex;flex-direction:column;gap:18px">
+      <div class="tarjeta resaltada"><span class="etiqueta">/etc/hosts GANA</span><p>Si un nombre está en <code>/etc/hosts</code>, tu máquina lo usa sin preguntarle a nadie. Útil para probar un servidor antes de comprar el dominio.</p></div>
+      <div class="tarjeta"><span class="etiqueta">TTL</span><p>Cuánto tiempo se guarda una respuesta en caché. Por eso un cambio de DNS puede tardar en verse.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Ejecutar en vivo <code>dig +short google.com</code> y <code>dig MX gmail.com</code>. Si <code>dig</code> no está, el laboratorio lo instala (paquete dnsutils). Preguntar: “¿por qué a mí me sale una IP distinta que a mi compañero?” (los grandes sitios tienen muchos servidores).</p></aside>
+</section>
+
+<section data-titulo="¿Lo tienes claro?" data-hora="6:57">
+  <p class="ceja">Redes · antes del laboratorio</p>
+  <h2>¿Lo tienes claro?</h2>
+  <div class="quiz" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pregunta"><p class="enunciado">1 · ¿En qué puerto escucha SSH?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">22</button><button type="button" class="opcion">80</button><button type="button" class="opcion">443</button></div></div>
+    <div class="pregunta"><p class="enunciado">2 · Tu PC (192.168.1.20/24) quiere hablar con 8.8.8.8. ¿A quién le entrega el paquete?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">A la puerta de enlace</button><button type="button" class="opcion">Directo a 8.8.8.8</button></div></div>
+    <div class="pregunta"><p class="enunciado">3 · <code>curl localhost:8080</code> → Connection refused. ¿Qué significa?</p><div class="opciones"><button type="button" class="opcion" data-correcta="si">Nadie escucha en ese puerto</button><button type="button" class="opcion">No hay internet</button><button type="button" class="opcion">Falló el DNS</button></div></div>
+    <div class="pregunta"><p class="enunciado">4 · ¿Qué comando te dice qué programa escucha en cada puerto?</p><div class="opciones"><button type="button" class="opcion">ip route</button><button type="button" class="opcion" data-correcta="si">sudo ss -tlnp</button><button type="button" class="opcion">dig</button></div></div>
+    <p class="quiz-puntaje" style="grid-column:1 / -1"></p>
+  </div>
+  <aside class="notas"><p>Si la 2 o la 3 fallan, volver 30 segundos a la figura del viaje o a la de puertos. Después arranca el laboratorio.</p></aside>
+</section>
+
+<!-- ============ LABORATORIO 3 · A ============ -->
+<section class="calida" data-seccion="Laboratorio 3" data-titulo="Laboratorio 3: redes y SSH" data-hora="7:00">
+  <p class="ceja">Laboratorio 3 · parejas · parte A: 35 minutos</p>
+  <h2>Detectives de red</h2>
+  <p class="grande">En tu máquina hay servicios escondidos, una tienda que solo atiende por su nombre y un servidor SSH esperándote.</p>
+  <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
+    <span class="etiqueta" style="color:var(--amber)">1 · PREPARA TU LABORATORIO (Killercoda o WSL)</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-comando-lab3></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · INSTRUCCIONES Y PISTAS</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-url-lab3></p>
+  </div>
+  <p><code>sudo ./revisar</code> te dice qué falla en cada misión. <b>Uno escribe, el otro lee las pistas. Cambian en cada misión.</b></p>
+  <aside class="notas">
+    <p>El comando tarda hasta un minuto la primera vez porque instala herramientas. En Killercoda ya son root: si <code>sudo</code> no existe, quitarlo del comando.</p>
+    <p>Las soluciones están en la guía docente. Los primeros 5 minutos, pasar por los puestos revisando que a todos les haya creado <code>~/lab3</code>.</p>
+  </aside>
+</section>
+
+<section data-titulo="Las misiones" data-hora="7:03">
+  <p class="ceja">Laboratorio 3 · misiones</p>
+  <h2>Seis misiones en dos partes</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>#</th><th>Misión</th><th>Lo que haces</th><th>Comandos</th></tr></thead>
+    <tbody>
+      <tr class="ahora"><td class="t">1</td><td><b>¿Dónde estoy?</b></td><td>Tu IP y tu puerta de enlace</td><td class="mono">ip a · ip route</td></tr>
+      <tr class="ahora"><td class="t">2</td><td><b>El servicio escondido</b></td><td>Encontrar la API entre trampas</td><td class="mono">ss -tlnp · curl</td></tr>
+      <tr class="ahora"><td class="t">3</td><td><b>DNS casero</b></td><td>Que tienda.fesc.local funcione</td><td class="mono">/etc/hosts · curl</td></tr>
+      <tr><td class="t">4</td><td><b>Tu par de llaves</b></td><td>Crear llave privada y pública</td><td class="mono">ssh-keygen</td></tr>
+      <tr><td class="t">5</td><td><b>Entrar sin contraseña</b></td><td>ssh deploy@localhost con tu llave</td><td class="mono">authorized_keys</td></tr>
+      <tr><td class="t">6</td><td><b>El portero</b></td><td>Reglas de firewall</td><td class="mono">ufw</td></tr>
+    </tbody>
+  </table>
+  <div class="entre centro">
+    <p>Ahora: <b>misiones 1 a 3</b>. Las respuestas van en <code>respuestas.txt</code>.</p>
+    <div class="temporizador" data-minutos="35"></div>
+  </div>
+  <aside class="notas">
+    <p>Iniciar el temporizador. Atascos típicos: (1) anotan 127.0.0.1 como su IP (es la de loopback); (2) no usan <code>sudo</code> con <code>ss -tlnp</code> y no ven los procesos; (3) editan <code>/etc/hosts</code> sin sudo.</p>
+    <p>Las misiones 4 a 6 se hacen después de la pausa, cuando ya hayan visto SSH y firewall. Las parejas rápidas pueden adelantar la 4.</p>
+  </aside>
+</section>
+
+<section class="oscura" data-titulo="Pausa" data-hora="7:35">
+  <p class="ceja">Pausa</p>
+  <div class="espacio"></div>
+  <h1>10 minutos</h1>
+  <p class="grande">Al volver: ¿cómo entran los administradores a un servidor que está en otro país? <span class="acento">Sin pantalla, sin teclado y sin contraseña.</span></p>
+  <div class="espacio"></div>
+  <div class="temporizador" data-minutos="10"></div>
+  <aside class="notas"><p>Preguntar quién va en la misión 3. No cerrar Killercoda durante la pausa: se borra todo al cerrar la sesión.</p></aside>
+</section>
+
+<!-- ============ SSH Y FIREWALL ============ -->
+<section class="oscura" data-seccion="SSH y firewall" data-titulo="Entrar a un servidor" data-hora="7:45">
+  <p class="ceja">SSH y firewall</p>
+  <div class="espacio"></div>
+  <h1>Una terminal en otro<br>computador: <span class="acento">SSH</span></h1>
+  <p class="grande">SSH (Secure Shell) te da la terminal de un servidor remoto por un canal <b style="color:var(--paper)">cifrado</b>. Así se administra toda la nube.</p>
+  <div class="espacio"></div>
+  <p class="prompt">$ ssh usuario@IP → la terminal del otro equipo</p>
+  <aside class="notas"><p>Contar que ningún servidor de la nube tiene pantalla: todo se hace por SSH. En el módulo 3 van a entrar así a sus máquinas en la nube.</p></aside>
+</section>
+
+<section data-titulo="¿Contraseña o llave?" data-hora="7:47">
+  <p class="ceja">SSH · el problema de las contraseñas</p>
+  <h2>¿Contraseña o llave?</h2>
+  <div class="tarjetas c2">
+    <div class="tarjeta" style="border-color:var(--bad)"><span class="etiqueta" style="color:var(--bad)">CONTRASEÑA</span><h3>Se puede adivinar</h3><p>Apenas un servidor sale a internet, hay <b>bots</b> probando miles de contraseñas por hora en su puerto 22.</p></div>
+    <div class="tarjeta" style="border-color:var(--ok)"><span class="etiqueta" style="color:var(--ok)">LLAVE ed25519</span><h3>No se puede adivinar</h3><p>Es un par de archivos: una <b>privada</b> que nunca sale de tu equipo y una <b>pública</b> que dejas en el servidor.</p></div>
+  </div>
+  <pre class="codigo"><span class="pr">$</span> sudo grep "Failed password" /var/log/auth.log | tail -3
+Dec 11 03:12:44 sshd: Failed password for root from 45.155.205.13
+Dec 11 03:12:47 sshd: Failed password for admin from 45.155.205.13
+Dec 11 03:12:51 sshd: Failed password for ubuntu from 218.92.0.31</pre>
+  <aside class="notas"><p>Es un registro real típico de cualquier servidor nuevo en la nube: a las 3 de la mañana, bots de todo el mundo probando root, admin, ubuntu… Por eso en el entregable se pide entrar <b>solo con llave</b>.</p></aside>
+</section>
+
+<section data-titulo="Llaves SSH en acción" data-hora="7:50" style="gap:18px">
+  <p class="ceja">SSH · ejecuta y mira</p>
+  <h2>Llave privada y candado público</h2>
+  <div class="sim-llaves"></div>
+  <aside class="notas">
+    <p><b>La analogía:</b> la llave pública es un <b>candado</b>: puedes regalar copias y ponerlo en todos los servidores que quieras. La privada es la <b>única llave</b> que lo abre y nunca sale de tu laptop.</p>
+    <p><b>Cómo usarla:</b> clic en “Ejecutar el siguiente” 5 veces. En el paso 3 detenerse: el servidor no le pide la llave a la laptop; le manda un <b>reto</b> y la laptop lo firma. La llave privada <b>nunca viaja</b> por la red.</p>
+    <p>Paso 4: “¿Y si alguien me roba la .pub?” No pasa nada: con un candado no se abre nada. Paso 5: por eso, una vez entramos con llave, se apagan las contraseñas.</p>
+  </aside>
+</section>
+
+<section data-titulo="Los comandos de SSH" data-hora="7:58">
+  <p class="ceja">SSH · comandos</p>
+  <h2>Los comandos de SSH</h2>
+  <table class="tabla compacta">
+    <thead><tr><th>Necesito…</th><th>Comando</th></tr></thead>
+    <tbody>
+      <tr><td>Crear mi par de llaves</td><td class="mono">ssh-keygen -t ed25519</td></tr>
+      <tr><td>Ver mi llave pública (el candado)</td><td class="mono">cat ~/.ssh/id_ed25519.pub</td></tr>
+      <tr><td>Instalarla en un servidor</td><td class="mono">ssh-copy-id deploy@IP</td></tr>
+      <tr><td>…o a mano, en el servidor</td><td class="mono">~/.ssh/authorized_keys (700 y 600)</td></tr>
+      <tr><td>Entrar</td><td class="mono">ssh deploy@IP</td></tr>
+      <tr><td>Ejecutar algo sin quedarme adentro</td><td class="mono">ssh deploy@IP 'df -h'</td></tr>
+      <tr><td>Copiar un archivo al servidor</td><td class="mono">scp monitor.sh deploy@IP:~</td></tr>
+      <tr><td>Un alias: ssh servidor</td><td class="mono">~/.ssh/config</td></tr>
+    </tbody>
+  </table>
+  <p class="paso">La primera vez SSH pregunta <b>“Are you sure you want to continue connecting?”</b>: responde <code>yes</code> y guarda la huella del servidor en <code>known_hosts</code>.</p>
+  <aside class="notas"><p>Hacer en vivo en Killercoda: <code>ssh-keygen -t ed25519</code> (Enter a todo), <code>ls -la ~/.ssh</code> y <code>cat ~/.ssh/id_ed25519.pub</code>. Mostrar que la pública es una sola línea de texto que se puede copiar y pegar. Explicar <code>known_hosts</code>: si un día la huella cambia, SSH avisa porque podría ser un impostor.</p></aside>
+</section>
+
+<section data-titulo="Los permisos que SSH exige" data-hora="8:02">
+  <p class="ceja">SSH · permisos · clic en cada línea</p>
+  <h2>SSH revisa los permisos que vimos ayer</h2>
+  <div class="diseccion">
+    <div class="linea script" style="font-size:26px"><span class="pv-pr">$</span> ls -la ~/.ssh
+<button type="button" data-nombre="La carpeta .ssh · 700" data-info="Solo el dueño entra. Si otros pudieran escribir aquí, podrían meter su propia llave. SSH se niega a usarla.">drwx------  .</button>
+<button type="button" data-nombre="Llave privada · 600" data-info="Solo el dueño la lee. Si queda más abierta, SSH grita <b>UNPROTECTED PRIVATE KEY FILE!</b> y no la usa. Nunca se comparte ni se sube a Git.">-rw-------  id_ed25519</button>
+<button type="button" data-nombre="Llave pública · 644" data-info="El candado. Cualquiera puede leerlo: no es secreto. Esto es lo que se pega en servidores y en GitHub.">-rw-r--r--  id_ed25519.pub</button>
+<button type="button" data-nombre="authorized_keys · 600" data-info="En el servidor: la lista de candados que pueden entrar a esta cuenta, uno por línea. Debe ser del usuario y 600 (como en la misión 5).">-rw-------  authorized_keys</button>
+<button type="button" data-nombre="known_hosts · 644" data-info="Las huellas de los servidores a los que ya entraste. Si una cambia, SSH te avisa: podría ser un impostor.">-rw-r--r--  known_hosts</button></div>
+    <div class="explorador-info"><h3>Haz clic en cada línea</h3><p>Lo de ayer sirve hoy: <b>700</b> para la carpeta, <b>600</b> para lo secreto, <b>644</b> para lo público.</p></div>
+  </div>
+  <aside class="notas"><p>Conectar con la clase 2: “¿Recuerdan 600 y 700? Aquí SSH los exige”. En la misión 5 tienen que dejar <code>/home/deploy/.ssh</code> con dueño deploy y permisos 700/600; si no, SSH no los deja entrar aunque la llave sea correcta.</p></aside>
+</section>
+
+<section data-titulo="El firewall" data-hora="8:06" style="gap:16px">
+  <p class="ceja">Firewall · clic en ALLOW / DENY</p>
+  <h2>El portero decide quién toca cada puerta</h2>
+  <div class="sim-puertos" data-firewall="si"></div>
+  <aside class="notas">
+    <p><b>Qué decir:</b> el <b>firewall</b> es un portero que está <b>antes</b> de las puertas. Aunque MySQL esté encendido, si el firewall dice DENY, nadie de afuera llega. La app, que está dentro del servidor, sí puede usar la base de datos.</p>
+    <p><b>Cómo usarla:</b> (1) “Enviar visitas”: los bots quedan bloqueados en el muro. (2) Clic en el DENY del 8080 para abrirlo y reenviar: el curioso entra. (3) Clic en el ALLOW del <b>22</b>: el comando muestra “¡te acabas de quedar por fuera!”. Esa es la regla de oro de la siguiente diapositiva.</p>
+    <p>Diferencia clave: <b>Connection refused</b> = la puerta existe pero nadie atiende. <b>Bloqueado</b> = el portero ni siquiera te deja llegar (normalmente se queda esperando hasta un timeout).</p>
+  </aside>
+</section>
+
+<section data-titulo="ufw en la práctica" data-hora="8:13">
+  <p class="ceja">Firewall · ufw (Uncomplicated Firewall)</p>
+  <h2>ufw en la práctica</h2>
+  <div class="fila" style="flex:1">
+    <pre class="codigo" style="flex:1.25"><span class="pr">$</span> sudo ufw allow 22/tcp     <span class="com"># ¡SIEMPRE primero!</span>
+<span class="pr">$</span> sudo ufw allow 80/tcp
+<span class="pr">$</span> sudo ufw allow 443/tcp
+<span class="pr">$</span> sudo ufw deny 3306/tcp
+<span class="pr">$</span> sudo ufw show added       <span class="com"># reglas guardadas</span>
+<span class="pr">$</span> sudo ufw enable           <span class="com"># encenderlo</span>
+<span class="pr">$</span> sudo ufw status numbered
+<span class="pr">$</span> sudo ufw delete 4         <span class="com"># borrar la regla 4</span></pre>
+    <div style="flex:.8;display:flex;flex-direction:column;gap:18px">
+      <div class="tarjeta" style="border-color:var(--bad)"><span class="etiqueta" style="color:var(--bad)">REGLA DE ORO</span><p>Si encienden ufw <b>sin</b> permitir el 22, se quedan por fuera de su propio servidor. En la nube eso es perder la máquina.</p></div>
+      <div class="tarjeta resaltada"><span class="etiqueta">EN EL LABORATORIO</span><p>Solo agregan reglas y las miran con <code>ufw show added</code>. <b>No usen <code>ufw enable</code></b> en Killercoda.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Por defecto ufw bloquea todo lo que entra y permite todo lo que sale. Por eso solo hay que decir qué puertas abrir. En sus VM del entregable sí lo encienden, después de permitir el 22.</p></aside>
+</section>
+
+<section data-titulo="Endurecer SSH" data-hora="8:17">
+  <p class="ceja">SSH · endurecer el servidor</p>
+  <h2>Apagar contraseñas y root</h2>
+  <div class="fila" style="flex:1">
+    <pre class="codigo" style="flex:1"><span class="pr">$</span> sudo nano /etc/ssh/sshd_config
+<span class="com"># busca y deja así estas líneas:</span>
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+
+<span class="pr">$</span> sudo sshd -t      <span class="com"># ¿bien escrito?</span>
+<span class="pr">$</span> sudo systemctl restart ssh</pre>
+    <div style="flex:.85;display:flex;flex-direction:column;gap:14px">
+      <div class="tarjeta"><span class="num">1</span><p>Primero comprueba que <b>ya entras con llave</b>. Si no, te encierras.</p></div>
+      <div class="tarjeta"><span class="num">2</span><p>Después del restart, prueba en <b>otra terminal</b> sin cerrar la que tienes abierta.</p></div>
+      <div class="tarjeta resaltada"><span class="etiqueta">ENTREGABLE DEL MÓDULO 1</span><p>Esto, más el firewall, es lo que se pide en su servidor.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>No hacerlo en Killercoda durante la clase: basta con mostrarlo. Es tarea para su VM del entregable. <code>sshd -t</code> no imprime nada si el archivo está bien; si hay un error, dice la línea.</p></aside>
+</section>
+
+<!-- ============ LABORATORIO 3 · B ============ -->
+<section class="calida" data-titulo="Laboratorio 3 · parte B" data-hora="8:22">
+  <p class="ceja">Laboratorio 3 · parejas · parte B: 48 minutos</p>
+  <h2>Llaves y portero</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="num">4</span><h3>Tu par de llaves</h3><p class="mono" style="color:var(--ink)">ssh-keygen -t ed25519</p><p class="peque">Sin sudo. Enter a todo.</p></div>
+    <div class="tarjeta"><span class="num">5</span><h3>Entrar sin contraseña</h3><p class="mono" style="color:var(--ink)">ssh deploy@localhost</p><p class="peque">Crea deploy, pega tu .pub en su authorized_keys y ajusta dueño y permisos.</p></div>
+    <div class="tarjeta"><span class="num">6</span><h3>El portero</h3><p class="mono" style="color:var(--ink)">sudo ufw show added</p><p class="peque">22, 80 y 443 permitidos · 3306 denegado · sin enable.</p></div>
+  </div>
+  <div class="entre centro">
+    <p><b>Entrega:</b> <code>sudo ./revisar "Nombre 1 y Nombre 2"</code> y pega <code>entrega_lab3.txt</code> en Classroom.<br><span class="peque">Extra: alias en <code>~/.ssh/config</code> y tu llave en GitHub (<code>ssh -T git@github.com</code>).</span></p>
+    <div class="temporizador" data-minutos="48"></div>
+  </div>
+  <aside class="notas">
+    <p>Atasco típico en la 5: crean la llave con <code>sudo</code> (queda de root) o no cambian el dueño de <code>/home/deploy/.ssh</code>. El revisor les dice exactamente cuál de las dos.</p>
+    <p>A las 9:05 pedir que todos generen la entrega aunque no hayan terminado: a las 9:10 empieza el quiz.</p>
+  </aside>
+</section>
+
+<section data-titulo="Chuleta de redes y SSH">
+  <p class="ceja">Referencia rápida</p>
+  <h2>Chuleta de redes y SSH</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">MI RED</span><p class="mono" style="color:var(--ink)">ip a<br>ip route<br>ping -c 3 IP<br>hostname -I</p></div>
+    <div class="tarjeta"><span class="etiqueta">PUERTOS</span><p class="mono" style="color:var(--ink)">sudo ss -tlnp<br>curl localhost:PUERTO<br>curl -I https://sitio</p></div>
+    <div class="tarjeta"><span class="etiqueta">DNS</span><p class="mono" style="color:var(--ink)">dig +short nombre<br>nslookup nombre<br>/etc/hosts<br>getent hosts nombre</p></div>
+    <div class="tarjeta"><span class="etiqueta">LLAVES</span><p class="mono" style="color:var(--ink)">ssh-keygen -t ed25519<br>ssh-copy-id user@IP<br>authorized_keys 600<br>.ssh 700</p></div>
+    <div class="tarjeta"><span class="etiqueta">ENTRAR Y COPIAR</span><p class="mono" style="color:var(--ink)">ssh user@IP<br>ssh user@IP 'comando'<br>scp archivo user@IP:~</p></div>
+    <div class="tarjeta"><span class="etiqueta">FIREWALL</span><p class="mono" style="color:var(--ink)">ufw allow 22/tcp<br>ufw deny 3306/tcp<br>ufw show added<br>ufw enable · status</p></div>
+  </div>
+  <aside class="notas"><p>La misma chuleta está en la página del laboratorio.</p></aside>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="calida" data-seccion="Quiz del módulo 1" data-titulo="Quiz del módulo 1" data-hora="9:10">
+  <p class="ceja">Quiz del módulo 1 · individual · 20 minutos</p>
+  <h2>Quiz: fundamentos de infraestructura</h2>
+  <p class="grande">10 preguntas de las tres clases: Linux, permisos, Bash, redes y SSH. <b>Cada quien recibe preguntas distintas.</b></p>
+  <div class="tarjeta" style="background:var(--navy);border-color:var(--navy)">
+    <span class="etiqueta" style="color:var(--amber)">1 · ABRE EL QUIZ</span>
+    <p class="mono" style="color:var(--paper);font-size:24px" data-url-quiz></p>
+    <span class="etiqueta" style="color:var(--amber)">2 · ESCRIBE LA CLAVE QUE ESTÁ EN EL TABLERO</span>
+    <p class="mono" style="color:var(--paper);font-size:24px">Después tu nombre completo, y empieza el tiempo.</p>
+  </div>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><h3>Se vale</h3><p>Tu terminal para comprobar cosas.</p></div>
+    <div class="tarjeta"><h3>No se vale</h3><p>Internet, IA, chat ni compañeros.</p></div>
+    <div class="tarjeta"><h3>Un solo intento</h3><p>Al terminar: captura del resultado con el código, a Classroom.</p></div>
+  </div>
+  <aside class="notas">
+    <p><b>La clave NO está en estas diapositivas</b> (son públicas): está en la guía docente. Escribirla en el tablero solo cuando todos estén listos.</p>
+    <p>El quiz está cifrado: sin la clave nadie puede ver las preguntas, ni siquiera leyendo el código de la página.</p>
+  </aside>
+</section>
+
+<section data-titulo="El quiz en marcha" data-hora="9:12" style="gap:20px">
+  <p class="ceja">Quiz del módulo 1</p>
+  <h2>Silencio: el quiz está en marcha</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="etiqueta">10 PREGUNTAS</span><h3>0.5 cada una</h3><p>Nota de 0.0 a 5.0. Las opciones salen en otro orden para cada quien.</p></div>
+    <div class="tarjeta"><span class="etiqueta">EL RELOJ</span><h3>20 minutos</h3><p>Si recargas la página el tiempo sigue corriendo. Al llegar a 0 se entrega solo.</p></div>
+    <div class="tarjeta"><span class="etiqueta">LA ENTREGA</span><h3>Captura a Classroom</h3><p>Nombre, nota y código de verificación. El docente comprueba cada código.</p></div>
+  </div>
+  <div class="entre centro">
+    <p>¿Problemas con la página? <b>Levanta la mano</b>, no cierres la pestaña.</p>
+    <div class="temporizador" data-minutos="20"></div>
+  </div>
+  <aside class="notas"><p>Iniciar el temporizador cuando la mayoría haya escrito la clave. Pasar por los puestos. Al terminar, todos suben la captura antes del cierre.</p></aside>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section data-seccion="Cierre" data-titulo="Entregable del módulo 1" data-hora="9:35" style="gap:22px">
+  <p class="ceja">Cierre · entregable del módulo 1 · viernes 18 de diciembre</p>
+  <h2>Tu servidor Linux, documentado</h2>
+  <div class="tarjetas c3">
+    <div class="tarjeta"><span class="num">1</span><h3>Usuarios</h3><p>Un usuario tuyo con sudo (no root) y el usuario de la app sin login.</p></div>
+    <div class="tarjeta"><span class="num">2</span><h3>SSH seguro</h3><p>Entrar solo con llave ed25519. Sin contraseñas y sin root.</p></div>
+    <div class="tarjeta"><span class="num">3</span><h3>Firewall</h3><p>ufw activo con 22, 80 y 443. Nada más.</p></div>
+    <div class="tarjeta"><span class="num">4</span><h3>Un servicio web</h3><p>nginx sirviendo una página con tu nombre: <code>sudo apt install nginx</code>.</p></div>
+    <div class="tarjeta"><span class="num">5</span><h3>monitor.sh</h3><p>El del laboratorio 2, funcionando en el servidor.</p></div>
+    <div class="tarjeta resaltada"><span class="num">6</span><h3>README.md</h3><p>Cómo conectarse, qué puertos están abiertos y por qué, con capturas.</p></div>
+  </div>
+  <aside class="notas">
+    <p>Dónde: una VM de Ubuntu (VirtualBox), WSL o Killercoda. En Killercoda todo se borra al cerrar, así que ahí la evidencia son las capturas y los comandos en el README.</p>
+    <p>Todo lo de hoy está en la lista: lo practicaron en el laboratorio 3. Lo único nuevo es instalar nginx (un comando) y encender ufw de verdad.</p>
+  </aside>
+</section>
+
+<section class="oscura" data-titulo="Ticket de salida y receso" data-hora="9:50">
+  <p class="ceja">Cierre del módulo 1</p>
+  <h2>Antes de irte</h2>
+  <div class="tarjetas c3" style="flex:1">
+    <div class="tarjeta"><span class="etiqueta">TICKET DE SALIDA · Classroom</span><h3>En 5 líneas</h3><p>¿Qué pasa desde que escribes una URL hasta que ves la página? Usa: DNS, IP, puerto, firewall.</p></div>
+    <div class="tarjeta"><span class="etiqueta">TAREAS</span><h3>Pendientes</h3><p>Laboratorio 3: dom 13 de dic, 11:59 p.m. · Entregable del módulo 1: <b style="color:var(--paper)">vie 18 de diciembre</b>.</p></div>
+    <div class="tarjeta"><span class="etiqueta">RECESO · VOLVEMOS EL MAR 12 DE ENE</span><h3>Módulo 2: contenedores</h3><p>Lectura de modelos de nube con su quiz en Classroom. Llega con Docker instalado o con cuenta en Play with Docker.</p></div>
+  </div>
+  <p class="prompt">$ exit <span style="color:var(--soft-dark)"># ¡felices fiestas! nos vemos el 12 de enero</span></p>
+  <aside class="notas"><p>Recordar que Killercoda borra todo al cerrar la sesión: que copien <code>entrega_lab3.txt</code> antes de cerrar. Agradecer el módulo: en tres días pasaron de no conocer la terminal a entrar por SSH con llaves.</p></aside>
+</section>
+
+</main>
+<script>
+  // Direcciones calculadas desde donde esté publicado el sitio (GitHub Pages o local)
+  const url = (ruta) => new URL(ruta, location.href).href;
+  const poner = (sel, texto) => document.querySelectorAll(sel).forEach((e) => { e.textContent = texto; });
+  poner('[data-url-lab3]', url('laboratorio.html'));
+  poner('[data-url-quiz]', url('quiz.html'));
+  poner('[data-comando-lab3]', `curl -fsSL ${url('../lab/lab3.sh')} | sudo bash`);
+</script>
+<script src="../assets/js/presentacion.js"></script>
+<script src="../assets/js/interacciones.js"></script>
+<script src="../assets/js/redes-visual.js"></script>
+</body>
+</html>

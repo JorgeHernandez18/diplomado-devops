@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio 3 · Redes y SSH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Clase 3 · Laboratorio 3</p>
+    <h1>Detectives de red</h1>
+    <p>En tu máquina hay servicios escondidos, una tienda que solo atiende por su nombre y un servidor SSH esperándote. El comando <code>sudo ./revisar</code> te dice qué falla en cada misión.</p>
+    <div class="datos"><span>Parejas</span><span>Parte A: misiones 1–3</span><span>Parte B: misiones 4–6</span><span>Uno escribe, el otro lee las pistas</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <div class="progreso" data-clave="diplomado-lab3" aria-live="polite">
+    <span class="nota">Marca cada misión cuando <code>sudo ./revisar</code> le ponga ✔</span>
+    <div class="barra"><span></span></div>
+    <b class="contador">0 / 6</b>
+  </div>
+
+  <section class="bloque">
+    <p class="ceja">Paso 0</p>
+    <h2>Abre una terminal Linux</h2>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-panel="p-navegador">En el navegador (recomendado)</button>
+      <button type="button" role="tab" aria-selected="false" data-panel="p-propio">Mi propio equipo</button>
+    </div>
+    <div class="panel" id="p-navegador" role="tabpanel">
+      <p>Abre <a href="https://killercoda.com/playgrounds/scenario/ubuntu" target="_blank" rel="noopener">killercoda.com/playgrounds/scenario/ubuntu</a> e inicia sesión con GitHub o Google.</p>
+      <p class="nota">En Killercoda ya eres root: si un comando dice que <code>sudo</code> no existe, quítalo. Al cerrar la sesión se borra todo: genera tu entrega (paso 3) antes de cerrar.</p>
+    </div>
+    <div class="panel" id="p-propio" role="tabpanel" hidden>
+      <p><b>Windows:</b> Ubuntu en WSL. <b>Linux (Ubuntu o Debian):</b> tu terminal. <b>Mac:</b> no sirve para este laboratorio (instala paquetes de Linux); usa Killercoda.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 1</p>
+    <h2>Prepara tu laboratorio</h2>
+    <pre class="terminal" data-comando="lab3.sh" data-sudo></pre>
+    <p class="nota">La primera vez tarda hasta un minuto: instala herramientas de red, enciende el servidor SSH y esconde unos servicios.</p>
+    <pre class="terminal"><span class="pr">$</span> cd ~/lab3
+<span class="pr">$</span> cat LEEME.txt
+<span class="pr">$</span> sudo ./revisar</pre>
+    <p class="nota">Las respuestas de las misiones 1 a 3 se escriben en <code>respuestas.txt</code>, después del <code>=</code> y sin espacios:</p>
+    <pre class="terminal"><span class="pr">$</span> nano respuestas.txt     <span class="com"># Ctrl+O, Enter guarda · Ctrl+X sale</span></pre>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 2 · Parte A</p>
+    <h2>Redes</h2>
+
+    <article class="mision" data-id="1">
+      <header><h3>1 · ¿Dónde estoy?</h3><span class="estado">Pendiente</span></header>
+      <p>Averigua la IP de tu máquina y su puerta de enlace (el router). Escríbelas en <code>MI_IP</code> y <code>MI_GATEWAY</code>.</p>
+      <details><summary>Pista 1</summary><p>En <code>ip a</code> busca las líneas que dicen <code>inet</code>. La de <code>lo</code> (127.0.0.1) no cuenta: es la máquina hablando consigo misma. Copia solo la IP, sin el <code>/24</code>.</p></details>
+      <details><summary>Pista 2</summary><p>En <code>ip route</code>, la puerta de enlace es la IP que aparece justo después de <code>default via</code>.</p></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="2">
+      <header><h3>2 · El servicio escondido</h3><span class="estado">Pendiente</span></header>
+      <p>Hay tres servicios web escuchando en puertos entre 20000 y 29999. Uno es la API de la tienda; los otros son trampas. Encuentra la API y escribe <code>PUERTO_API</code> y <code>BANDERA_API</code>.</p>
+      <details><summary>Pista 1</summary><p><code>sudo ss -tlnp</code> muestra cada puerto en escucha y el programa que lo atiende. Sin <code>sudo</code> no ves los programas.</p></details>
+      <details><summary>Pista 2</summary><pre class="terminal" data-sin-copiar><span class="pr">$</span> sudo ss -tlnp | grep python
+<span class="pr">$</span> curl http://localhost:PUERTO     <span class="com"># prueba cada puerto</span></pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="3">
+      <header><h3>3 · DNS casero</h3><span class="estado">Pendiente</span></header>
+      <p>La API te dice en qué puerto vive la tienda, pero la tienda solo atiende si la llamas por su nombre: <code>tienda.fesc.local</code>. Enséñale a tu máquina que ese nombre es <code>127.0.0.1</code>, visítala y escribe <code>BANDERA_TIENDA</code>.</p>
+      <details><summary>Pista 1</summary><p><code>/etc/hosts</code> es la libreta de nombres de tu máquina: cada línea es <code>IP  nombre</code>. Se edita con <code>sudo nano /etc/hosts</code>.</p></details>
+      <details><summary>Pista 2</summary><pre class="terminal" data-sin-copiar><span class="pr">$</span> sudo nano /etc/hosts               <span class="com"># agrega: 127.0.0.1 tienda.fesc.local</span>
+<span class="pr">$</span> getent hosts tienda.fesc.local     <span class="com"># ¿ya lo conoce?</span>
+<span class="pr">$</span> curl http://tienda.fesc.local:PUERTO_DE_LA_TIENDA</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 2 · Parte B</p>
+    <h2>SSH y firewall</h2>
+
+    <article class="mision" data-id="4">
+      <header><h3>4 · Tu par de llaves</h3><span class="estado">Pendiente</span></header>
+      <p>Crea tu par de llaves ed25519 <b>sin sudo</b> (Enter a todas las preguntas). Deben quedar <code>~/.ssh/id_ed25519</code> (privada) y <code>~/.ssh/id_ed25519.pub</code> (pública).</p>
+      <details><summary>Pista 1</summary><pre class="terminal" data-sin-copiar><span class="pr">$</span> ssh-keygen -t ed25519
+<span class="pr">$</span> ls -la ~/.ssh
+<span class="pr">$</span> cat ~/.ssh/id_ed25519.pub     <span class="com"># la pública: una sola línea</span></pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="5">
+      <header><h3>5 · Entrar sin contraseña</h3><span class="estado">Pendiente</span></header>
+      <p>Crea el usuario <code>deploy</code> (con carpeta y bash), copia <b>tu</b> llave pública a <code>/home/deploy/.ssh/authorized_keys</code> y deja la carpeta y el archivo con dueño <code>deploy</code> y permisos 700 y 600. Debe funcionar sin pedir contraseña:</p>
+      <pre class="terminal" data-sin-copiar><span class="pr">$</span> ssh deploy@localhost
+deploy@ubuntu:~$ whoami
+deploy
+deploy@ubuntu:~$ exit</pre>
+      <details><summary>Pista 1</summary><p>Es lo de la clase 2: <code>useradd -m -s</code>, <code>mkdir</code>, <code>chown -R</code> y <code>chmod</code>. Si los permisos están muy abiertos, SSH no te deja entrar aunque la llave sea correcta. La primera vez responde <code>yes</code> a la pregunta de la huella.</p></details>
+      <details><summary>Pista 2 · paso a paso</summary><pre class="terminal" data-sin-copiar><span class="pr">$</span> sudo useradd -m -s /bin/bash deploy
+<span class="pr">$</span> sudo mkdir /home/deploy/.ssh
+<span class="pr">$</span> cat ~/.ssh/id_ed25519.pub | sudo tee /home/deploy/.ssh/authorized_keys
+<span class="pr">$</span> sudo chown -R ___:___ /home/deploy/.ssh
+<span class="pr">$</span> sudo chmod ___ /home/deploy/.ssh
+<span class="pr">$</span> sudo chmod ___ /home/deploy/.ssh/authorized_keys
+<span class="pr">$</span> ssh deploy@localhost</pre></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision" data-id="6">
+      <header><h3>6 · El portero (firewall)</h3><span class="estado">Pendiente</span></header>
+      <p>Agrega reglas a ufw para permitir <code>22/tcp</code>, <code>80/tcp</code> y <code>443/tcp</code>, y denegar <code>3306/tcp</code> (la base de datos). <b>No uses <code>ufw enable</code></b>: solo agrega las reglas y míralas.</p>
+      <details><summary>Pista 1</summary><pre class="terminal" data-sin-copiar><span class="pr">$</span> sudo ufw allow 22/tcp
+<span class="pr">$</span> sudo ufw ___ 3306/tcp
+<span class="pr">$</span> sudo ufw show added</pre></details>
+      <details><summary>Me equivoqué en una regla</summary><p>Bórrala escribiendo lo mismo con <code>delete</code> delante: <code>sudo ufw delete allow 3306/tcp</code>.</p></details>
+      <label class="hecho"><input type="checkbox" class="hecha"> sudo ./revisar ya le pone ✔</label>
+    </article>
+
+    <article class="mision">
+      <header><h3>Extra · no cuenta para la nota</h3></header>
+      <p><b>a) Un alias.</b> Crea <code>~/.ssh/config</code> para entrar escribiendo solo <code>ssh servidor</code>:</p>
+      <pre class="terminal" data-sin-copiar>Host servidor
+    HostName localhost
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519</pre>
+      <p><b>b) Tu llave en GitHub.</b> Copia tu <code>.pub</code> en GitHub → Settings → SSH and GPG keys → New SSH key. Luego prueba <code>ssh -T git@github.com</code>: debe saludarte por tu usuario. Así se usa Git sin contraseña en los próximos módulos.</p>
+    </article>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 3</p>
+    <h2>Entrega en Classroom</h2>
+    <div class="entrega">
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+        <li>Genera la entrega con los nombres de la pareja. Crea <code>entrega_lab3.txt</code> con el resultado, tus respuestas y la evidencia de SSH y ufw.</li>
+        <li>Muéstrala con <code>cat</code>, copia todo el texto y pégalo en la tarea <b>Laboratorio 3</b>. Plazo: domingo 13 de diciembre, 11:59 p.m.</li>
+        <li>Cada integrante de la pareja entrega en su propia cuenta.</li>
+        <li>¿Se borró tu Killercoda? Vuelve a ejecutar el comando del paso 1: te crea un laboratorio nuevo.</li>
+      </ol>
+      <pre class="terminal"><span class="pr">$</span> sudo ./revisar "Nombre 1 y Nombre 2"
+<span class="pr">$</span> cat entrega_lab3.txt</pre>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Referencia</p>
+    <h2>Chuleta de redes y SSH</h2>
+    <div class="chuleta">
+      <div><b>MI RED</b>ip a · ip route<br>ping -c 3 IP<br>hostname -I</div>
+      <div><b>PUERTOS</b>sudo ss -tlnp<br>curl localhost:PUERTO<br>curl -I https://sitio</div>
+      <div><b>DNS</b>dig +short nombre<br>nslookup nombre<br>/etc/hosts · getent hosts</div>
+      <div><b>LLAVES</b>ssh-keygen -t ed25519<br>ssh-copy-id user@IP<br>.ssh 700 · authorized_keys 600</div>
+      <div><b>ENTRAR Y COPIAR</b>ssh user@IP<br>ssh user@IP 'comando'<br>scp archivo user@IP:~</div>
+      <div><b>FIREWALL</b>ufw allow 22/tcp<br>ufw deny 3306/tcp<br>ufw show added · ufw status</div>
+    </div>
+  </section>
+</main>
+<footer class="pie-sitio">FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps · <a href="../index.html">Volver al inicio</a></footer>
+<script src="../assets/js/pagina.js"></script>
+</body>
+</html>
