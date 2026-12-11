@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto integrador · Diplomado Cloud y DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/sitio.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="contenido">
+    <p class="ceja">Diplomado Cloud y DevOps · Proyecto integrador</p>
+    <h1>Un proyecto, cuatro capas</h1>
+    <p>Cada grupo toma una aplicación sencilla y, módulo a módulo, la lleva desde un servidor Linux hasta un servicio en la nube que se despliega solo y se vigila con tableros. Al final la sustentan funcionando, en vivo.</p>
+    <div class="datos"><span>Grupos de 4</span><span>Un proyecto distinto por grupo</span><span>4 entregas, una por módulo</span><span>Sustentación · mié 3 feb 2027</span></div>
+  </div>
+</header>
+
+<main class="contenido">
+  <section class="bloque">
+    <div class="regla">
+      <p><b>Regla de oro:</b> la aplicación es sencilla a propósito. Aquí no se califica si la app tiene muchas pantallas, sino <b>cómo la montan, la despliegan y la vigilan</b>.</p>
+      <p>Todo proyecto tiene <b>al menos 3 piezas</b>: una web o API, una base de datos y una pieza extra (caché, cola, tarea programada o almacenamiento de archivos). Sin varias piezas, no hay nada que orquestar.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 1</p>
+    <h2>Escojan un proyecto</h2>
+    <p class="nota">Cada grupo toma uno distinto. Las piezas en azul son obligatorias; las amarillas son la pieza extra que hace interesante el despliegue.</p>
+    <div class="proyectos">
+      <article class="proyecto">
+        <header><h3>Turnos FESC</h3><span class="num">01</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i class="si"></i><i></i></p>
+        <p>Turnos para la biblioteca o la secretaría: pides tu turno desde el celular y una pantalla muestra “Turno A-15 · ventanilla 2”.</p>
+        <div class="piezas"><span>web</span><span>API</span><span>PostgreSQL</span><span class="extra">Redis (cola)</span></div>
+        <p class="reto"><b>Reto DevOps:</b> si se reinicia un contenedor, no se puede perder ningún turno (volúmenes y reinicio automático).</p>
+      </article>
+      <article class="proyecto">
+        <header><h3>Acortador de enlaces</h3><span class="num">02</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i></i><i></i></p>
+        <p>Convierte un enlace largo en uno corto, redirige y cuenta cuántas veces se hizo clic en cada uno.</p>
+        <div class="piezas"><span>API</span><span>PostgreSQL</span><span>panel</span><span class="extra">Redis (caché)</span></div>
+        <p class="reto"><b>Reto DevOps:</b> mostrar en Grafana los clics por minuto y avisar si el sitio responde lento.</p>
+      </article>
+      <article class="proyecto">
+        <header><h3>Inventario de tienda de barrio</h3><span class="num">03</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i class="si"></i><i></i></p>
+        <p>Productos, ventas del día y alerta de “se está acabando” para una tienda o una pyme de la región.</p>
+        <div class="piezas"><span>web</span><span>API</span><span>base de datos</span><span class="extra">tarea nocturna</span></div>
+        <p class="reto"><b>Reto DevOps:</b> reporte y copia de seguridad automáticos cada noche, y ninguna contraseña escrita en el código.</p>
+      </article>
+      <article class="proyecto">
+        <header><h3>Página de estado</h3><span class="num">04</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i class="si"></i><i></i></p>
+        <p>Cada minuto revisa si una lista de páginas web responde, guarda el historial y avisa por Telegram o Discord cuando alguna se cae.</p>
+        <div class="piezas"><span>API</span><span>base de datos</span><span>página pública</span><span class="extra">revisor periódico</span></div>
+        <p class="reto"><b>Reto DevOps:</b> es la evolución del <code>monitor.sh</code> del laboratorio 2. ¿Quién vigila al vigilante?</p>
+      </article>
+      <article class="proyecto">
+        <header><h3>Galería de eventos</h3><span class="num">05</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i class="si"></i><i class="si"></i></p>
+        <p>Se suben fotos de un evento y un proceso aparte crea las miniaturas, sin hacer esperar a quien las sube.</p>
+        <div class="piezas"><span>web</span><span>API</span><span>base de datos</span><span class="extra">MinIO (archivos)</span><span class="extra">worker</span></div>
+        <p class="reto"><b>Reto DevOps:</b> en el módulo 3, MinIO se cambia por almacenamiento real en la nube sin tocar el código.</p>
+      </article>
+      <article class="proyecto">
+        <header><h3>Encuestas en vivo</h3><span class="num">06</span></header>
+        <p class="dificultad">Dificultad <i class="si"></i><i class="si"></i><i class="si"></i></p>
+        <p>El docente lanza una pregunta y el salón vota desde el celular; los resultados se mueven en pantalla al instante.</p>
+        <div class="piezas"><span>web</span><span>API (WebSockets)</span><span>base de datos</span><span class="extra">Redis</span></div>
+        <p class="reto"><b>Reto DevOps:</b> dos copias de la API detrás de un balanceador; si una se cae, la votación sigue.</p>
+      </article>
+      <article class="proyecto libre">
+        <header><h3>¿Su propia idea?</h3><span class="num">++</span></header>
+        <p>Pueden proponer otra aplicación, incluso una que ya tengan de otra materia, si cumple la regla de las 3 piezas.</p>
+        <p class="nota">Necesita la aprobación del docente antes de empezar.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 2</p>
+    <h2>Repártanse los roles</h2>
+    <p class="nota">Cada integrante lidera una capa, y cada capa coincide con un módulo. Liderar no es trabajar solo: <b>en la sustentación cualquiera responde por cualquier parte</b>.</p>
+    <table class="tabla-sitio">
+      <tr><th>Rol</th><th>Responde por</th><th>Lidera en</th></tr>
+      <tr><td>Servidor y seguridad</td><td>Linux, usuarios, SSH con llaves, firewall</td><td>Módulo 1</td></tr>
+      <tr><td>Contenedores</td><td>Dockerfile, Docker Compose, volúmenes y redes</td><td>Módulo 2</td></tr>
+      <tr><td>Nube</td><td>Red virtual, permisos (IAM), costos y alta disponibilidad</td><td>Módulo 3</td></tr>
+      <tr><td>Automatización</td><td>GitHub Actions, Terraform, Prometheus y Grafana</td><td>Módulo 4</td></tr>
+    </table>
+    <p class="nota">¿Grupo de 3? El rol de automatización se divide entre todos.</p>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Paso 3</p>
+    <h2>Las cuatro entregas</h2>
+    <ol class="hitos">
+      <li><span class="cuando">Módulo 1<br>Linux y redes</span>
+        <div><b>Arranque</b>
+          <ul>
+            <li>Grupo formado y proyecto escogido.</li>
+            <li>Repositorio en GitHub con todos los integrantes como colaboradores.</li>
+            <li><code>README.md</code> con un dibujo de las piezas y cómo se hablan (qué puerto usa cada una).</li>
+          </ul></div></li>
+      <li><span class="cuando">Módulo 2<br>Contenedores</span>
+        <div><b>Todo arranca con un comando</b>
+          <ul>
+            <li><code>docker compose up</code> levanta todas las piezas.</li>
+            <li>Los datos sobreviven a <code>docker compose down</code> (volúmenes).</li>
+            <li>Archivo <code>.env.example</code>; el <code>.env</code> real nunca se sube.</li>
+          </ul></div></li>
+      <li><span class="cuando">Módulo 3<br>Nube</span>
+        <div><b>En internet, y seguro</b>
+          <ul>
+            <li>Desplegado en la nube con una dirección pública.</li>
+            <li>La base de datos no se puede alcanzar desde internet; solo los puertos necesarios abiertos.</li>
+            <li>Alerta de presupuesto configurada.</li>
+          </ul></div></li>
+      <li class="final"><span class="cuando">Módulo 4<br>DevOps</span>
+        <div><b>Se despliega solo y se vigila</b>
+          <ul>
+            <li>Cada <code>git push</code> a <code>main</code> prueba y despliega con GitHub Actions.</li>
+            <li>La infraestructura está escrita en Terraform.</li>
+            <li>Tablero en Grafana y una alerta que funcione.</li>
+            <li>Sustentación en vivo: miércoles 3 de febrero de 2027.</li>
+          </ul></div></li>
+    </ol>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Cómo se califica</p>
+    <h2>Nota de grupo y nota individual</h2>
+    <div class="notas-grid">
+      <div class="nota-caja">
+        <span class="peso">70 %</span><b>Nota del grupo</b>
+        <ul>
+          <li>Funciona en vivo el día de la sustentación (30)</li>
+          <li>Las entregas de cada módulo, a tiempo (25)</li>
+          <li>README claro: cómo se instala, se despliega y se revisa (15)</li>
+        </ul>
+      </div>
+      <div class="nota-caja individual">
+        <span class="peso">30 %</span><b>Nota individual</b>
+        <ul>
+          <li>En la sustentación, cada uno responde sobre una capa que <b>no</b> es la suya (20)</li>
+          <li>Aportes propios en GitHub: sin commits a su nombre no hay nota (10)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <p class="ceja">Buenas costumbres</p>
+    <h2>Desde el primer día</h2>
+    <div class="chuleta">
+      <div><b>CONTRASEÑAS</b>Nunca en el código ni en GitHub. Van en <code>.env</code>, que está en <code>.gitignore</code>.</div>
+      <div><b>COMMITS</b>Pequeños y con mensajes claros. Cada quien desde su propia cuenta.</div>
+      <div><b>NUBE</b>Alerta de presupuesto antes de crear nada. Apaguen lo que no usen.</div>
+      <div><b>README</b>Si un compañero nuevo no logra correrlo leyendo el README, el README está incompleto.</div>
+    </div>
+  </section>
+</main>
+<footer class="pie-sitio"><a href="../index.html">← Volver al portal</a> · FESC · Diplomado en Infraestructura Cloud, Virtualización y DevOps</footer>
+</body>
+</html>

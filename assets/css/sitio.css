@@ -89,3 +89,37 @@ ol.tareas li::marker { font: 600 16px var(--mono); color: var(--blue); }
 .mision label.hecho input { width: 18px; height: 18px; accent-color: var(--ok); }
 .mision .ejemplo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 700px) { .mision .ejemplo { grid-template-columns: 1fr; } }
+
+/* Página del proyecto integrador */
+.proyectos { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.proyecto { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--blue); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.proyecto.libre { border-style: dashed; border-top: 6px dashed var(--amber); background: transparent; }
+.proyecto header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.proyecto h3 { font-size: 21px; }
+.proyecto .num { font: 600 13px var(--mono); color: var(--soft); }
+.dificultad { font: 600 13px var(--mono); color: var(--soft); display: flex; align-items: center; gap: 6px; }
+.dificultad i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.dificultad i.si { background: var(--amber); }
+.piezas { display: flex; flex-wrap: wrap; gap: 6px; }
+.piezas span { font: 600 13px var(--mono); background: var(--blue-soft); color: var(--navy); border-radius: 6px; padding: 2px 8px; }
+.piezas span.extra { background: var(--amber-soft); }
+.proyecto .reto { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 15px; }
+.proyecto .reto b { color: var(--blue); }
+.regla { background: var(--navy); color: #E6EDF7; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.regla b { color: var(--amber); }
+.tabla-sitio { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tabla-sitio th { text-align: left; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: var(--paper); padding: 10px 14px; border-bottom: 2px solid var(--navy); }
+.tabla-sitio td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabla-sitio tr:last-child td { border-bottom: none; }
+.tabla-sitio td:first-child { font-weight: 600; white-space: nowrap; }
+.hitos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.hitos > li { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 12px; padding: 14px 18px; display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; }
+.hitos > li.final { border-left-color: var(--amber); }
+.hitos .cuando { font: 600 13px/1.5 var(--mono); color: var(--blue); }
+.hitos ul { margin: 4px 0 0; padding-left: 20px; }
+.notas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nota-caja { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.nota-caja .peso { font: 700 32px var(--display); color: var(--blue); }
+.nota-caja.individual .peso { color: var(--bad); }
+.nota-caja ul { margin: 0; padding-left: 20px; }
+@media (max-width: 700px) { .hitos > li { grid-template-columns: 1fr; } .notas-grid { grid-template-columns: 1fr; } .tabla-sitio td:first-child { white-space: normal; } .tabla-sitio th, .tabla-sitio td { padding: 8px 9px; font-size: 14px; } .tabla-sitio th { font-size: 10px; letter-spacing: .04em; } }
